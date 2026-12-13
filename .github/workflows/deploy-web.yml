@@ -24,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check every AI prompt example names its color scheme
+        run: python3 tools/check_prompts.py
+
       - name: Cache the official Godot editor and web templates
         id: godot-cache
         uses: actions/cache@v4

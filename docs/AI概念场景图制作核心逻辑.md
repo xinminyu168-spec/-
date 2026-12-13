@@ -158,6 +158,7 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 6. 有人、有宝贝的地方放点缀色（旗帜、灯、船、矿脉），颜色可以不止一种。
 7. 环境用题材的老家，保留它自己的颜色。
 8. 光：按第 6 节的光段选。陆地默认午后斜阳，水面题材用验证过的晴空正午。
+9. 把 3 到 6 步写成一句色彩搭配，放进提示词的世界段（第 6 节）。
 
 第二层的面积比例是参考作品克制的做法。游戏画面方向颜色可以更满（样板的鲜艳部分约 28%），但主色要有明暗，画面不能发灰。
 
@@ -177,6 +178,7 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 写进提示词：
 
 ```
+color scheme: pomegranate red dominant over large areas, dark leaf green as the secondary color, small accents of saffron yellow and ruby red, ochre surroundings, red and green opposite on the color wheel with the green a step darker, warm light with cool shadows,
 domes clad in matte pomegranate-red ceramic tiles, pale coral in the sun and deep garnet in shadow,
 each dome cut open on one side to show rows of small rooms with ruby-red glass windows, separated by thin cream-white walls,
 dark leaf-green metal ridges along every dome, small saffron-yellow market awnings repeated in three places,
@@ -184,6 +186,7 @@ set on dry sun-baked ochre hillsides with silver-green olive trees, low warm gol
 ```
 
 ```
+色彩搭配：主色是石榴红（大面积），对比色是深墨绿（中等面积），点缀是藏红花黄和宝石红（少量），环境是赭黄色；红绿在色环上相对、绿比红暗一截，暖光冷影，
 一座座圆顶外面铺着哑光的石榴红陶瓦，受光处是浅珊瑚色，阴影里是深石榴红，
 每个圆顶一侧剖开，露出一排排小房间，窗是宝石红玻璃，房间之间是米白色的薄隔墙，
 每道屋脊是深墨绿色的金属，三处小小的藏红花黄集市遮阳篷，
@@ -304,6 +307,7 @@ saturated bright azure, turquoise, coral orange and pearl white, Lumen global il
 ```
 [a familiar place] built as [a real-world prototype: its literal shape, size and material],
 [how it grows together with nature], set in [environment, with its own colors],
+color scheme: [main color] dominant over large areas, [contrast color] as the secondary color, small accents of [accent colors], [how they pair: warm against cool / a step darker or lighter],
 [main color] covers most of the [main part], pale [main color] in the sun and deep [main color] in shadow,
 [contrast color, a step darker or lighter than the main] along [edges / frame / cracks],
 [accent colors] on [flags / lights / boats where people live],
@@ -312,6 +316,7 @@ saturated bright azure, turquoise, coral orange and pearl white, Lumen global il
 
 ```
 [熟悉的场所]，造型来自[现实原型]：直接写它的形状、大小、材料，[怎样和自然长在一起]，位于[环境，写出它自己的颜色]，
+色彩搭配：主色是[主色]（大面积），对比色是[对比色]（中等面积），点缀是[点缀色]（少量）；[怎么配：冷暖相对／明暗错开]，
 [主色]盖住[主体部件]的大部分，受光处是浅[主色]，阴影里是深[主色]，
 [边线／骨架／裂缝]是比主色暗（或亮）一截的[对比色]，[有人的地方：旗帜、灯、船]用[点缀色]，
 [三样生活痕迹]
@@ -321,6 +326,7 @@ saturated bright azure, turquoise, coral orange and pearl white, Lumen global il
 
 - 不写"像……"，直接写形状。比喻会被画成真的。
 - 颜色先按第 2 节从题材推出来：外皮是主色，骨架和边是对比色，有人的地方是暖点缀。
+- 每段完整提示词都先写一句色彩搭配：主色、对比色、点缀各用什么颜色，各占多大面积（大面积、中等面积、少量），冷暖和明暗怎么配；后面再写每样东西的颜色。漏写会被 `tools/check_prompts.py` 拦下。
 - 主色是一个明确的颜色，不是白、米、木色；写清它在亮处和暗处的样子。
 - 主色铺满整个表面：写"整个外壳是某色"，要花纹就用主色更深的一级，不写白底上的花纹。
 - 画面里每样大东西都写颜色，房子、岩石、地面也不例外；不写深灰色的大东西。
@@ -419,6 +425,7 @@ Unreal Engine 5 render, AAA open-world game screenshot,
 drone view from high above, looking down at a mountain cable-car station among karst peaks,
 the cabins are giant glossy pea pods and the station is one huge split-open pea pod shell,
 hanging from thick cables strung between limestone pinnacles, bamboo planted along the platforms, set among lush green karst peaks with pale limestone cliffs,
+color scheme: pea green dominant over large areas, dark aubergine purple as the secondary color, small accents of pale yellow-green and warm yellow, green and purple opposite on the color wheel with the purple a step darker, warm light with cool shadows,
 glossy pea-green covers most of the cabins and the station shell, pale yellow-green in the sun and deep olive in shadow,
 dark aubergine-purple ribbed frame along every edge, the split-open station shows a row of round pale yellow-green waiting rooms inside,
 warm light in the cabin windows, passengers carrying bamboo back-baskets, luggage on the platform, a small tea stall with a warm yellow cloth awning,
@@ -436,6 +443,7 @@ high contrast, vivid saturated colors, Lumen global illumination, ray tracing, h
 虚幻引擎5渲染的3A开放世界游戏画面，
 越过一个背着竹篓的村民肩膀，看向高原河谷里的晒盐村，
 几百块方形浅池盐田架在木桩上，一层层顺着山坡往上排，下面是河谷，四周是赭黄色的干燥山坡，远处是雪山，
+色彩搭配：主色是桃粉色（大面积），环境是赭黄色，对比色是青绿色（中等面积），点缀是藏红花黄和深褐色（少量）；桃粉和青绿冷暖相对、青绿比桃粉暗一截，暖光冷影，
 桃粉色的盐结晶和卤水盖住大部分盐田，受光处是浅粉，阴影里是深玫瑰色，
 盐田下面是深褐色的木桩，峡谷底是一条青绿色的江，两三处晾着藏红花黄的布，
 牦牛、正在刮盐的村民、背篓，
@@ -453,6 +461,7 @@ high contrast, vivid saturated colors, Lumen global illumination, ray tracing, h
 Unreal Engine 5 render, AAA open-world game screenshot,
 eye-level wide shot across a polar ice sheet,
 a field of giant fan-shaped and brain-shaped corals growing out of cracks in the ice, older corals faded to pale pink frozen inside the clear ice, distant ice cliffs,
+color scheme: coral orange dominant over large areas, pale turquoise-blue as the secondary color, small accents of mustard yellow and charcoal black, coral and turquoise opposite on the color wheel with the ice a step lighter, warm light with cool shadows,
 coral-orange covers most of the corals, pale peach in the sun and deep rust in shadow,
 pale turquoise-blue ice lighter than the corals, charcoal-black fissures running between them,
 a few small mustard-yellow marker flags repeated across the field, a lone explorer pulling a sled in the distance, footprints in the snow,
