@@ -2,6 +2,8 @@
 
 这份文档讲两件事：聊天里那 11 张参考作品（水印 DiSanXian / MenWangXing）背后共同的审美是什么，以及怎么用 AI 稳定地做出同一种审美的**新作品**。不讲单张怎么复刻；11 张图只当证据用，编号 01–11 按发图顺序。原图是他人作品，没有放进仓库。数字都是对原图实测的；标"推断"的是根据画面做的判断。
 
+**出图方向：虚幻引擎 5 的游戏画面。** 参考作品偏写实、克制。照着它们写成纪实摄影的提示词，出来的图颜色和光影都不够好看，所以出图改走游戏画面：颜色饱满丰富、光影强烈（第 6 节，已测出满意的图）。下面的分析里，奇在设计（第 1 节）和从题材推配色（第 2 节第一层）照样用。参考作品写实、克制的那部分（第 2 节第二层的面积和灰、第 3 节的纪实拍法、第 4 节的安静）只作参考，不再约束出图。
+
 ## 核心：奇在设计，美在配色，真在拍法，静在情绪
 
 - **奇在设计**：每个世界只有一个从现实借来的形式母题（鳞片、树、地衣、晶簇……），套在大家熟悉的功能上（村子、港口、学校）。
@@ -9,9 +11,9 @@
 - **真在拍法**：像建筑摄影和旅行纪实那样拍。真实材料、白天自然光、前后都清楚、雾气分层、人很小、到处是生活痕迹。
 - **静在情绪**：宁静、有秩序、有人安居，看了想去。没有战斗、怪物、废墟、特效。
 
-除了设计和配色，其他一切都克制。AI 的默认倾向正好相反：爱加特效、加戏剧性、把东西堆满，颜色要么满屏乱跳，要么一片灰。所以用 AI 做这种图，核心工作是四件事：
+参考作品除了设计和配色，其他一切都克制。用 AI 出图，核心工作是四件事：
 
-1. 把审美写成每张都不变的提示词（第 6 节）；
+1. 把风格写成每张都不变的开头和结尾（第 6 节）；
 2. 主动压住 AI 的默认倾向（第 5 节）；
 3. 用自己的母版锁住风格，按固定标准挑图（第 7 节）；
 4. 统一后期和版式（第 7 节）。
@@ -151,11 +153,11 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 3. 外皮定主色：用原型外皮的颜色，按上一步改，写清它在亮处和暗处的样子。
 4. 骨架、边、切口定对比色：先在原型身上找，找不到就取色环正对面，明暗和主色错开。
 5. 能打开的地方定反差色：和外皮反着来，通常更亮。
-6. 有人、有宝贝的地方点一个暖色，重复两三处。
-7. 环境用题材的老家：和主色同族但更暗、更冷，或者褪成灰白。
-8. 光：暖主色配暖阳，冷主色配阴天白光。
+6. 有人、有宝贝的地方放点缀色（旗帜、灯、船、矿脉），颜色可以不止一种。
+7. 环境用题材的老家，保留它自己的颜色。
+8. 光：先用第 6 节验证过的晴空正午。
 
-最后按第二层检查明暗和面积。
+第二层的面积比例是参考作品克制的做法。游戏画面方向颜色可以更满（样板的鲜艳部分约 28%），但主色要有明暗，画面不能发灰。
 
 示例题材：**石榴城**。山坡上的集市，一座座圆顶是半剖开的石榴。
 
@@ -168,7 +170,7 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 | 打开处定反差色 | 剖开的一侧是米白色隔墙（隔膜，比外皮亮）隔出的小房间，窗是宝石红玻璃（籽） |
 | 有人的地方 | 集市的藏红花黄遮阳篷，三处 |
 | 环境 | 石榴的老家：干燥的灰橄榄色山坡和橄榄树 |
-| 光 | 暖主色，配清晨低角度暖阳 |
+| 光 | 晴空正午 |
 
 写进提示词：
 
@@ -176,17 +178,19 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 domes clad in matte pomegranate-red ceramic tiles, pale coral in the sun and deep garnet in shadow,
 each dome cut open on one side to show rows of small rooms with ruby-red glass windows, separated by thin cream-white walls,
 dark leaf-green metal ridges along every dome, small saffron-yellow market awnings repeated in three places,
-set on dry grey-olive hillsides with olive trees, low warm morning sun
+set on dry grey-olive hillsides with olive trees, bright midday sun
 ```
 
 ```
 一座座圆顶外面铺着哑光的石榴红陶瓦，受光处是浅珊瑚色，阴影里是深石榴红，
 每个圆顶一侧剖开，露出一排排小房间，窗是宝石红玻璃，房间之间是米白色的薄隔墙，
 每道屋脊是深墨绿色的金属，三处小小的藏红花黄集市遮阳篷，
-四周是灰橄榄色的干燥山坡和橄榄树，清晨低角度暖阳
+四周是灰橄榄色的干燥山坡和橄榄树，晴朗正午的阳光
 ```
 
 ## 3. 真在拍法
+
+这一节讲参考作品的拍法。出图已改走游戏画面（第 6 节），纪实摄影的写法不再用；这里的机位、人很小、生活痕迹照样好用。
 
 **像摄影，不像绘画。** 材质是真实的：混凝土的颗粒、木纹、苔藓、珍珠光泽。很少用背景虚化，前后基本都清楚。机位用建筑摄影和航拍的习惯：航拍俯瞰、人眼高度、低角度仰视。
 
@@ -213,64 +217,84 @@ set on dry grey-olive hillsides with olive trees, low warm morning sun
 | 不写颜色就随手配色，或者照搬别的作品的配色 | 每个颜色都说得出来自原型的哪一部分 | 先按第 2 节从题材推出颜色，再写进世界段 |
 | 没写颜色的东西（房子、岩石、地面）被填成深灰、黑瓦 | 画面里每样大东西都有颜色，大片深灰很少 | 房子、岩石、地面也写颜色；不写深灰色的大东西 |
 | 主色只画成白底上的几道花纹，整张变成米白 | 主色铺满整个表面 | 写"整个外壳是某色"；要花纹就用主色更深的一级，不写白底 |
-| 要的东西写太多，画面塞满，变成游戏原画式的热闹场面 | 大形简单，东西少 | 世界段只写一个母题、三样生活痕迹 |
-| 主色平涂一片没有明暗，或者整张发灰、满屏乱跳 | 主色从暗到亮铺开，鲜艳的只在受光处 | 写主色在亮处和暗处分别是什么样；挑图时看主色有没有好几级 |
+| 主色平涂一片没有明暗，或者整张发灰 | 主色从暗到亮铺开 | 写主色在亮处和暗处分别是什么样；挑图时看主色有没有好几级 |
 | 两个颜色一样亮、一样艳 | 对比色和主色明暗错开 | 写清对比色比主色暗（或亮）一截，放在边线、骨架上 |
 | 把比喻画成真的（写"像白帆"就画出船帆） | 母题按描述的形状出现 | 不写"像……"，直接写形状、大小、材料 |
 | 被常见东西拉走（写"管虫森林"就画成树） | 母题保持原样 | 不用会把它拉回常见东西的词，并把那样东西写进排除项 |
 | 自己加套路元素（宝塔、红柱、灯笼、瀑布、石拱） | 一个母题 | 把这些元素写进排除项 |
-| 镜头不听，默认站在地上平视 | 按要求的机位 | 机位写具体（无人机从高处往下拍），放在最前面 |
-| 发光粒子、魔法光效、彩色灯 | 白天自然光，颜色来自材料 | 排除 glow、neon；写材料本身的颜色 |
+| 镜头不听，默认站在地上平视 | 按要求的机位 | 机位写具体（无人机从高处往下拍），紧跟在风格开头后面 |
 | 人物当主角、站在前景 | 人很小、在远处做事 | 写 tiny people far away |
 | 堆形容词（史诗、梦幻、绝美） | 写材料和构造 | 用名词：什么材料、怎么搭、什么形状 |
 | 假签名、假水印、乱码字 | 没有字 | 排除 text、watermark、signature、logo、caption |
 
-这些倾向来自使用经验，不同工具和版本程度不同。"concept art"（概念设计）这类词容易带出游戏原画的调子和作品集式的签名，所以第 6 节的固定段用"纪实摄影"的说法。
+这些倾向来自使用经验，不同工具和版本程度不同。
 
-## 6. 三层提示词
+## 6. 提示词怎么拼
 
-提示词分三层：**镜头段**每格换一次；**世界段**每组换一次；**审美固定段**每张都一样。按这个顺序拼，镜头放在最前面。下面分行写是为了好读，用的时候连成一行。
+**出图风格：虚幻引擎 5 的游戏画面。** 这个方向已经测出满意的图，就是下面的样板。实测这张样板，鲜艳部分约占 28%，几乎没颜色的灰只有约 4%。11 张参考作品的中位数是 12% 和 32%，之前那张灰蒙蒙的纪实写法测试图是 3% 和 48%。颜色饱满、灰少，是它好看的主要原因。
 
-**审美固定段**（光线二选一：暖主色选暖阳，紫、蓝灰、灰绿这类冷主色选阴天柔光；同一组三格用同一种；[subject] 换成这组的主体）：
+提示词按这个顺序拼：**风格开头 + 镜头段 + 世界段 + 风格结尾**。镜头段每格换，世界段每组换，风格开头和结尾每张都一样。下面分行写是为了好读，用的时候连成一行。
 
-```
-documentary photograph of a real place, architectural and landscape photography,
-shot on a medium format camera, crisp natural daylight, deep focus,
-[low warm morning sun | soft overcast light], a little distant mist,
-deep shadows and bright highlights, the [subject] fills most of the frame,
-surroundings in deeper, softer shades of their own colors, tiny people far away for scale, calm and lived-in
---ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon
-```
-
-三联每格用 `--ar 7:3`，横版单帧用 `--ar 12:5`。每个世界再把它容易冒出来的东西加进排除项（见第 9 节）。
-
-雾只在固定段写这一次，世界段和光线描写里不再加雾；正俯拍、海景这类没有远景的画面，把这一句也删掉。
-
-中文模型：
+**风格开头：**
 
 ```
-真实地点的纪实摄影，建筑和风光摄影的拍法，中画幅相机，清晰的自然日光，前后都清楚，
-【清晨低角度暖阳／阴天柔光】，远处少许薄雾，暗处够深、亮处够亮，[主体]占满画面大部分，
-周围环境保留自己的颜色，只是比主体暗一些、淡一些，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
+Unreal Engine 5 render, AAA open-world game screenshot,
 ```
 
-不想要的东西（文字、水印、签名、标志、霓虹、发光粒子、夜景、卡通）放进工具的"反向提示词"或"不希望出现"一栏。工具没有这一栏就不写：写进正文，反而可能把它画出来。
+```
+虚幻引擎5渲染的3A开放世界游戏画面，
+```
+
+**风格结尾：**
+
+```
+bright midday sun, deep blue sky with white cumulus clouds, saturated vivid colors,
+Lumen global illumination, ray tracing, volumetric light, hyper-detailed
+--ar 21:9 --no text, watermark, signature, logo, blurry, low detail, washed out, muddy colors, cartoon
+```
+
+```
+晴朗正午的阳光，碧蓝的天空和雪白的积云，饱和明亮的色彩，全局光照，光线追踪，体积光，超高细节，宽银幕
+```
+
+- 中文工具的反向提示词栏填：文字、水印、签名、标志、模糊、低细节、灰蒙蒙、发灰、脏色、卡通。工具没有这一栏就不写：写进正文，反而可能把它画出来。
+- 横版单帧比例选 21:9；三联每格用 `--ar 7:3`。每个世界再把它容易冒出来的东西加进排除项（见第 9 节）。
+- 光线先用验证过的晴空正午。熟练以后可以换成黄昏逆光或蓝调时刻的灯火，换的时候只改结尾第一句。
+
+**样板（已验证）：鹦鹉螺海港，水上水下各占一半**
+
+```
+虚幻引擎5渲染的3A开放世界游戏画面，半水下分屏镜头，水面线横穿画面正中，
+上半部分：晴朗正午，一座建在巨型鹦鹉螺壳里的海港城耸立在海面上，珊瑚橙外壳鲜艳发亮，螺旋高墙上是白墙蓝窗的房屋、彩色旗帜和空中花园，碧蓝的天空和雪白的积云，
+下半部分：清澈的青绿色海水里，螺壳沉在水下的那一圈长满彩色珊瑚和海葵，阳光透过水面在螺壳上投下晃动的波纹光斑，鱼群环绕，远处有很小的潜水的人，
+饱和明亮的碧蓝、青绿、珊瑚橙、珍珠白，全局光照，光线追踪，水下体积光，超高细节，宽银幕
+```
+
+```
+Unreal Engine 5 render, AAA open-world game screenshot, split-level half-underwater shot with the waterline across the middle of the frame,
+above the water a harbor city built inside a giant nautilus shell rises from the sea under a bright midday sun, glossy coral-orange shell,
+spiral walls lined with white houses with blue windows, colorful flags and hanging gardens, deep blue sky and white cumulus clouds,
+below the water in clear turquoise sea the submerged whorl of the shell is covered in colorful corals and sea anemones,
+sunlight caustics rippling over the shell, schools of fish, a tiny diver in the distance,
+saturated bright azure, turquoise, coral orange and pearl white, Lumen global illumination, ray tracing, underwater volumetric light, hyper-detailed
+--ar 21:9 --no text, watermark, signature, logo, blurry, low detail, washed out, muddy colors, fossil, cartoon
+```
 
 **世界段**（每组换）：
 
 ```
 [a familiar place] built as [a real-world prototype: its literal shape, size and material],
-[how it grows together with nature], set in [environment in muted tones of the main color's family],
+[how it grows together with nature], set in [environment, with its own colors],
 [main color] covers most of the [main part], pale [main color] in the sun and deep [main color] in shadow,
 [contrast color, a step darker or lighter than the main] along [edges / frame / cracks],
-small [warm accent] repeated on [two or three small parts],
+[accent colors] on [flags / lights / boats where people live],
 [three signs of daily life]
 ```
 
 ```
-[熟悉的场所]，造型来自[现实原型]：直接写它的形状、大小、材料，[怎样和自然长在一起]，位于[和主色同一族、颜色低调的环境]，
+[熟悉的场所]，造型来自[现实原型]：直接写它的形状、大小、材料，[怎样和自然长在一起]，位于[环境，写出它自己的颜色]，
 [主色]盖住[主体部件]的大部分，受光处是浅[主色]，阴影里是深[主色]，
-[边线／骨架／裂缝]是比主色暗（或亮）一截的[对比色]，两三处小部件用[暖色点缀]，
+[边线／骨架／裂缝]是比主色暗（或亮）一截的[对比色]，[有人的地方：旗帜、灯、船]用[点缀色]，
 [三样生活痕迹]
 ```
 
@@ -282,14 +306,16 @@ small [warm accent] repeated on [two or three small parts],
 - 主色铺满整个表面：写"整个外壳是某色"，要花纹就用主色更深的一级，不写白底上的花纹。
 - 画面里每样大东西都写颜色，房子、岩石、地面也不例外；不写深灰色的大东西。
 - 对比色先从原型身上找，找不到取色环正对面；明暗和主色错开，放在线上。
-- 点缀只用一个暖色，重复两三处。
+- 点缀放在有人、有宝贝的地方（旗帜、灯、船、矿脉），颜色可以不止一种。
 - 不用会把母题拉回常见东西的词（森林、船、宫殿），并把那样东西写进排除项。
 
 **镜头段**（每格换）：
 
 | 镜头 | 英文 | 中文 |
 |---|---|---|
-| 全貌·航拍 | drone photograph from high above, looking down at [subject] | 无人机从高处往下拍[主体] |
+| 全貌·航拍 | drone view from high above, looking down at [subject] | 无人机从高处往下拍[主体] |
+| 全貌·水上水下 | split-level half-underwater shot with the waterline across the middle of the frame | 半水下分屏镜头，水面线横穿画面正中 |
+| 全貌·贴水面 | camera skimming low over the water, looking into [subject] | 镜头贴着水面望进[主体] |
 | 全貌·远景 | wide shot from a distant ridge | 从远处山脊看的远景 |
 | 走进去·透过前景 | eye-level view framed by [foreground] | 人眼高度，透过[前景]看过去 |
 | 走进去·过肩 | over-the-shoulder view of a traveler looking at [subject] | 越过旅人肩膀看向[主体] |
@@ -298,13 +324,13 @@ small [warm accent] repeated on [two or three small parts],
 | 细节·从里往外 | interior view looking out | 从室内往外看 |
 | 俯视 | top-down view | 正上方俯视 |
 
-一组三格：世界段和固定段一字不动，只换镜头段。过肩镜头里前景那个人可以大，其余的人仍然很小。
+一组三格：世界段和风格开头、结尾一字不动，只换镜头段。过肩镜头里前景那个人可以大，其余的人仍然很小。
 
 ## 7. 把审美锁住
 
 **先攒自己的母版。** 按上面的方法做出 20–30 张自己满意、通过挑图标准的图，作为以后所有作品的风格参考：
 
-- Midjourney：用这些图做情绪板或风格参考（`--sref`），固定 `--style raw` 和风格强度。
+- Midjourney：用这些图做情绪板或风格参考（`--sref`），固定风格强度。
 - 即梦等支持参考图的工具：每次上传 1–3 张母版图做风格参考。
 - 本地模型（如 Flux）：用 20–40 张母版训练一个自己的风格模型。
 - 不拿这 11 张别人的原图当参考。学的是规则，母版要是你自己的。
@@ -319,15 +345,15 @@ small [warm accent] repeated on [two or three small parts],
 - [ ] 每个颜色都说得出属于哪种部件，三格里同一种部件颜色不变
 - [ ] 主色从暗到亮有好几级，不是平涂一片
 - [ ] 对比色和主色明暗错开，不是一样亮
-- [ ] 点缀是暖色，只在两三处小地方
+- [ ] 点缀放在有人、有宝贝的地方
 - [ ] 整张的灰是同一个调子，没有突然发青、发紫的一块
 - [ ] 没有大片深灰（岩石、屋顶、雾），环境看得出自己的颜色
 - [ ] 缩到手机封面大小，还能一眼认出大轮廓
 - [ ] 去掉颜色看黑白，前、中、后三层分得开，暗处够深
-- [ ] 光是白天的光，光色跟着主色走，没有彩色灯和特效
+- [ ] 光影有层次：阳光、光柱、反光清楚，暗处有颜色，不发黑发灰
 - [ ] 只有一个母题，没混进宝塔、瀑布、石拱这类第二个奇观
 - [ ] 人很小、在做事；至少三样生活痕迹
-- [ ] 情绪安静，看了想去
+- [ ] 看了想去
 - [ ] 没有乱码字、水印、畸形的人、断掉或穿错的结构
 - [ ] 三格放在一起，像同一个地方、同一天
 
@@ -336,8 +362,7 @@ small [warm accent] repeated on [two or three small parts],
 - 拉开明暗：AI 原图常常偏灰、偏平。参考图暗处更深、亮处更亮，后期把对比拉到这个程度。
 - 保住主色的深色几级：别为了"透气"把暗部提灰，主色会变平。
 - 高光留余地：发白的像素控制在 2% 以内（11 张都在 2% 以内）。
-- 光色跟主色走：暖主色的亮处偏暖黄，冷主色的亮处接近白；整张的灰往主色偏一点，别让一块突然发青。
-- 暗调画面可以压得很黑：圆屋村和树洞村有 7%–23% 的画面接近纯黑，暗部就是画框。
+- 颜色保持饱满：别为了显得高级把整张调灰，样板里几乎没颜色的灰只有约 4%。
 - 一个系列的所有图用同一套调色预设。
 
 **统一版式**：竖版三联 1440×1920，三格各 1440×617 上下拼接，底部 69 像素品牌条；横版单帧 1440×810，画面 1440×602，上下各 104 像素黑边。
@@ -367,56 +392,51 @@ small [warm accent] repeated on [two or three small parts],
 
 **A. 峰林豆荚缆车站**（未来建筑）
 母题：豌豆。车厢是一个个豆荚，站房是一整个剥开的豆壳，挂在喀斯特石峰之间的粗缆索上，站台边种竹子。
-配色推导：近未来建筑，做成釉面材料。外皮是豆荚绿（受光浅黄绿、阴影深橄榄）。骨架取豌豆花的紫，做成暗茄紫的肋状骨架，比豆绿暗。剥开的站房里露出一排浅黄绿的圆形候车室，就是豆子，比外皮亮。有人的地方是车厢窗里的暖光和茶摊的暖黄布篷。环境是石峰的灰绿，同族但更灰。光：暖主色，配清晨低角度暖阳。
+配色推导：近未来建筑，做成釉面材料。外皮是豆荚绿（受光浅黄绿、阴影深橄榄）。骨架取豌豆花的紫，做成暗茄紫的肋状骨架，比豆绿暗。剥开的站房里露出一排浅黄绿的圆形候车室，就是豆子，比外皮亮。有人的地方是车厢窗里的暖光和茶摊的暖黄布篷。环境是翠绿的石峰和浅色石灰岩，保留自己的颜色。光：晴空正午。
 
 ```
-drone photograph from high above, looking down at a mountain cable-car station among karst peaks,
+Unreal Engine 5 render, AAA open-world game screenshot,
+drone view from high above, looking down at a mountain cable-car station among karst peaks,
 the cabins are giant glossy pea pods and the station is one huge split-open pea pod shell,
-hanging from thick cables strung between limestone pinnacles, bamboo planted along the platforms, set among misty grey-green karst peaks,
+hanging from thick cables strung between limestone pinnacles, bamboo planted along the platforms, set among lush green karst peaks with pale limestone cliffs,
 glossy pea-green covers most of the cabins and the station shell, pale yellow-green in the sun and deep olive in shadow,
 dark aubergine-purple ribbed frame along every edge, the split-open station shows a row of round pale yellow-green waiting rooms inside,
 warm light in the cabin windows, passengers carrying bamboo back-baskets, luggage on the platform, a small tea stall with a warm yellow cloth awning,
-documentary photograph of a real place, architectural and landscape photography,
-shot on a medium format camera, crisp natural daylight, deep focus,
-low warm morning sun, a little distant mist,
-deep shadows and bright highlights, the pea-pod station fills most of the frame,
-surroundings in deeper, softer shades of their own colors, tiny people far away for scale, calm and lived-in
---ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon, pagoda, lanterns
+bright midday sun, deep blue sky with white cumulus clouds, saturated vivid colors,
+Lumen global illumination, ray tracing, volumetric light, hyper-detailed
+--ar 21:9 --no text, watermark, signature, logo, blurry, low detail, washed out, muddy colors, cartoon, pagoda, lanterns
 ```
 
 **B. 高原河谷晒盐村**（东方田园）
 母题：架在木桩上的盐田。几百块方形浅池顺着河谷山坡一层层往上排，原型是西藏芒康盐井。
-配色推导：现实题材，用本色。外皮是桃粉色的盐面：那里西岸的盐田用红土铺底，晒出的是淡红色的盐（受光浅粉、阴影深玫瑰）。骨架是盐田下面深褐色的木桩和阴影。峡谷底的江水是青绿色，在色环上和桃粉相对，又比盐面暗。有人的地方是两三处晾着的藏红花黄的布。环境是灰褐山坡和雪山。光：暖主色，配清晨低角度暖阳。
+配色推导：现实题材，用本色。外皮是桃粉色的盐面：那里西岸的盐田用红土铺底，晒出的是淡红色的盐（受光浅粉、阴影深玫瑰）。骨架是盐田下面深褐色的木桩和阴影。峡谷底的江水是青绿色，在色环上和桃粉相对，又比盐面暗。有人的地方是两三处晾着的藏红花黄的布。环境是赭黄色的干燥山坡和雪山。光：晴空正午。
 
 ```
+虚幻引擎5渲染的3A开放世界游戏画面，
 越过一个背着竹篓的村民肩膀，看向高原河谷里的晒盐村，
-几百块方形浅池盐田架在木桩上，一层层顺着山坡往上排，下面是河谷，四周是灰褐色山坡，远处是雪山，
+几百块方形浅池盐田架在木桩上，一层层顺着山坡往上排，下面是河谷，四周是赭黄色的干燥山坡，远处是雪山，
 桃粉色的盐结晶和卤水盖住大部分盐田，受光处是浅粉，阴影里是深玫瑰色，
 盐田下面是深褐色的木桩，峡谷底是一条青绿色的江，两三处晾着藏红花黄的布，
 牦牛、正在刮盐的村民、背篓，
-真实地点的纪实摄影，建筑和风光摄影的拍法，中画幅相机，清晰的自然日光，前后都清楚，
-清晨低角度暖阳，远处少许薄雾，暗处够深、亮处够亮，盐田占满画面大部分，
-周围环境保留自己的颜色，只是比主体暗一些、淡一些，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
+晴朗正午的阳光，碧蓝的天空和雪白的积云，饱和明亮的色彩，全局光照，光线追踪，体积光，超高细节，宽银幕
 ```
 
-反向提示词栏：文字、水印、签名、标志、霓虹、发光粒子、夜景、卡通、宝塔
+反向提示词栏：文字、水印、签名、标志、模糊、低细节、灰蒙蒙、发灰、脏色、卡通、宝塔
 
 **C. 冰原珊瑚田**（外星生态）
 母题：珊瑚。扇形和脑形的巨型珊瑚从冰原裂缝里长出来，冰层里冻着更早的珊瑚。
-配色推导：珊瑚本来就是橙色，原样保留（受光浅肉粉、阴影深铁锈）。把它放进反常的环境冰原，冰的浅蓝灰正好在色环上和珊瑚相对，而且比珊瑚亮。切口是炭黑的冰缝。打开处是冻在冰里的老珊瑚，褪成浅粉白。有人的地方是探险者插的几面芥末黄标记旗。外星题材的生活痕迹换成"有人来过"：拉雪橇的探险者、标记旗、雪地脚印。光：暖主色，配清晨低角度暖阳。
+配色推导：珊瑚本来就是橙色，原样保留（受光浅肉粉、阴影深铁锈）。把它放进反常的环境冰原，冰的浅蓝灰正好在色环上和珊瑚相对，而且比珊瑚亮。切口是炭黑的冰缝。打开处是冻在冰里的老珊瑚，褪成浅粉白。有人的地方是探险者插的几面芥末黄标记旗。外星题材的生活痕迹换成"有人来过"：拉雪橇的探险者、标记旗、雪地脚印。光：晴空正午。
 
 ```
+Unreal Engine 5 render, AAA open-world game screenshot,
 eye-level wide shot across a polar ice sheet,
 a field of giant fan-shaped and brain-shaped corals growing out of cracks in the ice, older corals faded to pale pink frozen inside the clear ice, distant ice cliffs,
 coral-orange covers most of the corals, pale peach in the sun and deep rust in shadow,
 pale blue-grey ice lighter than the corals, charcoal-black fissures running between them,
 a few small mustard-yellow marker flags repeated across the field, a lone explorer pulling a sled in the distance, footprints in the snow,
-documentary photograph of a real place, architectural and landscape photography,
-shot on a medium format camera, crisp natural daylight, deep focus,
-low warm morning sun, a little distant mist,
-deep shadows and bright highlights, the coral field fills most of the frame,
-surroundings in deeper, softer shades of their own colors, tiny people far away for scale, calm and lived-in
---ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon, trees, underwater, fish
+bright midday sun, deep blue sky with white cumulus clouds, saturated vivid colors,
+Lumen global illumination, ray tracing, volumetric light, hyper-detailed
+--ar 21:9 --no text, watermark, signature, logo, blurry, low detail, washed out, muddy colors, cartoon, trees, underwater, fish
 ```
 
 ## 10. 原创与发布
@@ -434,5 +454,6 @@ surroundings in deeper, softer shades of their own colors, tiny people far away 
 - 暗部：圆屋村和树洞村（02、04、05、06）约 40%–56% 的画面是深暗部，靠逆光只照亮苔藓；其余在 7%–42% 之间。
 - 光色（明度 L* > 80 的部分）：01、02、04、05、06、09 偏暖，b* 在 +8 到 +29；03、07、08、10、11 接近中性，b* 在 −2 到 +3。
 - 高光：亮到发白的像素每张都不到 2%。
+- 游戏画面样板（第 6 节）：鲜艳部分约 28%，几乎没颜色的灰约 4%，中位明度约 48。灰蒙蒙的纪实写法测试图分别是 3%、48%、约 29。
 
 统计口径：去掉黑边和品牌条后缩小取样，在 CIELAB 色彩空间统计。按色相把颜色分族，每族按明度分五级取中间色；鲜艳 = 色度 C* > 25；中性灰 = C* < 6；深暗部 = 明度 L* < 20；纯黑 = L* < 3；发白 = L* > 97。点缀按画面里肉眼可见的小块颜色单独取样。
