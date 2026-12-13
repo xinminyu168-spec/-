@@ -49,3 +49,7 @@ godot --headless --path . --script res://tests/run_tests.gd
 推送 main 后由 GitHub Actions 运行检查、真实Godot Web导出，再发布GitHub Pages。Web单线程，不需要跨源隔离头。包含开源中文字体子集，许可见 assets/fonts/OFL-Noto-CJK.txt。
 
 角色使用静态透明贴图和程序轻摆，不包含完整逐帧/骨骼动画。未完成手机真机验收。其他比例屏幕会留边，单位允许重叠。本版不包含网络对战、存档、商业经济系统或寻路避让。
+
+## 美术参考
+
+AI 概念场景图的制作逻辑拆解（设定、配色实测、三镜头、提示词模板）：**[AI概念场景图制作核心逻辑](docs/AI概念场景图制作核心逻辑.md)**。
