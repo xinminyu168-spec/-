@@ -108,6 +108,8 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 - 和主色同一族，但更暗、更冷。01 的黄绿屋顶在雨林里，实测屋顶明度约 40，雨林只有 10 左右，色相也更偏蓝绿；圆屋村的苔藓屋顶在蓝绿色的雾林里。
 - 褪成灰白。03 是灰色荒原，10 是浅灰的沙地，09 是阴天和灰色的校园。外星题材都用这种，让一对颜色独占画面。
 
+游戏画面方向只用第一种：大块的环境褪成灰白，出图会整张发灰。
+
 两种做法都不会出现大片的深灰：中等偏暗、几乎没有颜色的灰，11 张的中位数只占画面约 10%，只有近单色的 07 到 33%。深灰的岩崖、黑瓦屋顶、层层的雾一多，整张就灰蒙蒙的。
 
 **⑧ 作者有一对偏爱的颜色，但按题材换位置。**
@@ -155,7 +157,7 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 5. 能打开的地方定反差色：和外皮反着来，通常更亮。
 6. 有人、有宝贝的地方放点缀色（旗帜、灯、船、矿脉），颜色可以不止一种。
 7. 环境用题材的老家，保留它自己的颜色。
-8. 光：先用第 6 节验证过的晴空正午。
+8. 光：按第 6 节的光段选。陆地默认午后斜阳，水面题材用验证过的晴空正午。
 
 第二层的面积比例是参考作品克制的做法。游戏画面方向颜色可以更满（样板的鲜艳部分约 28%），但主色要有明暗，画面不能发灰。
 
@@ -169,8 +171,8 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 | 骨架和边定对比色 | 原型身上就有：石榴叶的深墨绿，做成金属屋脊，比主色暗 |
 | 打开处定反差色 | 剖开的一侧是米白色隔墙（隔膜，比外皮亮）隔出的小房间，窗是宝石红玻璃（籽） |
 | 有人的地方 | 集市的藏红花黄遮阳篷，三处 |
-| 环境 | 石榴的老家：干燥的灰橄榄色山坡和橄榄树 |
-| 光 | 晴空正午 |
+| 环境 | 石榴的老家：赭黄色的干燥山坡和银绿色的橄榄树 |
+| 光 | 午后斜阳 |
 
 写进提示词：
 
@@ -178,14 +180,14 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 domes clad in matte pomegranate-red ceramic tiles, pale coral in the sun and deep garnet in shadow,
 each dome cut open on one side to show rows of small rooms with ruby-red glass windows, separated by thin cream-white walls,
 dark leaf-green metal ridges along every dome, small saffron-yellow market awnings repeated in three places,
-set on dry grey-olive hillsides with olive trees, bright midday sun
+set on dry sun-baked ochre hillsides with silver-green olive trees, low warm golden afternoon sun from the side
 ```
 
 ```
 一座座圆顶外面铺着哑光的石榴红陶瓦，受光处是浅珊瑚色，阴影里是深石榴红，
 每个圆顶一侧剖开，露出一排排小房间，窗是宝石红玻璃，房间之间是米白色的薄隔墙，
 每道屋脊是深墨绿色的金属，三处小小的藏红花黄集市遮阳篷，
-四周是灰橄榄色的干燥山坡和橄榄树，晴朗正午的阳光
+四周是赭黄色的干燥山坡和银绿色的橄榄树，午后低角度的暖金色侧光
 ```
 
 ## 3. 真在拍法
@@ -215,7 +217,8 @@ set on dry grey-olive hillsides with olive trees, bright midday sun
 | AI 常见倾向 | 这种审美要的 | 提示词怎么写 / 图怎么挑 |
 |---|---|---|
 | 不写颜色就随手配色，或者照搬别的作品的配色 | 每个颜色都说得出来自原型的哪一部分 | 先按第 2 节从题材推出颜色，再写进世界段 |
-| 没写颜色的东西（房子、岩石、地面）被填成深灰、黑瓦 | 画面里每样大东西都有颜色，大片深灰很少 | 房子、岩石、地面也写颜色；不写深灰色的大东西 |
+| 没写颜色的东西（房子、岩石、地面、云海、雪地）被填成深灰、灰白、黑瓦 | 画面里每样大东西都有颜色，大片的灰很少 | 房子、岩石、地面、云、雪也写颜色，写出受光和背光各是什么色；不写灰色的大东西 |
+| 写了雾、光柱、体积光，或者把太阳放进画面，整张蒙上一层灰 | 前景和中景空气清透，雾只在最远处 | 陆地题材不写雾、光柱、体积光；太阳放在画面外，光从侧面来（第 6 节光段） |
 | 主色只画成白底上的几道花纹，整张变成米白 | 主色铺满整个表面 | 写"整个外壳是某色"；要花纹就用主色更深的一级，不写白底 |
 | 主色平涂一片没有明暗，或者整张发灰 | 主色从暗到亮铺开 | 写主色在亮处和暗处分别是什么样；挑图时看主色有没有好几级 |
 | 两个颜色一样亮、一样艳 | 对比色和主色明暗错开 | 写清对比色比主色暗（或亮）一截，放在边线、骨架上 |
@@ -233,7 +236,9 @@ set on dry grey-olive hillsides with olive trees, bright midday sun
 
 **出图风格：虚幻引擎 5 的游戏画面。** 这个方向已经测出满意的图，就是下面的样板。实测这张样板，鲜艳部分约占 28%，几乎没颜色的灰只有约 4%。11 张参考作品的中位数是 12% 和 32%，之前那张灰蒙蒙的纪实写法测试图是 3% 和 48%。颜色饱满、灰少，是它好看的主要原因。
 
-提示词按这个顺序拼：**风格开头 + 镜头段 + 世界段 + 风格结尾**。镜头段每格换，世界段每组换，风格开头和结尾每张都一样。下面分行写是为了好读，用的时候连成一行。
+后来两张陆地测试（云海浮岛、巨树森林）用同一个结尾却发灰：云海浮岛鲜艳部分只有 0.4%，最暗处也只到中灰；巨树森林鲜艳部分 7%，最亮处发闷。原因是最大的几块没有颜色（灰白云海、灰褐岩石、青灰的雾），太阳放进了画面，还写了体积光和光柱。所以光拆成单独一段，按题材选，结尾只管颜色和画质。
+
+提示词按这个顺序拼：**风格开头 + 镜头段 + 世界段 + 光段 + 风格结尾**。镜头段每格换，世界段每组换，光段按题材选，风格开头和结尾每张都一样。下面分行写是为了好读，用的时候连成一行。
 
 **风格开头：**
 
@@ -248,20 +253,34 @@ Unreal Engine 5 render, AAA open-world game screenshot,
 **风格结尾：**
 
 ```
-bright midday sun, deep blue sky with white cumulus clouds, saturated vivid colors,
-Lumen global illumination, ray tracing, volumetric light, hyper-detailed
---ar 21:9 --no text, watermark, signature, logo, blurry, low detail, washed out, muddy colors, cartoon
+every large area rich in color, deep tinted shadows, clear air in foreground and midground,
+high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed
+--ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon
 ```
 
 ```
-晴朗正午的阳光，碧蓝的天空和雪白的积云，饱和明亮的色彩，全局光照，光线追踪，体积光，超高细节，宽银幕
+每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕
 ```
 
-- 中文工具的反向提示词栏填：文字、水印、签名、标志、模糊、低细节、灰蒙蒙、发灰、脏色、卡通。工具没有这一栏就不写：写进正文，反而可能把它画出来。
+- 中文工具的反向提示词栏填：文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通。工具没有这一栏就不写：写进正文，反而可能把它画出来。
 - 横版单帧比例选 21:9；三联每格用 `--ar 7:3`。每个世界再把它容易冒出来的东西加进排除项（见第 9 节）。
-- 光线先用验证过的晴空正午。熟练以后可以换成黄昏逆光或蓝调时刻的灯火，换的时候只改结尾第一句。
 
-**样板（已验证）：鹦鹉螺海港，水上水下各占一半**
+**光段**（按题材选一条，放在世界段后面）：
+
+| 光 | 用在 | 英文 | 中文 |
+|---|---|---|---|
+| 午后斜阳（陆地默认） | 平原、森林、山地、荒漠 | low warm golden afternoon sun from the side, sun outside the frame, deep blue sky, blue-violet shadows | 午后低角度的暖金色侧光，太阳在画面外，深蓝的天空，阴影是蓝紫色 |
+| 晨光 | 雪地、云海、高山 | low pink-gold morning sun, sun outside the frame, cobalt blue shadows | 清晨低角度的粉金色阳光，太阳在画面外，阴影是钴蓝色 |
+| 黄昏金时 | 火山、荒漠、海边 | orange sunset backlight, golden rim light on every edge, plum-violet shadows | 黄昏的橙色逆光，每条边都镶着金边，阴影是紫褐色 |
+| 晴空正午（只给水面） | 海、湖、水上水下 | bright clear midday sun, deep blue sky with white cumulus clouds | 晴朗正午的阳光，碧蓝的天空和雪白的积云 |
+| 夜里的灯火 | 城镇、集市、港口 | deep blue night, warm golden lamps everywhere, a few cyan glowing accents | 深蓝的夜色，到处是暖金色的灯火，几处发青光的点缀 |
+
+- 只有晴空正午出过满意的图（下面的样板）。水面会把天的蓝色反上来，所以正午也艳；两张陆地测试用正午都发灰了。
+- 太阳不放进画面。要逆光就让主体挡住太阳。
+- 雾只放在最远的一层，写成天空的颜色；前景和中景不写雾、霾、光柱、体积光。样板里写的是水下体积光，水下的光束是青色的，陆地题材不写。
+- 云海、雪地、岩石这类大块，写出受光和背光各是什么颜色：受光偏暖，背光偏蓝紫。
+
+**样板（已验证）：鹦鹉螺海港，水上水下各占一半**（水面题材，光是晴空正午）
 
 ```
 虚幻引擎5渲染的3A开放世界游戏画面，半水下分屏镜头，水面线横穿画面正中，
@@ -347,10 +366,11 @@ saturated bright azure, turquoise, coral orange and pearl white, Lumen global il
 - [ ] 对比色和主色明暗错开，不是一样亮
 - [ ] 点缀放在有人、有宝贝的地方
 - [ ] 整张的灰是同一个调子，没有突然发青、发紫的一块
-- [ ] 没有大片深灰（岩石、屋顶、雾），环境看得出自己的颜色
+- [ ] 没有大片的灰（岩石、屋顶、云海、雪地、雾），环境看得出自己的颜色
 - [ ] 缩到手机封面大小，还能一眼认出大轮廓
 - [ ] 去掉颜色看黑白，前、中、后三层分得开，暗处够深
-- [ ] 光影有层次：阳光、光柱、反光清楚，暗处有颜色，不发黑发灰
+- [ ] 光影有层次：受光面暖、影子带颜色，前景和中景没有雾，太阳不在画里
+- [ ] 四条合格线全过，用 `python3 tools/color_check.py 图.jpg` 量：最暗 1% 的亮度 ≤ 8，最亮 5% ≥ 75，鲜艳面积 ≥ 10%（目标 20%），中间调饱和度 ≥ 15（目标 20）
 - [ ] 只有一个母题，没混进宝塔、瀑布、石拱这类第二个奇观
 - [ ] 人很小、在做事；至少三样生活痕迹
 - [ ] 看了想去
@@ -392,7 +412,7 @@ saturated bright azure, turquoise, coral orange and pearl white, Lumen global il
 
 **A. 峰林豆荚缆车站**（未来建筑）
 母题：豌豆。车厢是一个个豆荚，站房是一整个剥开的豆壳，挂在喀斯特石峰之间的粗缆索上，站台边种竹子。
-配色推导：近未来建筑，做成釉面材料。外皮是豆荚绿（受光浅黄绿、阴影深橄榄）。骨架取豌豆花的紫，做成暗茄紫的肋状骨架，比豆绿暗。剥开的站房里露出一排浅黄绿的圆形候车室，就是豆子，比外皮亮。有人的地方是车厢窗里的暖光和茶摊的暖黄布篷。环境是翠绿的石峰和浅色石灰岩，保留自己的颜色。光：晴空正午。
+配色推导：近未来建筑，做成釉面材料。外皮是豆荚绿（受光浅黄绿、阴影深橄榄）。骨架取豌豆花的紫，做成暗茄紫的肋状骨架，比豆绿暗。剥开的站房里露出一排浅黄绿的圆形候车室，就是豆子，比外皮亮。有人的地方是车厢窗里的暖光和茶摊的暖黄布篷。环境是翠绿的石峰和浅色石灰岩，保留自己的颜色。光：午后斜阳。
 
 ```
 Unreal Engine 5 render, AAA open-world game screenshot,
@@ -402,14 +422,15 @@ hanging from thick cables strung between limestone pinnacles, bamboo planted alo
 glossy pea-green covers most of the cabins and the station shell, pale yellow-green in the sun and deep olive in shadow,
 dark aubergine-purple ribbed frame along every edge, the split-open station shows a row of round pale yellow-green waiting rooms inside,
 warm light in the cabin windows, passengers carrying bamboo back-baskets, luggage on the platform, a small tea stall with a warm yellow cloth awning,
-bright midday sun, deep blue sky with white cumulus clouds, saturated vivid colors,
-Lumen global illumination, ray tracing, volumetric light, hyper-detailed
---ar 21:9 --no text, watermark, signature, logo, blurry, low detail, washed out, muddy colors, cartoon, pagoda, lanterns
+low warm golden afternoon sun from the side, sun outside the frame, deep blue sky, blue-violet shadows,
+every large area rich in color, deep tinted shadows, clear air in foreground and midground,
+high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed
+--ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon, pagoda, lanterns
 ```
 
 **B. 高原河谷晒盐村**（东方田园）
 母题：架在木桩上的盐田。几百块方形浅池顺着河谷山坡一层层往上排，原型是西藏芒康盐井。
-配色推导：现实题材，用本色。外皮是桃粉色的盐面：那里西岸的盐田用红土铺底，晒出的是淡红色的盐（受光浅粉、阴影深玫瑰）。骨架是盐田下面深褐色的木桩和阴影。峡谷底的江水是青绿色，在色环上和桃粉相对，又比盐面暗。有人的地方是两三处晾着的藏红花黄的布。环境是赭黄色的干燥山坡和雪山。光：晴空正午。
+配色推导：现实题材，用本色。外皮是桃粉色的盐面：那里西岸的盐田用红土铺底，晒出的是淡红色的盐（受光浅粉、阴影深玫瑰）。骨架是盐田下面深褐色的木桩和阴影。峡谷底的江水是青绿色，在色环上和桃粉相对，又比盐面暗。有人的地方是两三处晾着的藏红花黄的布。环境是赭黄色的干燥山坡和雪山。光：午后斜阳。
 
 ```
 虚幻引擎5渲染的3A开放世界游戏画面，
@@ -418,25 +439,27 @@ Lumen global illumination, ray tracing, volumetric light, hyper-detailed
 桃粉色的盐结晶和卤水盖住大部分盐田，受光处是浅粉，阴影里是深玫瑰色，
 盐田下面是深褐色的木桩，峡谷底是一条青绿色的江，两三处晾着藏红花黄的布，
 牦牛、正在刮盐的村民、背篓，
-晴朗正午的阳光，碧蓝的天空和雪白的积云，饱和明亮的色彩，全局光照，光线追踪，体积光，超高细节，宽银幕
+午后低角度的暖金色侧光，太阳在画面外，深蓝的天空，阴影是蓝紫色，
+每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕
 ```
 
-反向提示词栏：文字、水印、签名、标志、模糊、低细节、灰蒙蒙、发灰、脏色、卡通、宝塔
+反向提示词栏：文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通、宝塔
 
 **C. 冰原珊瑚田**（外星生态）
 母题：珊瑚。扇形和脑形的巨型珊瑚从冰原裂缝里长出来，冰层里冻着更早的珊瑚。
-配色推导：珊瑚本来就是橙色，原样保留（受光浅肉粉、阴影深铁锈）。把它放进反常的环境冰原，冰的浅蓝灰正好在色环上和珊瑚相对，而且比珊瑚亮。切口是炭黑的冰缝。打开处是冻在冰里的老珊瑚，褪成浅粉白。有人的地方是探险者插的几面芥末黄标记旗。外星题材的生活痕迹换成"有人来过"：拉雪橇的探险者、标记旗、雪地脚印。光：晴空正午。
+配色推导：珊瑚本来就是橙色，原样保留（受光浅肉粉、阴影深铁锈）。把它放进反常的环境冰原，冰的浅青蓝正好在色环上和珊瑚相对，而且比珊瑚亮。切口是炭黑的冰缝。打开处是冻在冰里的老珊瑚，褪成浅粉白。有人的地方是探险者插的几面芥末黄标记旗。外星题材的生活痕迹换成"有人来过"：拉雪橇的探险者、标记旗、雪地脚印。光：晨光。
 
 ```
 Unreal Engine 5 render, AAA open-world game screenshot,
 eye-level wide shot across a polar ice sheet,
 a field of giant fan-shaped and brain-shaped corals growing out of cracks in the ice, older corals faded to pale pink frozen inside the clear ice, distant ice cliffs,
 coral-orange covers most of the corals, pale peach in the sun and deep rust in shadow,
-pale blue-grey ice lighter than the corals, charcoal-black fissures running between them,
+pale turquoise-blue ice lighter than the corals, charcoal-black fissures running between them,
 a few small mustard-yellow marker flags repeated across the field, a lone explorer pulling a sled in the distance, footprints in the snow,
-bright midday sun, deep blue sky with white cumulus clouds, saturated vivid colors,
-Lumen global illumination, ray tracing, volumetric light, hyper-detailed
---ar 21:9 --no text, watermark, signature, logo, blurry, low detail, washed out, muddy colors, cartoon, trees, underwater, fish
+low pink-gold morning sun, sun outside the frame, cobalt blue shadows,
+every large area rich in color, deep tinted shadows, clear air in foreground and midground,
+high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed
+--ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon, trees, underwater, fish
 ```
 
 ## 10. 原创与发布
@@ -455,5 +478,6 @@ Lumen global illumination, ray tracing, volumetric light, hyper-detailed
 - 光色（明度 L* > 80 的部分）：01、02、04、05、06、09 偏暖，b* 在 +8 到 +29；03、07、08、10、11 接近中性，b* 在 −2 到 +3。
 - 高光：亮到发白的像素每张都不到 2%。
 - 游戏画面样板（第 6 节）：鲜艳部分约 28%，几乎没颜色的灰约 4%，中位明度约 48。灰蒙蒙的纪实写法测试图分别是 3%、48%、约 29。
+- 出图合格线（第 7 节）：11 张里 8 张四条全过，没过的是最克制的 07、08、11；游戏画面样板全过（最暗 1% 的亮度 8、最亮 5% 84、鲜艳 28%、中间调饱和度 22）。三张发灰的测试图都没过：云海浮岛是 22、85、0.4%、7；巨树森林是 4、66、7%、15 以下；纪实写法的鹦鹉螺是 5、80、3%、12。
 
-统计口径：去掉黑边和品牌条后缩小取样，在 CIELAB 色彩空间统计。按色相把颜色分族，每族按明度分五级取中间色；鲜艳 = 色度 C* > 25；中性灰 = C* < 6；深暗部 = 明度 L* < 20；纯黑 = L* < 3；发白 = L* > 97。点缀按画面里肉眼可见的小块颜色单独取样。
+统计口径：去掉黑边和品牌条后缩小取样，在 CIELAB 色彩空间统计。中间调 = 明度 L* 35–70；最暗 1%、最亮 5% 是明度从低到高排的位置。按色相把颜色分族，每族按明度分五级取中间色；鲜艳 = 色度 C* > 25；中性灰 = C* < 6；深暗部 = 明度 L* < 20；纯黑 = L* < 3；发白 = L* > 97。点缀按画面里肉眼可见的小块颜色单独取样。
