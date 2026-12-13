@@ -33,6 +33,8 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 **配色是设计出来的，而且只给主体。**
 每个世界一套两三色的配色：紫 + 黄绿 + 橙、酒红 + 薄荷绿、珊瑚粉 + 炭黑 + 芥末黄、苔绿 + 灰蓝 + 暖金。实测 11 张里有 10 张的鲜艳部分不超过画面的 22%，其余是灰、暗、雾（见附录配色图）。
 颜色来自材料，比如釉面瓦、涂装钢、彩色混凝土、苔藓、矿脉，不来自彩色灯光。实测每张最亮的部分颜色都很淡或偏暖黄，光本身是白天的白光或暖光，鲜艳的颜色都在物体表面。
+主色必须是一个明确的颜色，并盖住主体的大部分：整片屋顶、整面墙、整个生物。11 张里有 9 张的主体是这样的彩色材料；只有 07、11 是灰白近单色，这种更难，全靠极强的造型撑着。白、米、木色只适合当对比色或点缀。
+
 配法：主色给主体；对比色选色环上相对或接近相对的颜色（紫和黄绿、红和绿、橙和蓝），并压低一点浓度；点缀色面积最小，放在边线、管道、灯光、衣服上。
 
 **大形简单，细节密集。**
@@ -62,64 +64,71 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 
 | AI 常见倾向 | 这种审美要的 | 提示词怎么写 / 图怎么挑 |
 |---|---|---|
-| 满屏鲜艳 | 鲜艳只给主体，约一到两成 | 写清每个颜色在哪个部件上，环境写低调自然；挑图时去掉颜色看 |
+| 主体没颜色、整张发灰；或者反过来满屏鲜艳 | 主体有一个明确的颜色，约一成多面积，环境低调 | 写"[颜色]盖住[主体]的大部分"；挑图时看主体颜色是否一眼可见 |
+| 把比喻画成真的（写"像白帆"就画出船帆） | 母题按描述的形状出现 | 不写"像……"，直接写形状、大小、材料 |
+| 被常见东西拉走（写"管虫森林"就画成树） | 母题保持原样 | 不用会把它拉回常见东西的词，并把那样东西写进排除项 |
+| 自己加套路元素（宝塔、红柱、灯笼、瀑布、石拱） | 一个母题 | 把这些元素写进排除项 |
+| 镜头不听，默认站在地上平视 | 按要求的机位 | 机位写具体（无人机从高处往下拍），放在最前面 |
 | 发光粒子、魔法光效、彩色灯 | 白天自然光，颜色来自材料 | 排除 glow、neon；写材料本身的颜色 |
-| 阴沉天空、末日、战斗 | 宁静的白天 | 写具体时间和天气 |
-| 人物当主角、正脸 | 小人、背影、在做事 | 写 tiny people seen from behind, going about daily life |
+| 人物当主角、站在前景 | 人很小、在远处做事 | 写 tiny people far away |
 | 堆形容词（史诗、梦幻、绝美） | 写材料和构造 | 用名词：什么材料、怎么搭、什么形状 |
-| 什么奇观都往里放 | 一个母题 | 一条提示词只写一个母题 |
-| 背景虚化 | 前后都清楚 | 写 deep focus、architectural photography |
-| 乱码文字 | 没有字 | 排除 text |
+| 假签名、假水印、乱码字 | 没有字 | 排除 text、watermark、signature、logo、caption |
 
-这些倾向来自使用经验，不同工具和版本程度不同。
+这些倾向来自使用经验，不同工具和版本程度不同。"concept art"（概念设计）这类词容易带出游戏原画的调子和作品集式的签名，所以第 5 节的固定段改用"纪实摄影"的说法。
 
 ## 5. 三层提示词
 
-提示词分三层：**审美常量**每张都一样；**世界变量**每组换一次；**镜头变量**每格换一次。拼装顺序是镜头、世界、常量。下面分行写是为了好读，用的时候连成一行。
+提示词分三层：**镜头段**每格换一次；**世界段**每组换一次；**审美固定段**每张都一样。按这个顺序拼，镜头放在最前面。下面分行写是为了好读，用的时候连成一行。
 
-**审美常量**（写一次，以后不动；光线三选一，同一组三格用同一种）：
-
-```
-cinematic concept art shot like architectural and travel photography,
-photorealistic materials, wide-angle lens, deep focus,
-daytime [soft morning haze | soft overcast light | low warm sunlight],
-layered atmospheric mist fading into the distance,
-muted natural surroundings, vivid color only on the main structure,
-tiny people seen from behind going about daily life for scale,
-serene, orderly and lived-in, highly detailed
---ar 7:3 --style raw --no text, neon, glow particles, night, oversaturated, cartoon
-```
-
-三联的每格用 `--ar 7:3`，横版单帧用 `--ar 12:5`。中文模型用：
+**审美固定段**（光线二选一，同一组三格用同一种；[subject] 换成这组的主体）：
 
 ```
-电影感概念设计，用建筑摄影和旅行纪实的拍法，写实材质，广角镜头，前后都清楚，
-白天【清晨薄雾柔光／阴天柔光／低角度暖阳】，远处层层雾气，
-周围环境颜色低调自然，鲜艳颜色只出现在主体上，
-画面里有很小的人物背影在做日常的事，宁静、有秩序、有人生活的气氛，细节丰富，宽银幕比例。
-不要：文字、霓虹灯、发光粒子、夜景、过度饱和、卡通
+documentary photograph of a real place, architectural and landscape photography,
+shot on a medium format camera, crisp natural daylight, deep focus,
+[soft overcast light | low warm morning sun], a little distant mist,
+deep shadows and bright highlights, the [subject] fills most of the frame,
+surroundings in muted greys and dark greens, tiny people far away for scale, calm and lived-in
+--ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon
 ```
 
-**世界变量**（每组换）：
+三联每格用 `--ar 7:3`，横版单帧用 `--ar 12:5`。每个世界再把它容易冒出来的东西加进排除项（见第 8 节）。
+
+中文模型：
 
 ```
-[a familiar place] built as [motif from a real-world prototype, scaled up or moved],
+真实地点的纪实摄影，建筑和风光摄影的拍法，中画幅相机，清晰的自然日光，前后都清楚，
+【阴天柔光／清晨低角度暖阳】，远处少许薄雾，暗处够深、亮处够亮，[主体]占满画面大部分，
+周围环境是低调的灰色和深绿，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
+```
+
+不想要的东西（文字、水印、签名、标志、霓虹、发光粒子、夜景、卡通）放进工具的"反向提示词"或"不希望出现"一栏。工具没有这一栏就不写：写进正文，反而可能把它画出来。
+
+**世界段**（每组换）：
+
+```
+[a familiar place] built as [a real-world prototype: its literal shape, size and material],
 [how it grows together with nature], set in [environment],
-[main color + material] on [main part], [contrast color] on [second part], [accent color] on [small parts],
+[main color] covers most of the [main part], [contrast color] on [second part], [accent color] on [small parts],
 [three signs of daily life]
 ```
 
 ```
-[熟悉的场所]，造型来自[现实原型]并[放大／换了环境]，[怎样和自然长在一起]，位于[环境]，
-[主体部件]是[主色][材料]，[第二部件]是[对比色]，[小部件]用[点缀色]，
+[熟悉的场所]，造型来自[现实原型]：直接写它的形状、大小、材料，[怎样和自然长在一起]，位于[环境]，
+[主色]盖住[主体部件]的大部分，[第二部件]是[对比色]，[小部件]用[点缀色]，
 [三样生活痕迹]
 ```
 
-**镜头变量**（每格换）：
+写世界段的三条规矩：
+
+- 不写"像……"，直接写形状。比喻会被画成真的。
+- 主色是一个明确的颜色，不是白、米、木色。
+- 不用会把母题拉回常见东西的词（森林、船、宫殿），并把那样东西写进排除项。
+
+**镜头段**（每格换）：
 
 | 镜头 | 英文 | 中文 |
 |---|---|---|
-| 全貌·航拍 | aerial establishing shot | 航拍全景 |
+| 全貌·航拍 | drone photograph from high above, looking down at [subject] | 无人机从高处往下拍[主体] |
 | 全貌·远景 | wide shot from a distant ridge | 从远处山脊看的远景 |
 | 走进去·透过前景 | eye-level view framed by [foreground] | 人眼高度，透过[前景]看过去 |
 | 走进去·过肩 | over-the-shoulder view of a traveler looking at [subject] | 越过旅人肩膀看向[主体] |
@@ -128,7 +137,7 @@ serene, orderly and lived-in, highly detailed
 | 细节·从里往外 | interior view looking out | 从室内往外看 |
 | 俯视 | top-down view | 正上方俯视 |
 
-一组三格：世界和常量一字不动，只换镜头那一段。
+一组三格：世界段和固定段一字不动，只换镜头段。过肩镜头里前景那个人可以大，其余的人仍然很小。
 
 ## 6. 把审美锁住
 
@@ -140,24 +149,28 @@ serene, orderly and lived-in, highly detailed
 - 不拿这 11 张别人的原图当参考。学的是规则，母版要是你自己的。
 - 工具参数会更新，以你用的版本为准。
 
+**母题跑偏时，用真实照片锁形状。** 文字怎么写都被画成别的东西时，把一张真实原型的照片（真的管虫、真的织布鸟巢、真的晾纸场）当参考图一起放进去，比再加文字更管用。
+
 **按标准挑图。** 一个提示词出 20–40 张，过这张清单，全过才留：
 
+- [ ] 母题对：没被画成别的东西
+- [ ] 机位对：要航拍就是航拍
+- [ ] 主体有一个一眼可见的颜色，约一成多面积；环境低调
 - [ ] 缩到手机封面大小，还能一眼认出大轮廓
-- [ ] 去掉颜色看黑白，前、中、后三层分得开
-- [ ] 鲜艳颜色只在主体上，约一到两成面积
+- [ ] 去掉颜色看黑白，前、中、后三层分得开，暗处够深
 - [ ] 光是白天的白光或暖光，没有彩色灯和特效
-- [ ] 只有一个母题，没有混进第二个奇观
+- [ ] 只有一个母题，没混进宝塔、瀑布、石拱这类第二个奇观
 - [ ] 人很小、在做事；至少三样生活痕迹
 - [ ] 情绪安静，看了想去
-- [ ] 没有乱码字、畸形的人、断掉或穿错的结构
+- [ ] 没有乱码字、水印、畸形的人、断掉或穿错的结构
 - [ ] 三格放在一起，像同一个地方、同一天
 
 **统一后期**（按实测）：
 
+- 拉开明暗：AI 原图常常偏灰、偏平。参考图暗处更深、亮处更亮，后期把对比拉到这个程度。
 - 高光留余地：发白的像素控制在 2% 以内（11 张都在 2% 以内）。
-- 光色只用白或暖黄；阴影大多保持接近中性，不调成好莱坞大片那种青色阴影。紫色世界的阴影可以带一点紫。
+- 光色只用白或暖黄；暗部大多保持接近中性，别让整张发青。紫色世界的阴影可以带一点紫。
 - 暗调画面可以压得很黑：圆屋村和树洞村有 7%–23% 的画面接近纯黑，暗部就是画框。
-- 整体饱和度偏低，鲜艳颜色只留在主体上。
 - 一个系列的所有图用同一套调色预设。
 
 **统一版式**：竖版三联 1440×1920，三格各 1440×617 上下拼接，底部 69 像素品牌条；横版单帧 1440×810，画面 1440×602，上下各 104 像素黑边。
@@ -178,8 +191,8 @@ serene, orderly and lived-in, highly detailed
 - 酒红 + 灰薄荷（08）
 - 珊瑚粉 + 炭黑 + 芥末黄（09）
 - 苔绿 + 灰蓝 + 暖金（02、05、06）
-- 灰绿石 + 深木 + 雾白（07）
-- 白石 + 蓝灰 + 暖阳（11）
+- 灰绿石 + 深木 + 雾白（07，近单色，难度高）
+- 白石 + 蓝灰 + 暖阳（11，近单色，难度高）
 
 自己配新的：先选主色；再选色环上相对或接近相对的颜色当对比色，压暗压灰；最后选一个面积最小的暖色或黑色当点缀；环境保持灰、暗、雾。第 8 节的三套就是这样配出来的。
 
@@ -192,52 +205,54 @@ serene, orderly and lived-in, highly detailed
 
 ## 8. 示范：同一套审美，三个新题材
 
-三个题材都不在参考作品里，只用上面的规则拼出来。每组给一格，另外两格只换镜头那一段。
+三个题材都不在参考作品里，只用上面的规则拼出来。每组给一格，另外两格只换镜头段。
 
 **A. 峰林豆荚缆车站**（未来建筑）
-母题：豆荚。车厢是豆荚，站房是剥开的豆壳。挂在喀斯特峰林之间的藤状缆索上，站台种竹子。配色：豆绿车厢 / 象牙白结构 / 朱红门框和栏杆。生活痕迹：背竹篓的乘客、站台上的行李、小茶摊。光：清晨薄雾。
+母题：豆荚。车厢是一个个豆荚，站房是一整个剥开的豆壳，挂在喀斯特石峰之间的粗缆索上，站台边种竹子。配色：豆绿盖住车厢和站房 / 象牙白结构 / 朱红门框和栏杆。生活痕迹：背竹篓的乘客、站台上的行李、小茶摊。光：清晨低角度暖阳。
 
 ```
-aerial establishing shot,
-a mountain cable-car station built as giant pea pods, the cabins are glossy pea-green pods and the station is a split-open pod shell,
-hanging from vine-like cables strung between karst peaks, bamboo groves planted along the platforms, set among misty limestone pinnacles,
-pea-green lacquered cabins, ivory-white ribbed structure, vermilion door frames and railings,
+drone photograph from high above, looking down at a mountain cable-car station among karst peaks,
+the cabins are giant glossy pea pods and the station is one huge split-open pea pod shell,
+hanging from thick cables strung between limestone pinnacles, bamboo planted along the platforms,
+glossy pea-green covers most of the cabins and the station shell, ivory-white ribbed structure, vermilion door frames and railings,
 passengers carrying bamboo back-baskets, luggage on the platform, a small tea stall,
-cinematic concept art shot like architectural and travel photography, photorealistic materials, wide-angle lens, deep focus,
-daytime soft morning haze, layered atmospheric mist fading into the distance,
-muted natural surroundings, vivid color only on the main structure,
-tiny people seen from behind going about daily life for scale, serene, orderly and lived-in, highly detailed
---ar 7:3 --style raw --no text, neon, glow particles, night, oversaturated, cartoon
+documentary photograph of a real place, architectural and landscape photography,
+shot on a medium format camera, crisp natural daylight, deep focus,
+low warm morning sun, a little distant mist,
+deep shadows and bright highlights, the pea-pod station fills most of the frame,
+surroundings in muted greys and dark greens, tiny people far away for scale, calm and lived-in
+--ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon, pagoda, lanterns
 ```
 
 **B. 高原河谷晒盐村**（东方田园）
-母题：盐的结晶。原型是西南高原架在木桩上的盐田，层层叠叠像晶体台阶，顺着河谷山坡铺上去。配色：盐白盐田 / 赭红泥墙和土坡 / 湖青卤水池。生活痕迹：背篓、晾晒的布、牦牛、刮盐的人。光：低角度暖阳。
+母题：架在木桩上的盐田。几百块方形浅池顺着河谷山坡一层层往上排。配色：桃粉色的盐结晶和卤水盖住大部分盐田 / 深褐木桩和泥墙 / 少量青绿色储水池。生活痕迹：背篓、晾晒的布、牦牛、刮盐的人。光：清晨低角度暖阳。
 
 ```
-越过一个背着竹篓的村民肩膀看过去，
-高原河谷里的晒盐村，层层叠叠的木架盐田像一级级晶体台阶顺着山坡铺上去，盐田架在木桩上，下面是河谷，远处是雪山，
-盐田表面是雪白的盐结晶，村子的泥墙和土坡是赭红色，卤水池是湖青色，
+越过一个背着竹篓的村民肩膀，看向高原河谷里的晒盐村，
+几百块方形浅池盐田架在木桩上，一层层顺着山坡往上排，下面是河谷，远处是雪山，
+桃粉色的盐结晶和卤水盖住大部分盐田，木桩和泥墙是深褐色，少量青绿色的储水池，
 晾晒的布、牦牛、正在刮盐的村民，
-电影感概念设计，用建筑摄影和旅行纪实的拍法，写实材质，广角镜头，前后都清楚，
-白天低角度暖阳，远处层层雾气，周围环境颜色低调自然，鲜艳颜色只出现在主体上，
-画面里有很小的人物背影在做日常的事，宁静、有秩序、有人生活的气氛，细节丰富，宽银幕比例。
-不要：文字、霓虹灯、发光粒子、夜景、过度饱和、卡通
+真实地点的纪实摄影，建筑和风光摄影的拍法，中画幅相机，清晰的自然日光，前后都清楚，
+清晨低角度暖阳，远处少许薄雾，暗处够深、亮处够亮，盐田占满画面大部分，
+周围环境是低调的灰色和深绿，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
 ```
 
-**C. 冰原珊瑚林**（外星生态）
-母题：珊瑚。扇形和脑形的巨型珊瑚从冰原裂缝里长出来，冰层里冻着更早的珊瑚。配色：珊瑚橙 / 冰蓝灰 / 炭黑冰缝。外星题材的生活痕迹换成"有人来过"：拉雪橇的探险者、插在冰上的标记旗、雪地脚印。光：阴天柔光。
+反向提示词栏：文字、水印、签名、标志、霓虹、发光粒子、夜景、卡通、宝塔
+
+**C. 冰原珊瑚田**（外星生态）
+母题：珊瑚。扇形和脑形的巨型珊瑚从冰原裂缝里长出来，冰层里冻着更早的珊瑚。配色：珊瑚橙盖住大部分珊瑚 / 冰蓝灰 / 炭黑冰缝。外星题材的生活痕迹换成"有人来过"：拉雪橇的探险者、插在冰上的标记旗、雪地脚印。光：阴天柔光。
 
 ```
-close-up of the porous coral surface with the ice field stretching beyond,
-an alien forest of giant fan-shaped and brain-shaped corals growing out of cracks in a polar ice sheet, older corals frozen inside the clear ice,
-set on a vast ice field with distant ice cliffs,
-coral-orange porous coral, pale blue-grey ice, charcoal-black ice fissures,
+eye-level wide shot across a polar ice sheet,
+a field of giant fan-shaped and brain-shaped corals growing out of cracks in the ice, older corals frozen inside the clear ice, distant ice cliffs,
+coral-orange covers most of the corals, pale blue-grey ice, charcoal-black ice fissures,
 a lone explorer pulling a sled in the distance, a marker flag planted in the ice, footprints in the snow,
-cinematic concept art shot like architectural and travel photography, photorealistic materials, wide-angle lens, deep focus,
-daytime soft overcast light, layered atmospheric mist fading into the distance,
-muted natural surroundings, vivid color only on the main structure,
-tiny people seen from behind going about daily life for scale, serene, orderly and lived-in, highly detailed
---ar 7:3 --style raw --no text, neon, glow particles, night, oversaturated, cartoon
+documentary photograph of a real place, architectural and landscape photography,
+shot on a medium format camera, crisp natural daylight, deep focus,
+soft overcast light, a little distant mist,
+deep shadows and bright highlights, the coral field fills most of the frame,
+surroundings in muted greys and dark greens, tiny people far away for scale, calm and lived-in
+--ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon, trees, underwater, fish
 ```
 
 ## 9. 原创与发布
