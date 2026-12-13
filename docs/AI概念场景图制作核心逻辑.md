@@ -1,304 +1,261 @@
-# AI 概念场景图：制作核心逻辑
+# AI 概念场景图：审美核心逻辑
 
-拆解对象：聊天里提供的 11 张参考作品（水印 DiSanXian / MenWangXing，发布在小红书）。原图是他人作品，没有放进仓库；文中 01–11 按发图顺序编号。尺寸和配色数字是对原图实测的；标"推断"的是根据画面做的判断，不是作者本人的说法。
+这份文档讲两件事：聊天里那 11 张参考作品（水印 DiSanXian / MenWangXing）背后共同的审美是什么，以及怎么用 AI 稳定地做出同一种审美的**新作品**。不讲单张怎么复刻；11 张图只当证据用，编号 01–11 按发图顺序。原图是他人作品，没有放进仓库。数字都是对原图实测的；标"推断"的是根据画面做的判断。
 
-## 结论
+## 核心：奇在设计，真在拍法，静在情绪
 
-这类图好看，靠的是出图之前的四个决定，AI 只负责最后一步：
+- **奇在设计**：每个世界只有一个从现实借来的形式母题（鳞片、树、地衣、晶簇……），套在大家熟悉的功能上（村子、港口、学校），再配一套设计过的两三色配色。
+- **真在拍法**：像建筑摄影和旅行纪实那样拍。真实材料、白天自然光、前后都清楚、雾气分层、人很小、到处是生活痕迹。
+- **静在情绪**：宁静、有秩序、有人安居，看了想去。没有战斗、怪物、废墟、特效。
 
-1. **设定**：一个熟悉的功能 + 一个陌生的形态 + 一个反常的环境。港口很普通，放到云海上就成了新东西。
-2. **配色**：大面积压暗、压灰，只留一到两成画面给一两种浓烈的颜色。
-3. **镜头**：同一个地方拍三个镜头——全貌、人走进去的视角、材质细节。
-4. **包装**：统一电影宽画幅和品牌条，让每组图都像同一部电影的设定截图。
+除了设计本身，其他一切都克制。AI 的默认倾向正好相反：爱加饱和、加发光、加戏剧性、把东西堆满。所以用 AI 做这种图，核心工作是四件事：
 
-真正花工夫的是两件事：从大量出图里挑出对的那一张，以及让三个镜头看起来是同一个地方。
+1. 把审美写成每张都不变的提示词（第 5 节）；
+2. 主动压住 AI 的默认倾向（第 4 节）；
+3. 用自己的母版锁住风格，按固定标准挑图（第 6 节）；
+4. 统一后期和版式（第 6 节）。
 
-## 1. 作品形态（实测）
+AI 负责渲染和出变体，审美由人来定、由人来挑。
 
-| 版式 | 整图 | 画面区 | 其他 |
-|---|---|---|---|
-| 竖版三联（01、03、04、07–11） | 1440×1920，3:4 | 三格各 1440×617（约 2.33:1），上下无缝拼接 | 底部 69 像素黑色品牌条 |
-| 横版单帧（02、05、06） | 1440×810，16:9 | 1440×602，即 2.39:1 电影宽银幕 | 上下各 104 像素黑边，书法标题压在画面下沿中央 |
+## 1. 奇在设计
 
-品牌条：左右各一个作者标志，中间是书法标题，两侧配横线和圆点。右下角"小红书号"和"小红书"角标是平台保存图片时加的，不是作者的设计。
+**一个世界，一个母题，在大、中、小三个尺度上重复。**
+01 大的是一整片弯曲屋顶，中的是一排排鳞片，小的是每片鳞片的釉面；08 是树干、树枝、居住舱、窗户；03 是球心、放射的触手、喇叭口、珍珠颗粒；07 是峡谷、梯田和廊架、成百个簸箕；10 是丘群、裂缝、孔洞和金色矿点；圆屋村是树林、圆屋、屋顶苔藓。同一个单元反复出现，画面细密但不乱。
+做法：先用一句话说清母题，例如"城市长成树，房间是挂在枝头的果实"。画面里不再出现第二个奇观。
 
-为什么这样包装（推断）：
+**母题从现实里借，再改尺度或换环境。**（原型为推断）
+08 像新加坡滨海湾的"超级树"加上胶囊公寓；09 是解构主义建筑；03 像放大的杯状地衣或海葵；10 像荒原上的风化岩丘，质感像发面或真菌；07 来自西南山区的梯田、晒药簸箕和峡谷栈道；11 是地中海式白色灯塔港搬到了云海上。现实原型负责"可信"，改尺度、换环境负责"新"。
+做法：找母题去看真实的东西，比如建筑流派、乡土建筑、动植物、地貌、器物，而不是看别人的奇幻图。
 
-- 小红书封面是 3:4。三格竖拼，一个封面同时露出三个镜头，信息量是单张的三倍。
-- 2.39:1 宽画幅加黑边是电影画面的标志。同一张图裁成电影画幅后，读者会把它当成"某部电影或游戏的设定"，而不是一张壁纸。
+**人造物和自然长在一起。**
+没有一张是孤零零的建筑或纯荒野：建筑退台上种花园、屋顶长苔藓、城市长成树、港口长在悬崖上、药圃顺着峡谷开。外星题材也一样，是生物扎根在地貌里。
 
-判断为 AI 生成的依据（推断）：09 楼面上那行字母是不成词的乱码；三格之间的细节并不严格对得上；大量重复单元有细碎的不规则变形。
+**配色是设计出来的，而且只给主体。**
+每个世界一套两三色的配色：紫 + 黄绿 + 橙、酒红 + 薄荷绿、珊瑚粉 + 炭黑 + 芥末黄、苔绿 + 灰蓝 + 暖金。实测 11 张里有 10 张的鲜艳部分不超过画面的 22%，其余是灰、暗、雾（见附录配色图）。
+颜色来自材料，比如釉面瓦、涂装钢、彩色混凝土、苔藓、矿脉，不来自彩色灯光。实测每张最亮的部分颜色都很淡或偏暖黄，光本身是白天的白光或暖光，鲜艳的颜色都在物体表面。
+配法：主色给主体；对比色选色环上相对或接近相对的颜色（紫和黄绿、红和绿、橙和蓝），并压低一点浓度；点缀色面积最小，放在边线、管道、灯光、衣服上。
 
-## 2. 设定：熟悉的功能 × 陌生的形态 × 反常的环境
+**大形简单，细节密集。**
+缩到手机封面那么小，仍能认出一道弯曲的屋顶、一棵树形结构、一个星形、一个球。细节都收在大形里面。
 
-| # | 作品 | 熟悉的功能 | 陌生的形态 | 反常的环境 | 证明"有人在这里"的物件 |
-|---|---|---|---|---|---|
-| 01 | 雨林鳞片建筑 | 度假建筑、观景平台 | 层层叠叠的鳞片屋顶 | 雨林山脊、云雾 | 廊桥行人、玻璃温室、泳池 |
-| 02 05 06 | 林间圆屋村 | 山村、牧场 | 苔藓厚顶的圆石屋，加葫芦、红幡、塔式小顶 | 巨树林、晨雾 | 羊群、晾衣绳、木桶、炊烟、栈道 |
-| 03 | 紫色喇叭外星植物 | 一株植物 | 珍珠团 + 触手 + 喇叭口 | 灰白外星荒原 | 根系扎进岩石，远处有同类和巨型伞菌 |
-| 04 | 巨树树洞村 | 村口、桥 | 倒伏巨树的空心树干当门洞 | 林谷、峡谷 | 木桥、楼梯、羊、穿斗篷的人 |
-| 07 | 峡谷药谷 | 种药、晒药 | 悬崖梯田 + 挂满簸箕的木廊架 | 雾中深峡 | 簸箕里的药材、跌水、远处楼阁 |
-| 08 | 红色树形城市 | 住宅、步行街 | 结构是树干树枝，居住舱挂在枝头 | 高楼群中 | 行人、电梯、阳台盆栽、站台 |
-| 09 | 珊瑚粉解构学院 | 大学教学楼 | 尖锐三角体，星形平面 | 普通校园 | 台阶、学生、玻璃教室、屋顶花园 |
-| 10 | 紫色菌丘荒原 | 一片地貌 | 像发酵面团或真菌的巨型丘体 | 外星荒原 | 穿探险装的人 |
-| 11 | 云海灯塔港 | 货运港口 | 白石灯塔、木吊车、环形码头 | 浮在云海上的悬崖岛 | 货箱、吊篮、飞艇、栈桥 |
+## 2. 真在拍法
 
-三条规律：
+**像摄影，不像绘画。** 材质是真实的：混凝土的颗粒、木纹、苔藓、珍珠光泽。很少用背景虚化，前后基本都清楚。机位用建筑摄影和航拍的习惯：航拍俯瞰、人眼高度、低角度仰视。
 
-- **功能必须一眼看懂。** 观众先认出"这是港口、村子、学校"，才会去找哪里不一样。
-- **陌生只放一到两处。** 要么改形态（建筑长出鳞片、城市长成树），要么改环境（港口浮在云海、村子藏进树洞），其余照现实来。全部陌生就看不懂了。
-- **每张至少三样生活痕迹。** 羊、晾衣绳、木桶、葫芦、货箱、簸箕、行人、温室、泳池。这些东西证明有人住、有人干活，可信度主要靠它们。
+**只拍白天。** 11 张全部是白天：晨雾、阴天柔光、低角度暖阳。没有夜景、霓虹、暴雨。
 
-想题材时，从下面三列各挑一个组合，再筛掉不好看的：
+**雾分前中后。** 前景暗或带遮挡（树干、树洞、木架、吊车），中景清楚，远景发白。
 
-| 熟悉的功能 | 陌生的形态 | 反常的环境 |
+**人很小、多是背影、在做日常的事。** 有人的 10 张里，人都只是比例尺：放羊、晒药、搬货、走路、远眺。没有一张是人物正脸特写。
+
+**世界在运转。** 炊烟在冒、吊车在吊、簸箕里有药、泳池里有水、羊在吃草、晾衣绳上挂着衣服。每张至少三样这种痕迹。
+
+## 3. 静在情绪
+
+**只有一种情绪：宁静、安居、想去。** 外星题材也是一个人安静地看，不是危险。
+
+**有秩序。** 梯田、环形码头、星形平面、整齐的鳞片和舱体。秩序让人安心，也是"被认真设计过"的证据。
+
+**呈现成一次参观。** 一组三格：远远看到它（全貌）、走进去（人的视角，常透过前景看）、凑近看（材质细节）。加上接近 2.39:1 的电影宽画幅和统一的品牌条，每组都像同一部电影、同一本设定集里的一页。
+
+## 4. AI 的默认倾向，以及怎么压住
+
+| AI 常见倾向 | 这种审美要的 | 提示词怎么写 / 图怎么挑 |
 |---|---|---|
-| 港口、驿站、集市、学校、寺庙、温泉、车站、图书馆、酒坊、药铺、渔村、牧场 | 鳞片、贝壳、珊瑚、蜂巢、树根、菌褶、羽毛、折纸、骨骼、豆荚、花萼、晶簇 | 云海、悬崖、雨林、冰原、沙海、巨树内部、峡谷、外星荒原、海底、火山口 |
+| 满屏鲜艳 | 鲜艳只给主体，约一到两成 | 写清每个颜色在哪个部件上，环境写低调自然；挑图时去掉颜色看 |
+| 发光粒子、魔法光效、彩色灯 | 白天自然光，颜色来自材料 | 排除 glow、neon；写材料本身的颜色 |
+| 阴沉天空、末日、战斗 | 宁静的白天 | 写具体时间和天气 |
+| 人物当主角、正脸 | 小人、背影、在做事 | 写 tiny people seen from behind, going about daily life |
+| 堆形容词（史诗、梦幻、绝美） | 写材料和构造 | 用名词：什么材料、怎么搭、什么形状 |
+| 什么奇观都往里放 | 一个母题 | 一条提示词只写一个母题 |
+| 背景虚化 | 前后都清楚 | 写 deep focus、architectural photography |
+| 乱码文字 | 没有字 | 排除 text |
 
-例如：渔村 × 贝壳 × 冰原；图书馆 × 菌褶 × 巨树内部；车站 × 豆荚 × 悬崖。
+这些倾向来自使用经验，不同工具和版本程度不同。
 
-## 3. 配色：大面积压暗压灰，小面积撞色
+## 5. 三层提示词
+
+提示词分三层：**审美常量**每张都一样；**世界变量**每组换一次；**镜头变量**每格换一次。拼装顺序是镜头、世界、常量。下面分行写是为了好读，用的时候连成一行。
+
+**审美常量**（写一次，以后不动；光线三选一，同一组三格用同一种）：
+
+```
+cinematic concept art shot like architectural and travel photography,
+photorealistic materials, wide-angle lens, deep focus,
+daytime [soft morning haze | soft overcast light | low warm sunlight],
+layered atmospheric mist fading into the distance,
+muted natural surroundings, vivid color only on the main structure,
+tiny people seen from behind going about daily life for scale,
+serene, orderly and lived-in, highly detailed
+--ar 7:3 --style raw --no text, neon, glow particles, night, oversaturated, cartoon
+```
+
+三联的每格用 `--ar 7:3`，横版单帧用 `--ar 12:5`。中文模型用：
+
+```
+电影感概念设计，用建筑摄影和旅行纪实的拍法，写实材质，广角镜头，前后都清楚，
+白天【清晨薄雾柔光／阴天柔光／低角度暖阳】，远处层层雾气，
+周围环境颜色低调自然，鲜艳颜色只出现在主体上，
+画面里有很小的人物背影在做日常的事，宁静、有秩序、有人生活的气氛，细节丰富，宽银幕比例。
+不要：文字、霓虹灯、发光粒子、夜景、过度饱和、卡通
+```
+
+**世界变量**（每组换）：
+
+```
+[a familiar place] built as [motif from a real-world prototype, scaled up or moved],
+[how it grows together with nature], set in [environment],
+[main color + material] on [main part], [contrast color] on [second part], [accent color] on [small parts],
+[three signs of daily life]
+```
+
+```
+[熟悉的场所]，造型来自[现实原型]并[放大／换了环境]，[怎样和自然长在一起]，位于[环境]，
+[主体部件]是[主色][材料]，[第二部件]是[对比色]，[小部件]用[点缀色]，
+[三样生活痕迹]
+```
+
+**镜头变量**（每格换）：
+
+| 镜头 | 英文 | 中文 |
+|---|---|---|
+| 全貌·航拍 | aerial establishing shot | 航拍全景 |
+| 全貌·远景 | wide shot from a distant ridge | 从远处山脊看的远景 |
+| 走进去·透过前景 | eye-level view framed by [foreground] | 人眼高度，透过[前景]看过去 |
+| 走进去·过肩 | over-the-shoulder view of a traveler looking at [subject] | 越过旅人肩膀看向[主体] |
+| 细节·仰视 | low-angle view under the [eaves / structure] | 在[屋檐／结构]下仰视 |
+| 细节·特写 | close-up of the [material] surface | [材料]表面特写 |
+| 细节·从里往外 | interior view looking out | 从室内往外看 |
+| 俯视 | top-down view | 正上方俯视 |
+
+一组三格：世界和常量一字不动，只换镜头那一段。
+
+## 6. 把审美锁住
+
+**先攒自己的母版。** 按上面的方法做出 20–30 张自己满意、通过挑图标准的图，作为以后所有作品的风格参考：
+
+- Midjourney：用这些图做情绪板或风格参考（`--sref`），固定 `--style raw` 和风格强度。
+- 即梦等支持参考图的工具：每次上传 1–3 张母版图做风格参考。
+- 本地模型（如 Flux）：用 20–40 张母版训练一个自己的风格模型。
+- 不拿这 11 张别人的原图当参考。学的是规则，母版要是你自己的。
+- 工具参数会更新，以你用的版本为准。
+
+**按标准挑图。** 一个提示词出 20–40 张，过这张清单，全过才留：
+
+- [ ] 缩到手机封面大小，还能一眼认出大轮廓
+- [ ] 去掉颜色看黑白，前、中、后三层分得开
+- [ ] 鲜艳颜色只在主体上，约一到两成面积
+- [ ] 光是白天的白光或暖光，没有彩色灯和特效
+- [ ] 只有一个母题，没有混进第二个奇观
+- [ ] 人很小、在做事；至少三样生活痕迹
+- [ ] 情绪安静，看了想去
+- [ ] 没有乱码字、畸形的人、断掉或穿错的结构
+- [ ] 三格放在一起，像同一个地方、同一天
+
+**统一后期**（按实测）：
+
+- 高光留余地：发白的像素控制在 2% 以内（11 张都在 2% 以内）。
+- 光色只用白或暖黄；阴影大多保持接近中性，不调成好莱坞大片那种青色阴影。紫色世界的阴影可以带一点紫。
+- 暗调画面可以压得很黑：圆屋村和树洞村有 7%–23% 的画面接近纯黑，暗部就是画框。
+- 整体饱和度偏低，鲜艳颜色只留在主体上。
+- 一个系列的所有图用同一套调色预设。
+
+**统一版式**：竖版三联 1440×1920，三格各 1440×617 上下拼接，底部 69 像素品牌条；横版单帧 1440×810，画面 1440×602，上下各 104 像素黑边。
+
+## 7. 持续出新题材
+
+**题材 = 熟悉的场所 × 现实原型 × 反常环境。** 三列各挑一个：
+
+- 熟悉的场所：港口、驿站、集市、学校、寺庙、温泉、车站、图书馆、酒坊、药铺、渔村、牧场、盐田
+- 现实原型：
+  - 自然形态：鳞片、贝壳、珊瑚、蜂巢、菌褶、地衣、豆荚、种子、羽毛、晶簇、树根、海葵
+  - 建筑：参数化曲面、解构主义、胶囊建筑、粗野主义、土楼、吊脚楼、窑洞、廊桥、风车、灯塔
+- 反常环境：云海、悬崖、雨林、喀斯特峰林、冰原、盐湖、沙海、峡谷、巨树内部、外星荒原、火山口
+
+**配色故事库。** 参考作品里的六套可以直接当起点：
+
+- 黄绿 + 紫 + 橙（01、03、10）
+- 酒红 + 灰薄荷（08）
+- 珊瑚粉 + 炭黑 + 芥末黄（09）
+- 苔绿 + 灰蓝 + 暖金（02、05、06）
+- 灰绿石 + 深木 + 雾白（07）
+- 白石 + 蓝灰 + 暖阳（11）
+
+自己配新的：先选主色；再选色环上相对或接近相对的颜色当对比色，压暗压灰；最后选一个面积最小的暖色或黑色当点缀；环境保持灰、暗、雾。第 8 节的三套就是这样配出来的。
+
+**两种系列做法。**
+
+- 同一套配色，换题材：01 建筑、03 植物、10 地貌用的是同一套紫 + 黄绿 + 橙（推断是有意为之）。
+- 同一个世界，换地点：02、04、05、06 像是同一个圆屋村世界的不同角落（推断）。
+
+**个人标志物。** 作者在西式圆屋里放葫芦、红幡、塔式小顶，形成自己的辨识度（推断）。你也选一两样自己的东西，让它在系列里反复出现。
+
+## 8. 示范：同一套审美，三个新题材
+
+三个题材都不在参考作品里，只用上面的规则拼出来。每组给一格，另外两格只换镜头那一段。
+
+**A. 峰林豆荚缆车站**（未来建筑）
+母题：豆荚。车厢是豆荚，站房是剥开的豆壳。挂在喀斯特峰林之间的藤状缆索上，站台种竹子。配色：豆绿车厢 / 象牙白结构 / 朱红门框和栏杆。生活痕迹：背竹篓的乘客、站台上的行李、小茶摊。光：清晨薄雾。
+
+```
+aerial establishing shot,
+a mountain cable-car station built as giant pea pods, the cabins are glossy pea-green pods and the station is a split-open pod shell,
+hanging from vine-like cables strung between karst peaks, bamboo groves planted along the platforms, set among misty limestone pinnacles,
+pea-green lacquered cabins, ivory-white ribbed structure, vermilion door frames and railings,
+passengers carrying bamboo back-baskets, luggage on the platform, a small tea stall,
+cinematic concept art shot like architectural and travel photography, photorealistic materials, wide-angle lens, deep focus,
+daytime soft morning haze, layered atmospheric mist fading into the distance,
+muted natural surroundings, vivid color only on the main structure,
+tiny people seen from behind going about daily life for scale, serene, orderly and lived-in, highly detailed
+--ar 7:3 --style raw --no text, neon, glow particles, night, oversaturated, cartoon
+```
+
+**B. 高原河谷晒盐村**（东方田园）
+母题：盐的结晶。原型是西南高原架在木桩上的盐田，层层叠叠像晶体台阶，顺着河谷山坡铺上去。配色：盐白盐田 / 赭红泥墙和土坡 / 湖青卤水池。生活痕迹：背篓、晾晒的布、牦牛、刮盐的人。光：低角度暖阳。
+
+```
+越过一个背着竹篓的村民肩膀看过去，
+高原河谷里的晒盐村，层层叠叠的木架盐田像一级级晶体台阶顺着山坡铺上去，盐田架在木桩上，下面是河谷，远处是雪山，
+盐田表面是雪白的盐结晶，村子的泥墙和土坡是赭红色，卤水池是湖青色，
+晾晒的布、牦牛、正在刮盐的村民，
+电影感概念设计，用建筑摄影和旅行纪实的拍法，写实材质，广角镜头，前后都清楚，
+白天低角度暖阳，远处层层雾气，周围环境颜色低调自然，鲜艳颜色只出现在主体上，
+画面里有很小的人物背影在做日常的事，宁静、有秩序、有人生活的气氛，细节丰富，宽银幕比例。
+不要：文字、霓虹灯、发光粒子、夜景、过度饱和、卡通
+```
+
+**C. 冰原珊瑚林**（外星生态）
+母题：珊瑚。扇形和脑形的巨型珊瑚从冰原裂缝里长出来，冰层里冻着更早的珊瑚。配色：珊瑚橙 / 冰蓝灰 / 炭黑冰缝。外星题材的生活痕迹换成"有人来过"：拉雪橇的探险者、插在冰上的标记旗、雪地脚印。光：阴天柔光。
+
+```
+close-up of the porous coral surface with the ice field stretching beyond,
+an alien forest of giant fan-shaped and brain-shaped corals growing out of cracks in a polar ice sheet, older corals frozen inside the clear ice,
+set on a vast ice field with distant ice cliffs,
+coral-orange porous coral, pale blue-grey ice, charcoal-black ice fissures,
+a lone explorer pulling a sled in the distance, a marker flag planted in the ice, footprints in the snow,
+cinematic concept art shot like architectural and travel photography, photorealistic materials, wide-angle lens, deep focus,
+daytime soft overcast light, layered atmospheric mist fading into the distance,
+muted natural surroundings, vivid color only on the main structure,
+tiny people seen from behind going about daily life for scale, serene, orderly and lived-in, highly detailed
+--ar 7:3 --style raw --no text, neon, glow particles, night, oversaturated, cartoon
+```
+
+## 9. 原创与发布
+
+- 学规则，不搬图：别人的原图不做风格参考，也不拿来垫图；母版用你自己的。
+- 苔藓圆屋村很接近一部知名奇幻电影里的村庄造型。做同类题材时加入自己的元素，提示词里不写电影名和角色名。
+- 发布前修掉乱码文字和畸形的地方。
+- 国内平台发布 AI 生成的图片需要标明。《人工智能生成合成内容标识办法》自 2025 年 9 月 1 日起施行，发布时按平台要求声明内容由 AI 生成。
+
+## 附录：实测数据
 
 ![11 张参考作品的实测配色](images/ai-concept-palettes.png)
 
 右侧两列：前一个数是高饱和（颜色明显浓烈）的像素占比，后一个数是接近黑色的像素占比。
 
-11 张里有 10 张的浓烈部分不超过 22%（中位数约 12%）。唯一例外是 09 学院（约 38%），因为它的主角就是那面珊瑚粉墙。具体有四种做法：
-
-1. **撞色型（01、03、10、08）**：一对互补或接近互补的颜色当主角。03 的紫色和黄绿各占约 10%–12%，其余全是珍珠白和灰；10 用紫色铺满，裂缝里藏薄荷绿和金橙；01 是黄绿鳞片 + 紫色边线 + 橙色管道。08 的红和绿本是一对互补色，但酒红和灰薄荷都压低了浓度（浓烈部分只有约 6%），对比强但不刺眼。
-2. **单色主角型（09）**：珊瑚粉约占 28%，炭黑做阴影，芥末黄做点缀。
-3. **暗调聚光型（02、04、05、06）**：约 40%–56% 的画面是深暗部，只有逆光照到的苔藓亮起来（黄绿约 9%–13%）。暗部本身就是画框，光只给重点。
-4. **近单色型（07、11）**：07 浓烈部分只有约 0.3%，只用灰绿石头、深色木头和白雾，靠明暗和雾气分层；11 约 2%，蓝灰云海配暖白石头和木色，只有阳光是暖的。
-
-**值得学的系列做法（推断）**：01 建筑、03 植物、10 地貌用的是同一套紫 + 黄绿/薄荷绿 + 橙金。作者很可能在用一套配色分别做建筑、生物、地貌——配色不变、题材轮换，系列感由此而来。
-
-落到自己的图上：
-
-- 先定三个颜色：主色（给主体）、对比色（与主色互补或接近互补：紫和黄绿、红和绿、橙和蓝）、点缀色（面积最小，放在边线、管道、灯光、人物衣服上）。
-- 浓烈的颜色只给主体。天空、雾、岩石、森林保持灰、暗、淡。
-- 三个颜色写进提示词，三个镜头用同一句配色描述。
-
-## 4. 镜头：一个地方拍三个镜头
-
-三种镜头分工：
-
-- **全貌**：航拍或远景，交代整体轮廓和它与环境的关系。
-- **走进去**：人的视角，常带前景遮挡（树洞、晒药架、飞艇缆绳）或人物背影，回答"人怎么到这里、在这里做什么"。
-- **细节**：近景、仰视或室内，交代材质和构造。
-
-8 组三联图的实际排法（从上到下）：
-
-- 01：鳞片屋顶近景（细节）→ 雨林山脊全貌（全貌）→ 屋檐下的廊桥和行人（走进去）
-- 03：植物特写（细节）→ 植物与远处巨型伞菌（全貌）→ 正上方俯视（换机位高度）
-- 04：树洞里的村子（全貌）→ 从树洞里往外看（走进去）→ 树洞外侧（全貌）
-- 07：峡谷全景（全貌）→ 晒药廊架内部往外看（走进去）→ 高处俯瞰到远处楼阁（全貌）
-- 08：广场上仰望（走进去）→ 正立面（全貌）→ 半空步道（走进去）
-- 09：外立面低角度仰视（全貌）→ 航拍星形平面（全貌）→ 中庭室内（细节）
-- 10：航拍荒原和小人（全貌）→ 裂缝前的背影（走进去）→ 过肩远眺（走进去）
-- 11：航拍港口加前景吊车（全貌）→ 从吊篮上过肩看灯塔（走进去）→ 侧面看吊车吊货（全貌）
-
-规律：
-
-- 三格的景别和机位高度不重复：至少一张从高处往下、一张在人眼高度。
-- 至少一格有清楚的人物，背影最好用，观众会代入。
-- 第一格放最抓眼的一张，不一定是全景（01、03 都把特写放第一格）。
-- 三格细节不必严格一致，只要材质、配色、光线方向、天气一致，观众就会当成同一个地方。
-
-## 5. 让图"像真的"的六个手法
-
-1. **小人当比例尺**：10 的探险者、11 吊篮上的人、01 廊桥上的行人、07 穿长衫的人。没有人，巨大的东西看不出巨大。
-2. **雾分出前中后**：几乎每张都有雾或云，越远越淡。前景暗，中景清楚，远景发白。
-3. **前景遮挡、画中画**：02、06 的树干和挂着的葫芦，04 的树洞，07 的晒药架，11 的吊车和飞艇。
-4. **同一单元大量重复**：鳞片、居住舱、簸箕、羊、紫色丘体、喇叭口。近处大、远处小，画面细密但不乱。
-5. **侧逆光**：太阳低、从侧后方来，带光束（02、06、11）和亮边，形体立刻有体积。
-6. **质感对比**：石头和苔藓、珍珠光面和粗糙根系、混凝土和植物。
-
-## 6. 制作流程
-
-**第 0 步：定系列。** 一个系列固定一套配色或一个世界观，连续做多组。配色和包装不变，观众更容易认出是你。
-
-**第 1 步：写设定卡**，每组一张：
-
-```
-名称：云海灯塔港
-功能：货运港口
-形态：白石灯塔、木制吊车、石拱桥
-环境：浮在云海上的悬崖岛
-三色：白石（主）/ 蓝灰云海（对比）/ 暖金阳光（点缀）
-光线：清晨低角度侧逆光，有光束
-生活痕迹：货箱、吊篮、飞艇、栈桥、搬运工
-人物：飞艇吊篮上的一个旅人（背影）
-三个镜头：航拍全貌 / 吊篮上过肩看灯塔 / 侧面看吊车吊货
-```
-
-**第 2 步：先出"全貌"定稿。** 同一句提示词出 20–40 张，挑形态最清楚、轮廓最好认的一张。这一张决定整组的材质和配色。
-
-**第 3 步：用定稿出另外两个镜头。** 提示词只改镜头那一段，其余一字不动，同时把定稿当参考图：
-
-- Midjourney：定稿作风格参考（`--sref` 加图片链接）和对象参考（V7 的 `--oref`）。
-- 支持多图参考或对话改图的模型（即梦、Gemini 图像、GPT 图像等）：上传定稿，写"同一个场景，换成从飞艇吊篮上越过旅人肩膀看灯塔的角度，其余不变"。
-- 各工具的参数会更新，以你用的版本为准。
-
-**第 4 步：三格一起调色。** 三张放在一起用同一套曲线：暗部同一种颜色，高光同一种颜色，整体亮度拉到接近。
-
-**第 5 步：放大、裁切。** 三联每格裁到 1440×617，单帧裁到 1440×602。
-
-**第 6 步：拼版。** 三联：1440×1920 画布，三格从上往下贴在第 0、617、1234 像素处，底部 1851–1920 放品牌条。单帧：1440×810 黑底，画面贴在第 104 像素处。
-
-**第 7 步：过第 9 节的自检清单。**
-
-## 7. 提示词模板
-
-Midjourney（英文更稳）：
-
-```
-cinematic concept art, [镜头], [主体：功能 + 形态], [环境], [材质细节],
-color palette of [主色], [对比色] and [点缀色], [生活痕迹], tiny people for scale,
-[光线], layered atmospheric mist, highly detailed matte painting, photorealistic
---ar 7:3 --style raw --no text
-```
-
-单帧横图把 `--ar 7:3` 换成 `--ar 12:5`。`--no text` 用来减少乱码文字。
-
-中文模型（如即梦）：
-
-```
-电影感概念设计图，[镜头]，[主体：功能＋形态]，位于[环境]，[材质细节]，
-配色以[主色]为主、[对比色]对比、[点缀色]点缀，[生活痕迹]，
-画面中有很小的人物体现尺度，[光线]，远处层层雾气，超精细，写实质感，宽银幕比例，画面中不要文字
-```
-
-镜头词：
-
-| 镜头 | 英文 | 中文 |
-|---|---|---|
-| 全貌·航拍 | aerial establishing shot, high angle | 航拍全景，高角度俯瞰 |
-| 全貌·远景 | wide shot from a distant ridge | 从远处山脊拍的远景 |
-| 走进去·画中画 | eye-level view framed by [前景] | 人眼高度，透过[前景]看出去 |
-| 走进去·过肩 | over-the-shoulder view of a traveler looking at [主体] | 越过旅人肩膀看向[主体] |
-| 细节·仰视 | low-angle view under the [屋檐/结构] | 在[屋檐/结构]下仰视 |
-| 细节·特写 | close-up of the [材质] surface | [材质]表面特写 |
-| 细节·室内 | interior atrium view looking up | 室内中庭向上看 |
-| 俯视 | top-down view | 正上方俯视 |
-
-光线词：
-
-- golden hour side backlight with god rays（黄金时段侧逆光，有光束）
-- soft overcast light（阴天柔光，适合外星、药谷这类灰调）
-- morning mist with sun rays through trees（晨雾里穿过树林的光）
-- warm low sunlight above a sea of clouds（云海上方的低角度暖阳）
-
-## 8. 逐张反推
-
-下面是根据画面反推的写法，不是原作者的提示词。每张只给"全貌"或主镜头一条，另外两个镜头按第 4 节换镜头词。
-
-### 01 雨林鳞片建筑
-
-雨林山脊上的退台式建筑，屋顶是层层叠叠的黄绿色鳞片，紫色边线，屋檐下有橙色波纹管道。配色：黄绿（主）/ 紫（对比）/ 橙（点缀），环境是深绿森林和白雾。
-
-```
-cinematic concept art, aerial establishing shot of a terraced resort building on a misty rainforest ridge, sweeping curved roofs covered in overlapping lime-green scale-shaped tiles, purple fascia edges, orange ribbed tubes running along the eaves, terrace gardens with glass greenhouses and turquoise pools, a curved pedestrian bridge with tiny people, distant city skyline in the valley, soft morning light, layered mist, highly detailed, photorealistic --ar 7:3 --style raw --no text
-```
-
-### 02 林间圆屋村（单帧）
-
-巨树林中的牧羊村，蓝灰石墙圆屋，厚苔藓屋顶，树屋平台、绳栏栈道，前景挂葫芦。配色：苔绿（主）/ 灰蓝石墙（对比）/ 葫芦褐（点缀），约四成画面是暗部。
-
-```
-cinematic film still, wide shot from a treehouse platform overlooking a village in an ancient forest, round blue-grey stone cottages with thick bright moss roofs, wooden boardwalks with rope railings, a treehouse lookout on a giant trunk, dried gourds hanging in the foreground, a fenced sheep pen in the clearing, villagers on a dirt path, god rays through morning haze, dark forest framing the edges, photorealistic --ar 12:5 --style raw --no text
-```
-
-### 03 紫色喇叭外星植物
-
-外星荒原上的植物，中心是珍珠般的白色球团，放射出紫色触手，末端是黄绿色喇叭口。配色：紫（主）/ 黄绿（对比）/ 珍珠白（点缀），环境是灰白岩地和阴天。
-
-```
-cinematic concept art, wide shot of an alien plant on a barren grey rocky plain, a pearlescent white spherical core made of clustered pearls, radiating glossy purple tentacle stems with translucent veins, each ending in a lime-green trumpet-shaped funnel, roots gripping the rock, smaller ones nearby, giant mushroom-like trees in the misty distance, overcast silver light, highly detailed, photorealistic --ar 7:3 --style raw --no text
-```
-
-### 04 巨树树洞村
-
-倒伏巨树的空心树干横跨林谷，树洞里外是苔藓屋顶的小屋，木桥穿过树洞。配色：暗褐树皮和深黑阴影占一半以上，只有洞口外的阳光草地亮起来。
-
-```
-cinematic concept art, wide shot of a colossal fallen hollow tree trunk forming a natural archway over a gorge, a small village of moss-roofed cottages nestled inside and beyond the hollow, a wooden bridge passing through the arch, sheep grazing, cloaked villagers, a sunlit green valley seen through the opening, deep shadows inside the bark, ancient gnarled roots, photorealistic --ar 7:3 --style raw --no text
-```
-
-### 05 苔顶塔屋村（单帧）
-
-米色土墙、蓝灰石墙基的圆屋，苔藓屋顶上再叠一层塔式小顶，挂葫芦和红色小幡。配色：苔绿（主）/ 米色土墙和灰蓝石（对比）/ 红幡（点缀）。
-
-```
-cinematic film still, eye-level view along a muddy village path in a misty forest, round cottages with cream plaster walls and blue-grey stone bases, thick moss-covered roofs topped with small pagoda-like tiers, wooden porches with steps, hanging gourds and small red banners, a wooden footbridge leading to a treehouse, sheep grazing, a mossy mound in the foreground, soft morning light through fog, photorealistic --ar 12:5 --style raw --no text
-```
-
-### 06 炊烟牧羊村（单帧）
-
-同一个世界观的另一处：烟囱冒炊烟，羊群穿过村子，强逆光。配色：苔绿和暖金逆光，暗部约四成。
-
-```
-cinematic film still, wide shot of a pastoral village at golden hour, round blue-plastered cottages with thick moss and thatch roofs, stone chimneys with white smoke, a flock of sheep walking through the lane, shepherds in long coats, a small wooden footbridge over a stream, gourds hanging from a branch in the foreground, strong warm backlight with sun rays through the trees, deep shadows, photorealistic --ar 12:5 --style raw --no text
-```
-
-### 07 峡谷药谷
-
-雾中深峡两侧是石砌梯田药圃，木廊架下挂满晒药的竹簸箕，水渠层层跌水，远处山顶有楼阁。配色：灰绿石头、深色木头、白雾，几乎不用浓烈颜色，点缀是紫色药花和人物的红衣。
-
-```
-cinematic concept art, wide shot of a misty gorge with stone-walled terraced herb gardens on both cliffs, a long covered wooden gallery with hundreds of round bamboo drying baskets full of dried herbs hanging beneath it, small waterfalls cascading between terraces, a rocky stream below, herbalists in robes working, an ancient Chinese pavilion temple in the distance, soft overcast light, muted grey-green palette, highly detailed, photorealistic --ar 7:3 --style raw --no text
-```
-
-### 08 红色树形城市
-
-城市里的巨型结构长成树形，酒红色钢结构是树干和树枝，薄荷绿居住舱挂在枝头，空中步道相连。配色：酒红（主）/ 灰薄荷绿（对比），两者都压低浓度，米白楼群做背景。
-
-```
-cinematic concept art, eye-level wide shot of a futuristic city plaza beneath giant tree-shaped megastructures, branching crimson-maroon steel trunks and limbs, rounded mint-green habitation pods hanging from the branches, balconies with plants, elevated walkways and glass elevators, crowds of people walking, cream high-rises in the background, bright clear daylight, highly detailed, photorealistic --ar 7:3 --style raw --no text
-```
-
-### 09 珊瑚粉解构学院
-
-大学教学楼，珊瑚粉混凝土做成尖锐三角体，平面向外放射成星形，炭黑体块嵌在中间，芥末黄盒子做入口。配色：珊瑚粉（主）/ 炭黑（对比）/ 芥末黄（点缀）。
-
-```
-architectural photography, low-angle wide shot of a deconstructivist university building, sharp triangular cantilevered wedges in coral-pink concrete radiating in a star-shaped plan, recessed charcoal-black volumes, mustard-yellow box entrances and accents, rows of narrow slit windows, rooftop gardens, students walking on the plaza, partly cloudy sky, crisp daylight --ar 7:3 --style raw --no text
-```
-
-### 10 紫色菌丘荒原
-
-外星荒原上铺满巨大的紫色丘体，裂缝里露出薄荷绿多孔内芯和金橙矿脉，一个探险者站在上面做比例尺。配色：紫（主）/ 薄荷绿（对比）/ 金橙（点缀），灰白沙地做底。
-
-```
-cinematic concept art, aerial wide shot of an alien desert covered with countless giant bulbous purple mounds like risen dough or fungus, cracked open to reveal pale mint-green porous interiors and amber mineral veins, winding sandy channels between them, a lone explorer in a purple coat with a green backpack standing on one mound for scale, hazy horizon with mesas, bright diffuse light, highly detailed, photorealistic --ar 7:3 --style raw --no text
-```
-
-### 11 云海灯塔港
-
-浮在云海上的悬崖岛港口，白石灯塔、环形石码头、木吊车吊着货箱，飞艇停靠。配色：白石和蓝灰云海，只有阳光是暖金色，几乎不用浓烈颜色。
-
-```
-cinematic concept art, aerial establishing shot of a sky harbor built on floating cliff islands above a sea of clouds, white stone lighthouses on ringed stone docks, long wooden piers and gangways, giant timber cranes lowering cargo crates on ropes, wooden airships moored at the docks, a massive crane arm in the foreground, warm low sunlight with god rays, layered clouds, highly detailed, photorealistic --ar 7:3 --style raw --no text
-```
-
-## 9. 自检清单
-
-- [ ] 一句话能说清"这是什么地方、哪里不一样"
-- [ ] 陌生的部分只有一到两处
-- [ ] 画面里至少三样生活痕迹
-- [ ] 浓烈颜色只在主体上，大约一到两成面积；环境是灰的或暗的
-- [ ] 三格景别不重复，至少一格有人
-- [ ] 前、中、后三层能分开（靠雾或明暗）
-- [ ] 三格配色、材质、光线方向一致
-- [ ] 没有乱码文字、多出来的手脚、断掉的结构线
-- [ ] 尺寸和品牌条按第 6 步统一
-
-## 10. 原创和发布
-
-- 学方法，不搬图：不要把这些参考原图当风格参考或垫图直接出图发布；后续镜头用你自己挑出的定稿当参考。
-- 02、04、05、06 的苔藓圆屋很接近一部知名奇幻电影里的村庄造型。自己做时多加自己的元素（作者已经加了葫芦、红幡、塔式小顶），提示词里不写电影名和角色名。
-- AI 会在建筑上生成假文字（09 楼面那行字母就是），发布前修掉，或在提示词里排除文字。
-- 国内平台发布 AI 生成的图片需要标明。《人工智能生成合成内容标识办法》自 2025 年 9 月 1 日起施行，发布时按平台要求声明内容由 AI 生成。
-
----
-
-统计口径：去掉黑边和品牌条后缩小取样，在 CIELAB 色彩空间统计。浓烈 = 色度 C* > 25；接近黑色 = 明度 L* < 20；配色条 = 8 类聚类，宽度为面积占比。
+- 鲜艳部分：11 张的中位数约 12%；最低的 07 峡谷药谷约 0.3%、11 云海灯塔港约 2%；最高的 09 珊瑚粉学院约 38%，因为它的主角就是那面珊瑚粉墙。
+- 暗部：圆屋村和树洞村（02、04、05、06）约 40%–56% 的画面是深暗部，靠逆光只照亮苔藓；其余在 7%–42% 之间。
+- 光色：每张最亮的部分颜色都很淡，或偏暖黄（02、06 的逆光最暖）；暗部大多接近中性，紫色世界（03、10）的暗部带紫。
+- 高光：亮到发白的像素每张都不到 2%。
+
+统计口径：去掉黑边和品牌条后缩小取样，在 CIELAB 色彩空间统计。高饱和 = 色度 C* > 25；接近黑色 = 明度 L* < 20；纯黑 = L* < 3；发白 = L* > 97；配色条 = 8 类聚类，宽度为面积占比。
