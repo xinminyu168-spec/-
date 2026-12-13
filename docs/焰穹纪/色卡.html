@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>焰穹纪色卡</title>
+<meta name="claude:search" content="一份奇幻开放世界游戏的场景色卡：世界主色、自然色、时段光色、九个地域加终局之地的配色、十种属性色，以及能直接复制的中英文配色提示词。页面顶部是一张分层风景插画，标出前景、中景、远景和太阳该怎么上色，下面有出图合格线和对比条形图。也可以叫美术色板、配色规范、art bible 配色页。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#100e22);--ink:light-dark(#17142e,#eeeaf8);--mute:light-dark(#5b5776,#aaa5c4);--line:light-dark(#e6e3ef,#2a2645);--card:light-dark(#f6f5fa,#18152e);--hot:#e8572a;--ok:light-dark(#0b7e95,#5fe6f2);--bad:light-dark(#c8321f,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1{font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{padding:0}
+.lg{display:none;margin:0;padding:12px max(5vw,16px) 0 calc(max(5vw,16px) + 1.2em);font-size:15px}
+@media(max-width:700px){.hero svg .lb{display:none}.lg{display:block}}
+.hero svg{display:block;width:100%;height:clamp(300px,46vw,560px)}
+.hero .txt{padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(16px,2vw,24px)}
+.hero p{font-size:17px;max-width:72ch}
+.hero p b{color:var(--hot)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.scroll a{flex:none;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:15px;color:var(--mute)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--card);color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:8px}
+.fig{background:var(--card);border-radius:14px;padding:16px 18px}
+.fig b{display:block;font-size:34px;line-height:1.1;color:var(--hot);font-weight:700}
+.fig span{display:block;color:var(--mute);font-size:15px}
+.fig em{font-style:normal;font-size:15px}
+.grid4{display:grid;grid-template-columns:7.5em repeat(4,minmax(0,1fr));gap:6px 10px;align-items:center;font-size:14px}
+.grid4 .h{color:var(--mute);font-size:13px;line-height:1.3}
+.cell{display:flex;align-items:center;gap:6px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:5px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--ok)}
+.cell.no .bar i{background:var(--bad)}
+.cell.no b{color:var(--bad)}
+.cell b{font-weight:500;width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+.nm{font-weight:500}
+@media(max-width:600px){.grid4 .bar{display:none}.grid4{grid-template-columns:6.8em repeat(4,minmax(0,1fr))}.cell b{width:auto}}
+.nm.ours{color:var(--hot)}
+ul.why{padding-left:1.2em;margin:16px 0 0;max-width:72ch}
+ul.why li{margin-bottom:8px}
+.lad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sw{display:flex;border-radius:10px;overflow:hidden;height:64px;margin:8px 0;outline:1px solid var(--line)}
+.sw div{flex:1;display:flex;align-items:flex-end;padding:4px 6px;font-size:13px;font-variant-numeric:tabular-nums}
+.gray{background:#6e6a78;color:#fff;border-radius:16px;padding:20px 22px;margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gray h3{color:#fff}
+.gray p{color:#fff}
+.gray ul{margin:0;padding-left:1.1em;color:#fff}
+.gray li{margin-bottom:4px}
+.gray s{color:#dcd9e6}
+@media(max-width:700px){.gray{grid-template-columns:1fr}}
+.lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.lt{border-radius:14px;overflow:hidden;background:var(--card)}
+.lt .sky{height:92px;position:relative}
+.lt .sky span{position:absolute;right:10px;bottom:8px;display:flex;gap:6px}
+.lt .sky span i{width:26px;height:26px;border-radius:50%;border:2px solid #fff}
+.lt div.t{padding:12px 14px}
+.lt small{display:block;color:var(--mute);font-size:14px}
+.reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.rg{background:var(--card);border-radius:16px;padding:18px}
+.rg .mood{color:var(--mute);font-size:15px}
+.area{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:12px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:10px}
+.chips span{display:flex;align-items:center;gap:6px}
+.chips i{width:14px;height:14px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chips code{color:var(--mute);font-size:13px}
+.meta{font-size:15px;margin:4px 0}
+.meta b{font-weight:500}
+.meta.no{color:var(--bad)}
+.pr{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.pr p{font-size:15px;margin:4px 0 8px;max-width:none}
+.pr p[lang=en]{color:var(--mute)}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,.scroll a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.el{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.e{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px}
+.e i{width:46px;height:46px;border-radius:50%;flex:none}
+.e small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.steps span{background:var(--card);border-radius:10px;padding:8px 12px;font-size:15px}
+.steps span.me{background:var(--hot);color:#fff}
+pre{background:var(--card);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font:14px/1.6 "Noto Sans SC",monospace;margin:6px 0 12px}
+.src li{margin-bottom:10px}
+.src small{color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一张分层风景示意：远山浅而偏冷，中景草坡最亮最艳，前景深色但带蓝紫，太阳从右侧画面外低角度照进来">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1747b8"/><stop offset=".55" stop-color="#5a9bf0"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient>
+<radialGradient id="sun" cx="1.02" cy=".42" r=".55"><stop offset="0" stop-color="#fff3d0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc878" stop-opacity=".45"/><stop offset="1" stop-color="#ffc878" stop-opacity="0"/></radialGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4f5"/><stop offset="1" stop-color="#e6d8f2"/></linearGradient>
+<linearGradient id="mid" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5e04a"/><stop offset=".5" stop-color="#4db443"/><stop offset="1" stop-color="#1f7a34"/></linearGradient>
+<linearGradient id="mid2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f28a"/><stop offset=".45" stop-color="#7ccb45"/><stop offset="1" stop-color="#2e8f3a"/></linearGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a6a"/><stop offset="1" stop-color="#120f30"/></linearGradient>
+<linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1de"/><stop offset=".6" stop-color="#ffd2b0"/><stop offset="1" stop-color="#b9b8f0"/></linearGradient>
+</defs>
+<rect width="1200" height="560" fill="url(#sk)"/>
+<path d="M-60 250 Q600 20 1260 210" fill="none" stroke="#f7d98a" stroke-width="5" opacity=".7"/>
+<path d="M-60 262 Q600 34 1260 222" fill="none" stroke="#f7d98a" stroke-width="2" opacity=".45"/>
+<g opacity=".95"><ellipse cx="300" cy="170" rx="120" ry="34" fill="url(#cl)"/><ellipse cx="360" cy="150" rx="70" ry="38" fill="url(#cl)"/><ellipse cx="250" cy="158" rx="54" ry="30" fill="url(#cl)"/></g>
+<g><ellipse cx="820" cy="120" rx="90" ry="26" fill="url(#cl)"/><ellipse cx="870" cy="104" rx="56" ry="30" fill="url(#cl)"/></g>
+<rect width="1200" height="560" fill="url(#sun)"/>
+<path d="M0 330 L120 270 L210 300 L330 240 L450 295 L560 255 L700 300 L820 250 L960 290 L1080 245 L1200 280 L1200 380 L0 380Z" fill="url(#far)"/>
+<path d="M0 360 C160 300 300 300 430 340 C560 380 640 300 800 290 C930 282 1060 320 1200 300 L1200 560 L0 560Z" fill="url(#mid)"/>
+<path d="M420 400 C520 340 620 330 720 350 C820 370 900 340 1000 350 C1060 356 1120 380 1200 380 L1200 560 L420 560Z" fill="url(#mid2)"/>
+<g transform="translate(760 238)">
+<rect x="0" y="40" width="26" height="80" fill="#fff1d6"/><rect x="0" y="40" width="9" height="80" fill="#d9c6b0"/>
+<path d="M-6 42 L13 6 L32 42Z" fill="#d2412a"/><path d="M13 6 L-6 42 L6 42Z" fill="#8f2418"/>
+<rect x="9" y="64" width="8" height="10" fill="#ffd27a"/>
+<path d="M13 6 L13 -22" stroke="#5b2a20" stroke-width="2"/><path d="M13 -22 L40 -16 L13 -10Z" fill="#e8572a"/>
+<rect x="44" y="84" width="50" height="36" fill="#fff1d6"/><rect x="44" y="84" width="14" height="36" fill="#d9c6b0"/><path d="M38 86 L69 64 L100 86Z" fill="#e8572a"/>
+<rect x="72" y="96" width="9" height="9" fill="#ffd27a"/>
+</g>
+<g transform="translate(600 360)"><path d="M0 0 L14 -40 L28 0Z" fill="#5fe6f2"/><path d="M14 -40 L28 0 L18 0Z" fill="#14b8d4"/><circle cx="14" cy="-14" r="26" fill="#5fe6f2" opacity=".18"/></g>
+<path d="M0 430 C120 400 200 420 300 440 C360 452 380 470 420 560 L0 560Z" fill="url(#fg)"/>
+<path d="M300 440 C360 452 380 470 420 560" fill="none" stroke="#ffb347" stroke-width="4"/>
+<path d="M1200 420 C1100 440 1040 470 980 560 L1200 560Z" fill="url(#fg)"/>
+<path d="M1200 420 C1100 440 1040 470 980 560" fill="none" stroke="#ffb347" stroke-width="3" opacity=".8"/>
+<g fill="#1b1a40"><path d="M60 440 l6 -46 l6 46Z"/><path d="M84 436 l5 -34 l5 34Z"/><path d="M118 432 l7 -56 l7 56Z"/></g>
+<g class="lb" font-family="Noto Sans SC,sans-serif" font-size="24" fill="#17142e">
+<g transform="translate(500 36)"><rect width="198" height="44" rx="22" fill="#fff" opacity=".93"/><text x="15" y="30">星环：白天淡金</text></g>
+<g transform="translate(800 130)"><rect width="366" height="44" rx="22" fill="#fff" opacity=".93"/><text x="15" y="30">太阳：低、从侧面来、放在画外</text></g>
+<g transform="translate(860 236)"><rect width="270" height="44" rx="22" fill="#fff" opacity=".93"/><text x="15" y="30">有人的地方：炽金赤红</text></g>
+<g transform="translate(30 262)"><rect width="342" height="44" rx="22" fill="#fff" opacity=".93"/><text x="15" y="30">远景：浅、偏冷，雾只放这里</text></g>
+<g transform="translate(700 400)"><rect width="318" height="44" rx="22" fill="#fff" opacity=".93"/><text x="15" y="30">中景：最亮最艳，主体在这</text></g>
+<g transform="translate(24 492)"><rect width="366" height="44" rx="22" fill="#fff" opacity=".93"/><text x="15" y="30">前景：深，但带蓝紫，不用黑灰</text></g>
+</g>
+</svg>
+<ol class="lg"><li>星环：白天淡金</li><li>太阳：低、从侧面来、放在画外</li><li>有人的地方：炽金赤红</li><li>远景：浅、偏冷，雾只放这里</li><li>中景：最亮最艳，主体在这</li><li>前景：深，但带蓝紫，不用黑灰</li></ol>
+<div class="txt"><div class="in">
+<h1>焰穹纪色卡</h1>
+<p style="margin-top:14px">天岛和林海发灰，是因为画面里<b>最大的几块没有颜色</b>：灰白的云海、灰褐的岩石、青灰的雾，太阳又放进了画面、还加了雾和光。这套色卡给每个地域的每一大块都定了颜色：<b>光改成低角度的暖侧光，影子带颜色，雾只留在最远处</b>。灰色在这个世界只留给“被遗忘”的地方。</p>
+</div></div>
+</header>
+
+<nav><div class="scroll">
+<a href="#why">为什么灰</a><a href="#world">世界主色</a><a href="#nature">自然色</a><a href="#light">光色</a><a href="#regions">九大地域</a><a href="#scenes">全部场景提示词</a><a href="#elements">十种属性</a><a href="#prompt">提示词</a><a href="#source">参考来源</a>
+</div></nav>
+
+<section class="band" id="why"><div class="in">
+<h2>出图合格线：四条，全过才算</h2>
+<p>从你挑的四张参考图和你满意的鹦鹉螺海港量出来的。你把新图发我，我按这四条量。</p>
+<div class="figs">
+<div class="fig"><b>≤ 8</b><span>最暗的那 1%，亮度（0 黑到 100 白）</span><em>最暗处要接近黑。天岛是 22，整张像蒙了纱</em></div>
+<div class="fig"><b>≥ 75</b><span>最亮的那 5%，亮度</span><em>亮部要够亮。林海只有 66，整张发闷</em></div>
+<div class="fig"><b>≥ 10%</b><span>颜色鲜艳的面积，目标 20%</span><em>天岛 0.4%，林海 7%，鹦鹉螺海港 28%</em></div>
+<div class="fig"><b>≥ 15</b><span>不暗不亮那一大片的平均饱和度，目标 20</span><em>天岛 7，林海 15，参考 16 到 21</em></div>
+</div>
+
+<h2 style="margin-top:36px">七张图对比</h2>
+<div class="grid4" id="cmp"></div>
+<ul class="why">
+<li><b>天岛：</b>最大的三块是云海、岛底岩石和天空，三块都是灰的；太阳直接放进画面，再加体积光，整张图的最暗处只到中灰。</li>
+<li><b>林海：</b>写了雾气和光柱，出来是一层青灰色的雾挡在林子中间；亮部压得太低，只有几盏灯是橙色。</li>
+<li><b>鹦鹉螺海港为什么好：</b>最大的几块是碧蓝的水、深蓝的天和珊瑚橙的螺壳，每一块都有颜色，所以就算是正午也很艳。</li>
+</ul>
+</div></section>
+
+<section class="band" id="world" style="background:var(--card)"><div class="in">
+<h2>世界主色：设定集里的三种颜色，各管一件事</h2>
+<p>设定集写明世界有三种主色。色卡把它们变成每张图里固定出现的位置。</p>
+<div class="lad" id="wl"></div>
+<div class="gray">
+<div><h3>灰色的规矩</h3><p>虚蚀让一切“变得无所谓”，归墟是遗忘。所以在焰穹纪，<b>灰色就是被遗忘</b>。正常的地方，画面里不出现大块的灰；灰只留给蚀区、枯黄林带和归墟。</p></div>
+<div><h3>大块的灰，换成这些</h3><ul>
+<li><s>灰白云海</s> → 受光奶金、背光薰衣草紫</li>
+<li><s>灰色乌云</s> → 深靛紫雷云</li>
+<li><s>灰褐岩石</s> → 赭石、锈红，暗部偏紫</li>
+<li><s>青灰的雾</s> → 只放最远处，带天空的颜色</li>
+<li><s>黑灰阴影</s> → 深蓝紫、深青的影子</li>
+<li><s>太阳在画里加体积光</s> → 太阳放画外，光从侧面来</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="nature"><div class="in">
+<h2>自然色：暖光配冷影，每一大块都有颜色</h2>
+<p>每一条从左到右是“影子到受光”。规律是一样的：受光面偏暖偏黄，影子偏蓝偏紫，中间最艳。</p>
+<div class="lad" id="nl"></div>
+</div></section>
+
+<section class="band" id="light" style="background:var(--card)"><div class="in">
+<h2>光色：每个地域一个默认时段</h2>
+<p>同一处地方换时段就是一张新图。陆地默认用午后斜阳；正午只给海，因为海面会把天的蓝色反上来。圆点依次是光的颜色和影子的颜色。</p>
+<div class="lights" id="lts"></div>
+</div></section>
+
+<section class="band" id="regions"><div class="in">
+<h2>九大地域和归墟</h2>
+<p>色条的宽度就是这种颜色该占画面的面积。红字是这个地方最容易出灰的写法，别写。配色句分三段：先写<b>色彩搭配</b>，主色、辅色、点缀各用什么颜色、占多大面积、冷暖怎么配；再写<b>各部分颜色</b>；最后写<b>光</b>。可以直接复制，接在提示词里写画面内容的那段后面。</p>
+<div class="reg" id="rgs"></div>
+</div></section>
+
+<section class="band" id="scenes" style="background:var(--card)"><div class="in">
+<h2>全部场景提示词</h2>
+<p>九大地域加归墟，共 11 张，都按色卡写好并带上色彩搭配。整段复制就能出图，比例 21:9。中文工具把“反向”那一行填进反向提示词栏。</p>
+<h3 style="margin-top:26px">1. 天枢平原 · 天枢城</h3>
+<p style="color:var(--mute);font-size:15px">无人机俯拍同心圆巨城和九百丈白塔，城外是金麦和赤穗稻相间的田，天上横着星环。光：午后斜阳。</p>
+<pre id="s0c">虚幻引擎5渲染的3A开放世界游戏画面，无人机从高空斜着往下拍，越过一望无际的平原看向中央的一座巨城，城是同心圆结构，由外向内四道环形城墙，城的正中是一座极高的白色高塔，塔顶装着巨大的铜金色观星仪，塔下广场中央立着一块石碑，外环是密密麻麻的商铺和集市，二环的营地里有成群的战兽，城外是一块块金黄的麦田和赤红的稻田，河网像丝带一样穿过田野，田间有背上长着岩石的巨牛在拉车，一群白色信鸽从塔边飞过，几艘飞行船停在城边的码头，商队沿着大路进城，天空中横跨着一道巨大的淡金色行星环，色彩搭配：主色是金黄色（大面积），辅色是天蓝色和靛蓝色（中等面积），点缀是赤红色和暖白色（少量）；金黄和天蓝冷暖互补，暖色受光、冷色阴影；各部分颜色：大片金黄的麦田和赤红的稻田相间，河网是明亮的天蓝色，白塔和城墙是暖白色，屋顶是赤陶红，天空是深蓝色；光：午后低角度的暖金色侧光，太阳在画面外，阴影是靛蓝色，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s0e">Unreal Engine 5 render, AAA open-world game screenshot, drone view from high above looking down at an angle across a vast plain toward a huge capital city in the center, the city built in concentric rings with four circular walls, an extremely tall white tower at the very center topped with a giant bronze-gold armillary observatory, a stone monument in the plaza at its foot, the outer ring packed with shops and markets, herds of war beasts in the camps of the second ring, outside the walls a patchwork of golden wheat fields and crimson rice paddies with rivers winding through them like ribbons, giant oxen with rocky backs pulling carts between the fields, a flock of white messenger pigeons flying past the tower, a few flying ships moored at a dock beside the city, caravans entering along the main road, a vast pale-gold planetary ring arcing across the sky, color scheme: golden yellow dominant over large areas, sky blue and indigo as secondary colors, small accents of crimson and warm white, golden yellow against sky blue as a warm-cool complementary pair, warm light with cool shadows; colors by part: patchwork of golden wheat fields and crimson rice paddies, bright sky-blue rivers, warm white tower and city walls, terracotta red roofs, deep blue sky; lighting: low warm golden afternoon sun from the side, sun outside the frame, indigo shadows, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s0n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</span></p>
+<div class="btns"><button data-k="s0c">复制中文</button><button data-k="s0e">复制英文</button><button data-k="s0n">复制反向</button></div>
+<h3 style="margin-top:26px">2. 霆渊高原 · 迎雷台</h3>
+<p style="color:var(--mute);font-size:15px">越过霆族战士的肩膀，身边伏着雷鬃狮，前方是云海里拔起的黑石柱林和雷庭城。雷云写成深靛紫，云海写成被闪电照亮的紫蓝色，不写下雨。光：雷暴。</p>
+<pre id="s1c">虚幻引擎5渲染的3A开放世界游戏画面，越过一名战士的肩膀看出去，战士站在悬崖边的石台上，皮肤上天然的电纹发着电青色的光，身边伏着一头巨大的狮子，毛皮是蓝黑色，鬃毛是噼啪作响的电青色闪电，石台上长着青绿色、像羽毛一样的草，草尖闪着电光，前方是一片翻涌的云海，成千上万根黑色石柱从云海里拔地而起，每根柱顶都在引雷，最大的一片石柱林上建着一座城，城墙是带蓝色光泽的黑曜石，城中心一座高塔直插雷云，城里成千上万的窗口透出暖金色的灯光，远处的大地上纵横着发电青光的纹路，一个巨大深坑的底部有一枚暗金色的晶体在闪光，几只翅膀带着电光的巨鹰在雷云下盘旋，色彩搭配：主色是深靛紫色和蓝黑色（大面积），辅色是青绿色（中等面积），点缀是电青色和暗金色（少量）；大面积暗、小面积亮，电青和暗金冷暖相对；各部分颜色：深靛紫色的雷云压在头顶，云层内部被闪电照成紫色和电蓝色，脚下的云海被闪电照成紫蓝色，背光处是深靛蓝，石柱是带蓝色光泽的黑曜石；光：电青色的闪电照亮云底和柱顶，城里是暖金色的灯光，阴影是深靛蓝，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s1e">Unreal Engine 5 render, AAA open-world game screenshot, over-the-shoulder view of a warrior standing on a stone platform at a cliff edge, natural lightning-pattern markings glowing electric cyan on the warrior&#x27;s skin, a giant lion crouching beside them with blue-black fur and a mane of crackling electric-cyan lightning, teal-green feather-like grass with sparking tips on the platform, ahead a churning sea of clouds with thousands of black stone pillars rising out of it, lightning striking the top of every pillar, a city built on the largest pillar forest with walls of glossy blue-black obsidian, a tall tower at its center piercing the storm clouds, thousands of windows glowing warm gold, far away the ground crisscrossed with glowing electric-cyan veins, a dark gold crystal flashing at the bottom of a vast crater, a few giant eagles with lightning-lit wings circling under the storm, color scheme: deep indigo-violet and blue-black dominant over large areas, teal green as the secondary color, small accents of electric cyan and dark gold, large dark masses with small bright highlights, electric cyan against dark gold as a cool-warm pair; colors by part: deep indigo-violet storm clouds overhead lit from within by lightning in violet and electric blue, sea of clouds below lit violet-blue by the lightning with deep indigo in shadow, pillars of glossy blue-black obsidian; lighting: electric cyan lightning lighting the cloud undersides and pillar tops, warm golden city lights, deep indigo shadows, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon, rain</pre>
+<p style="font-size:15px">反向：<span id="s1n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通、下雨</span></p>
+<div class="btns"><button data-k="s1c">复制中文</button><button data-k="s1e">复制英文</button><button data-k="s1n">复制反向</button></div>
+<h3 style="margin-top:26px">3. 赤脉火山带 · 熔河渡</h3>
+<p style="color:var(--mute);font-size:15px">低角度看横跨熔岩河的吊桥，年轻的守焰者提着火种过桥，岸边是焰鬃岩犀，远处山腹里是不熄炉和九根铜柱。烟写成被熔岩照亮的橙红和紫褐。光：黄昏金时。</p>
+<pre id="s2c">虚幻引擎5渲染的3A开放世界游戏画面，低角度广角镜头，一座长长的吊桥横跨在峡谷里流淌的熔岩河上，一个年轻的战士正提着一盏装着火焰的铜灯走过吊桥，熔岩河从橙红到亮黄翻涌发光，河岸两边的岩壁上长满发暗红光的红色晶体，岸边站着一头巨大的犀牛，身体是岩石，鬃毛是燃烧的火焰，几只羽毛像火苗的鹤从熔岩上空飞过，远处一条条暗红色的山脉像血管一样绵延，最高的火山口旁的山腹里建着一座巨大的熔炉，炉口透出金红色的火光，炉前立着九根铜柱，色彩搭配：主色是暗红色和紫褐色（大面积），辅色是熔岩橙色（中等面积），点缀是青蓝色和亮黄色（少量）；红橙暖色为主，一小块青蓝做补色反差；各部分颜色：山脉是暗红色，熔岩河从橙红到亮黄，峡谷里的晶体是发暗红光的红色，烟被熔岩从下面照成橙红和紫褐色，烟的缝隙里露出一角青蓝色天空；光：黄昏的橙色逆光加熔岩的底光，阴影是紫褐色，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s2e">Unreal Engine 5 render, AAA open-world game screenshot, low-angle wide shot of a long suspension bridge spanning a river of molten lava flowing through a canyon, a young warrior crossing the bridge carrying a bronze lantern that holds a living flame, the lava river churning and glowing from orange-red to bright yellow, canyon walls covered in glowing dark-red crystals, a giant rhinoceros with a body of rock and a mane of burning flame standing on the bank, a few cranes with flame-like feathers flying over the lava, dark crimson mountain ranges stretching into the distance like veins, a huge furnace built into the mountainside beside the highest crater with golden-red fire glowing from its mouth and nine copper pillars standing before it, color scheme: dark crimson and plum brown dominant over large areas, lava orange as the secondary color, small accents of teal blue and bright yellow, warm reds and oranges overall with one small patch of complementary teal blue; colors by part: dark crimson mountains, molten lava from orange-red to bright yellow, glowing red crystals in the canyon, smoke lit from below in orange and plum brown, a patch of teal-blue sky between the smoke; lighting: orange sunset backlight plus lava underglow, plum-violet shadows, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s2n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</span></p>
+<div class="btns"><button data-k="s2c">复制中文</button><button data-k="s2e">复制英文</button><button data-k="s2n">复制反向</button></div>
+<h3 style="margin-top:26px">4. 沧澜海 · 珊瑚港</h3>
+<p style="color:var(--mute);font-size:15px">水上水下各占一半，上面是红珊瑚礁上的贝壳港城和星环，下面是谧光鲸、珊瑚鹿和不戴潜水装备的潮裔。按色卡重写了之前那版。光：晴空正午。</p>
+<pre id="s3c">虚幻引擎5渲染的3A开放世界游戏画面，半水下分屏镜头，水面线横穿画面正中，上半部分：一座港城建在高高隆起的巨型红珊瑚礁上，房屋由巨大的贝壳和海藻编织而成，螺旋贝壳塔楼层层叠叠，挂满彩色旗帜，港口泊着帆船，几艘船底发着金光的飞行船从城市上空飞过，天空中横跨着一道巨大的淡金色行星环，下半部分：珊瑚礁的水下部分长满彩色珊瑚、海葵和发光水母，礁石上散落着壳里藏着微缩星空的贝壳，一头一百米长的乳白色巨鲸从城市下方游过，皮肤下流动着幽蓝的微光，鳍和尾的边缘是半透明的薄膜，游动时拖出一道光带，一头长着红珊瑚鹿角的鹿在海底礁石上行走，几个不戴潜水装备的人在水中自在游动，阳光透过水面投下晃动的波纹光斑，鱼群环绕，色彩搭配：主色是碧绿色和靛蓝色（大面积），辅色是天空蓝（中等面积），点缀是珊瑚红、珍珠白和淡金色（少量）；蓝绿冷色为主，珊瑚红做补色点缀；各部分颜色：浅海是碧绿色，往深处变成靛蓝再到近黑，珊瑚礁和房屋是珊瑚红、珊瑚粉和珍珠白，远处是深蓝的天和雪白的积云；光：晴朗正午的阳光，水下有青色的光束，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s3e">Unreal Engine 5 render, AAA open-world game screenshot, split-level half-underwater shot with the waterline across the middle of the frame, above the water: a harbor city built on a towering giant red coral reef rising from the sea, houses woven from giant seashells and seaweed, stacked spiral shell towers, colorful bunting flags everywhere, sailing ships in the harbor, a few flying ships with golden glowing keels crossing the sky above the city, a vast pale-gold planetary ring arcing across the sky, below the water: the submerged reef covered in colorful corals, sea anemones and glowing jellyfish, seashells with tiny starry skies inside scattered on the rocks, a 100-meter milky-white whale gliding beneath the city with soft blue light flowing under its skin, translucent membrane edges on its fins and tail trailing ribbons of light, a deer with antlers of red coral walking on the reef, a few people swimming freely without diving gear, sunlight caustics rippling over the reef, schools of fish, color scheme: emerald turquoise and indigo dominant over large areas, sky blue as the secondary color, small accents of coral red, pearl white and pale gold, cool blues and greens overall with complementary coral red accents; colors by part: emerald turquoise shallows deepening to indigo and near-black depths, reef and houses in coral red, coral pink and pearl white, deep blue sky with white cumulus clouds; lighting: bright clear midday sun, cyan light rays underwater, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s3n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</span></p>
+<div class="btns"><button data-k="s3c">复制中文</button><button data-k="s3e">复制英文</button><button data-k="s3n">复制反向</button></div>
+<h3 style="margin-top:26px">5. 沧澜海 · 归帆湾</h3>
+<p style="color:var(--mute);font-size:15px">高空俯拍远航派的秘密造船坞，一艘星槎正升空试飞，湾口是歌礁和一头谧光鲸。光：晴空正午。</p>
+<pre id="s4c">虚幻引擎5渲染的3A开放世界游戏画面，无人机从高空斜着往下拍一道弯月形的海湾，海湾里是一座秘密造船坞：十几艘巨大的飞行船架在木头船台和脚手架上，船身是珍珠白，船舷镶着金边，船尾嵌着发青光的星核引擎，帆是珊瑚橙色，其中一艘已经离开水面、正缓缓升空试飞，海湾入口立着一排高高的礁石，潮水涌过时激起白色浪花，浅水清澈见底，能看见水下五颜六色的珊瑚礁和成群的鱼，一头通体乳白、皮下流动着淡蓝微光的巨鲸在湾口浮出水面，岸边是珍珠白和珊瑚粉的贝壳房子和彩色旗帜，人们在水里游泳、在船台上干活，小船来来往往，色彩搭配：主色是碧绿色和靛蓝色（大面积），辅色是天空蓝（中等面积），点缀是珊瑚粉橙和珍珠白（少量）；蓝绿冷色为主，珊瑚橙做补色点缀；各部分颜色：浅海是碧绿色，往深处变成靛蓝再到近黑，珊瑚是粉橙色，房屋和船身是珍珠白和珊瑚粉，远处是深蓝的天和雪白的积云；光：晴朗正午的阳光，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s4e">Unreal Engine 5 render, AAA open-world game screenshot, drone view from high above looking down at an angle over a crescent-shaped bay, a secret shipyard in the bay: a dozen giant flying ships resting on wooden slipways and scaffolding, pearl-white hulls with gold trim, glowing cyan star-core engines at the stern, coral-orange sails, one ship already lifted off the water and slowly rising on a test flight, a line of tall reef rocks at the mouth of the bay with white surf breaking over them, crystal-clear shallow water showing colorful coral reefs and schools of fish, a huge milky-white whale with soft blue light flowing under its skin surfacing at the mouth of the bay, pearl-white and coral-pink seashell houses and colorful flags along the shore, people swimming and working on the slipways, small boats coming and going, color scheme: emerald turquoise and indigo dominant over large areas, sky blue as the secondary color, small accents of coral orange and pearl white, cool blues and greens overall with complementary coral orange accents; colors by part: emerald turquoise shallows deepening to indigo and near-black depths, peach-orange coral, pearl white and coral pink houses and hulls, deep blue sky with white cumulus clouds; lighting: bright clear midday sun, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s4n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</span></p>
+<div class="btns"><button data-k="s4c">复制中文</button><button data-k="s4e">复制英文</button><button data-k="s4n">复制反向</button></div>
+<h3 style="margin-top:26px">6. 苍穹林海 · 青穹巨树</h3>
+<p style="color:var(--mute);font-size:15px">站在藤桥上看青穹巨树和青穹殿，上中下三层：树冠、藤城、发光的幽谷。光柱只留几道在中景，不写雾。光：午后斜阳。</p>
+<pre id="s5c">虚幻引擎5渲染的3A开放世界游戏画面，镜头站在半空的藤桥上，看向一棵高到看不见顶的巨树，树干直径好几百米，树皮是暖棕色带金色纹理，树干上层层叠叠建着一座神殿，用活的木头和藤蔓搭成，屋顶是巨大的叶片形，森林分成三层：上方是连成穹顶的树冠，受光面是明亮的黄绿色，背光面是深翠绿，缝隙里露出深蓝的天空，几道金色的阳光只落在中景；中间是无数藤桥和树屋组成的空中小城，藤桥上挂着暖橙色的小灯和彩色布条；下方深谷是深青蓝色，长满伞盖发青光的蘑菇和紫色的花，身高不到常人一半、尖耳朵的小个子居民在藤桥上走动，一头鬃毛是流动绿叶的鹿站在树枝上，一只毛皮带云朵斑纹的豹伏在藤蔓间，成群翅膀是绿叶形状的蝴蝶，远处树冠有几片叶子泛出金黄，色彩搭配：主色是翠绿色和黄绿色（大面积），辅色是深青色（中等面积），点缀是金色、发光的青色和紫色（少量）；绿色从深青到黄绿铺开明暗，金色和紫色做点缀，暖光冷影；光：午后低角度的暖金色阳光从侧面照进林子，阴影是深青蓝色，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s5e">Unreal Engine 5 render, AAA open-world game screenshot, view from a vine bridge high in the air looking at a colossal tree so tall its top is out of sight, a trunk several hundred meters wide with warm brown bark veined with gold, a temple built in tiers on the trunk from living wood and vines with huge leaf-shaped roofs, the forest in three layers: above, a canopy dome with sunlit leaves in bright yellow-green and shaded leaves in deep emerald, glimpses of deep blue sky, a few golden sunbeams only in the midground, in the middle, a sky town of countless vine bridges and tree houses hung with warm orange lanterns and colorful cloth strips, below, a deep teal-blue valley floor covered in mushrooms with glowing cyan caps and violet flowers, small pointed-eared people half the height of a human walking on the vine bridges, a deer with a mane of flowing green leaves standing on a branch, a leopard with cloud-pattern fur crouching among the vines, swarms of butterflies with leaf-shaped green wings, a few patches of golden-yellow leaves in the distant canopy, color scheme: emerald and yellow-green dominant over large areas, deep teal as the secondary color, small accents of gold, glowing cyan and violet, greens running from deep teal in shadow to yellow-green in light, warm light with cool shadows; lighting: low warm golden afternoon sun from the side, deep teal-blue shadows, clear air between the trees, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s5n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</span></p>
+<div class="btns"><button data-k="s5c">复制中文</button><button data-k="s5e">复制英文</button><button data-k="s5n">复制反向</button></div>
+<h3 style="margin-top:26px">7. 寂雪冰原 · 霜刃关</h3>
+<p style="color:var(--mute);font-size:15px">从雪原仰拍嵌在两座冰峰之间的霜刃关，城头挂霜白战旗，一队霜民带着霜牙狼走向关门。雪写成受光淡桃、背光钴蓝，不写暴风雪。光：晨光。</p>
+<pre id="s6c">虚幻引擎5渲染的3A开放世界游戏画面，从雪原上仰拍，一座巨大的关隘嵌在两座冰峰之间，城墙高耸入云，由玄冰和黑铁砌成，城头挂着一排霜白色的长战旗，城墙上点着暖金色的火盆，冰峰是透亮的青蓝色冰晶，雪原上一队披着毛皮斗篷的士兵正带着几头银白色的巨狼走向关门，狼的獠牙像冰凌，雪地上留着一长串脚印，几只翅膀泛着极光颜色的雪鸮从城头飞过，色彩搭配：主色是淡桃白和钴蓝色（大面积），辅色是深蓝色（中等面积），点缀是极光绿和暖金色（少量）；受光暖桃、背光钴蓝，冷暖对比鲜明；各部分颜色：受光的雪是淡桃色，背光的雪是钴蓝色，冰峰是透亮的青蓝色，关隘是玄冰和黑铁，战旗是霜白色，火光是暖金色，天空是清澈的深蓝；光：清晨低角度的粉金色阳光，太阳在画面外，阴影是钴蓝色，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s6e">Unreal Engine 5 render, AAA open-world game screenshot, low-angle shot from the snowfield looking up at a colossal fortress pass wedged between two ice peaks, towering walls built of dark ice and black iron, a row of long frost-white war banners hanging from the battlements, warm golden braziers burning along the walls, translucent teal-blue ice crystal peaks, a squad of soldiers in fur cloaks leading several giant silver-white wolves with icicle-like fangs toward the gate, a long trail of footprints in the snow, a few snowy owls with aurora-colored wings flying over the battlements, color scheme: pale peach-white and cobalt blue dominant over large areas, deep navy as the secondary color, small accents of aurora green and warm gold, warm peach light against cobalt blue shadows, strong warm-cool contrast; colors by part: sunlit snow in pale peach, shaded snow in cobalt blue, translucent teal-blue ice peaks, fortress of dark ice and black iron, frost-white banners, warm golden firelight, clear deep blue sky; lighting: low pink-gold morning sun, sun outside the frame, cobalt blue shadows, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon, snowstorm, blizzard</pre>
+<p style="font-size:15px">反向：<span id="s6n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通、暴风雪</span></p>
+<div class="btns"><button data-k="s6c">复制中文</button><button data-k="s6e">复制英文</button><button data-k="s6n">复制反向</button></div>
+<h3 style="margin-top:26px">8. 金砾荒漠 · 月泉城</h3>
+<p style="color:var(--mute);font-size:15px">站在沙丘脊上看月泉和白石城，商队骑风驼进城，远处沙下之城半埋在沙里，一长队旧机偶正向东走。沙丘写成受光金橙、背光玫紫，不写沙暴。光：黄昏金时。</p>
+<pre id="s7c">虚幻引擎5渲染的3A开放世界游戏画面，站在高高的沙丘脊上往下看，金色的沙丘起伏到天边，沙丘之间一汪碧青色的泉水，泉边是一座白色石头城，城里的集市搭满彩色的布篷，一支骑着高大骆驼的商队正沿着沙丘走向城门，远处一片黑色砾石荒原上，一座巨大的金属古城半埋在沙里，一长队古老的金属机器人正排着队穿过沙丘，朝着地平线上的一座山走去，色彩搭配：主色是金橙色（大面积），辅色是玫紫色和深钴蓝（中等面积），点缀是碧青色和黑色（少量）；金橙和钴蓝冷暖互补，沙丘背光用玫紫；各部分颜色：沙丘受光面是金橙色，背光面是玫紫色，黑色砾石带一点紫，月泉是碧青色，白石城是暖白色，天空是很深的钴蓝；光：日落前低角度的金色阳光，太阳在画面外，阴影是玫紫色，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s7e">Unreal Engine 5 render, AAA open-world game screenshot, view from a high dune ridge looking down over golden sand dunes rolling to the horizon, a turquoise spring between the dunes with a white stone city beside it, its markets covered in colorful cloth awnings, a caravan riding tall camels along the dunes toward the city gate, far away on a black gravel plain a colossal ancient metal city half buried in the sand, a long line of ancient metal automatons marching across the dunes toward a mountain on the horizon, color scheme: golden orange dominant over large areas, rose-violet and deep cobalt blue as secondary colors, small accents of turquoise and black, golden orange against cobalt blue as a warm-cool complementary pair, rose-violet in the dune shadows; colors by part: sand dunes golden orange on the lit side and rose-violet on the shaded side, black gravel with a hint of purple, turquoise spring, warm white stone city, very deep cobalt sky; lighting: low golden sun before sunset, sun outside the frame, rose-violet shadows, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon, sandstorm, dust</pre>
+<p style="font-size:15px">反向：<span id="s7n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通、沙尘暴</span></p>
+<div class="btns"><button data-k="s7c">复制中文</button><button data-k="s7e">复制英文</button><button data-k="s7n">复制反向</button></div>
+<h3 style="margin-top:26px">9. 云阙天岛 · 浮岛群</h3>
+<p style="color:var(--mute);font-size:15px">跟着羽鲲飞过十二座浮岛，岛底嵌着悬浮石，远处一座岛正在下沉。云海写成受光奶金、背光薰衣草紫，太阳放在画外。光：晨光。</p>
+<pre id="s8c">虚幻引擎5渲染的3A开放世界游戏画面，镜头在云海之上，跟着一头巨大的飞鲸平飞，飞鲸在画面左侧前景：鲸鱼一样的身体，背部是深天青色、被晨光镶上金边，腹部雪白，一对巨大的白色羽翼，羽尖泛着金光，远处十二座浮岛高低错落地悬在空中，浮岛是暖赭色的岩石，底部嵌着巨大的发电青光的悬浮石，岛底垂下长长的翠绿藤蔓，岛上是亮黄绿的草地和白石尖塔，最高的一座岛上立着巨大的铜金色星象仪，一片树林挂满淡紫色倒挂铃铛形的花，浮岛之间由绳梯和云桥相连，背生白色羽翼的人在岛间飞翔，彩色的长幡在风里飘，远处一座浮岛微微倾斜、缓缓下沉，天空中横跨着一道巨大的淡金色行星环，色彩搭配：主色是奶金色和桃色（大面积），辅色是薰衣草紫和深钴蓝（中等面积），点缀是亮黄绿和电青色（少量）；暖光冷影，奶金和薰衣草紫冷暖相对；各部分颜色：脚下的云海被低太阳照成奶金色和桃色，云的背光面是淡薰衣草紫，天顶是深钴蓝；光：清晨低角度的暖金色侧光，太阳在画面外，阴影是薰衣草紫，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s8e">Unreal Engine 5 render, AAA open-world game screenshot, camera flying above a sea of clouds alongside a giant flying whale in the left foreground, the whale has a deep sky-blue back rimmed with golden morning light, a snow-white belly and a pair of huge white feathered wings with gold-tipped feathers, in the distance twelve floating islands of warm ochre rock hang at different heights, a huge glowing cyan levitation crystal embedded under each island, long emerald vines hanging beneath, bright lime-green meadows and white stone spires on top, a giant bronze-gold armillary sphere on the highest island, a grove of trees hung with pale violet bell-shaped flowers, rope ladders and sky bridges linking the islands, people with white feathered wings flying between the islands, colorful long banners fluttering in the wind, one distant island tilted and slowly sinking, a vast pale-gold planetary ring arcing across the sky, color scheme: cream gold and peach dominant over large areas, lavender and deep cobalt blue as secondary colors, small accents of lime green and electric cyan, warm light with cool shadows, cream gold against lavender as a warm-cool pair; colors by part: sea of clouds below lit cream gold and peach by the low sun, cloud shadows in soft lavender, deep cobalt sky overhead; lighting: low warm golden morning side light, sun outside the frame, lavender shadows, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s8n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</span></p>
+<div class="btns"><button data-k="s8c">复制中文</button><button data-k="s8e">复制英文</button><button data-k="s8n">复制反向</button></div>
+<h3 style="margin-top:26px">10. 星陨裂谷 · 镇渊城与孵星崖</h3>
+<p style="color:var(--mute);font-size:15px">夜里的超广角：镇渊城悬在裂谷边，对面孵星崖上的星核碎片像倒挂银河，幼兽破壳而出，倒悬桥横跨裂谷，最深处是归墟之眼。光：夜。</p>
+<pre id="s9c">虚幻引擎5渲染的3A开放世界游戏画面，夜晚的超广角镜头，一道深不见底的巨大裂谷横穿大地，一座要塞悬在裂谷边缘，城墙上镶满发金光的方形锚石，对面的岩壁上嵌满发银蓝光的星核碎片，像一条倒挂的银河，岩壁上一颗颗发光的石蛋正在裂开，一群刚破壳的小兽探出头来，一座石桥横跨裂谷，桥身扭曲，一半朝上、一半朝下，裂谷最深处有一个巨大的黑色圆洞，边缘泛着品紫色的光，天空中横跨着一道发蓝光的巨大行星环，色彩搭配：主色是紫黑色（大面积），辅色是锈紫色（中等面积），点缀是银蓝色、品紫色和金色（少量）；大面积暗、发光点缀亮，金色和蓝紫冷暖相对；各部分颜色：裂谷深处是带紫色的黑，岩壁是锈紫色，星核碎片发银蓝光，锚石发金光，裂缝里透出品紫色的光；光：夜色，行星环的蓝光从上方照下，要塞里是金色的灯火，阴影是深紫色，每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s9e">Unreal Engine 5 render, AAA open-world game screenshot, ultra-wide night shot of a vast bottomless rift splitting the land, a fortress hanging at the edge of the rift with glowing golden square anchor stones set all along its walls, the opposite cliff studded with glowing silver-blue star-core shards like an upside-down galaxy, glowing stone eggs cracking open on the cliff face with newborn little beasts peeking out, a twisted stone bridge spanning the rift with one half facing up and the other half upside down, a huge black circular hole at the deepest point of the rift with a magenta-violet glow around its rim, a vast planetary ring glowing blue across the sky, color scheme: violet-black dominant over large areas, rust purple as the secondary color, small glowing accents of silver blue, magenta-violet and gold, large dark masses with small bright glows, gold against blue-violet as a warm-cool pair; colors by part: violet-black depths of the rift, rust-purple cliff walls, glowing silver-blue star-core shards, glowing golden anchor stones, magenta-violet light leaking from the cracks; lighting: night, blue glow of the planetary ring from above, golden lights in the fortress, deep purple shadows, every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s9n">文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</span></p>
+<div class="btns"><button data-k="s9c">复制中文</button><button data-k="s9e">复制英文</button><button data-k="s9n">复制反向</button></div>
+<h3 style="margin-top:26px">11. 归墟 · 终焉之潮</h3>
+<p style="color:var(--mute);font-size:15px">宇宙里缓缓旋转的黑洞，边缘一圈信焰的金光，终雷劈穿黑暗，世界的碎片被吞没时褪成灰色，一个战士骑着超兽迎着黑洞冲过去。全世界唯一允许大块黑和灰的地方，所以结尾去掉了“每一大块都有饱满的颜色”，不要里也去掉了灰。这张会故意过不了合格线里的“鲜艳面积”。</p>
+<pre id="s10c">虚幻引擎5渲染的3A开放世界游戏画面，宇宙虚空里一个巨大的、缓缓旋转的黑洞占满画面中央，黑洞边缘一圈炽金色的光环像燃烧的火焰，一道电青色的巨大闪电从上方劈穿黑暗、直落进黑洞，被吞没的世界碎片——浮岛、高塔、大树、城墙——正一块块飘向黑洞，越靠近黑洞颜色越褪成灰色，一个很小的战士骑着一头鬃毛是闪电的巨兽，拖着一道金色的火焰尾迹，正迎着黑洞冲过去，色彩搭配：主色是纯黑色（大面积），辅色是暗夜蓝紫（中等面积），点缀是炽金色和电青色（少量）；极暗的底上只有两道亮光，金和青冷暖相对；各部分颜色：虚空是纯黑和暗夜蓝紫，黑洞边缘是炽金色，闪电是电青色，正在被吞没的东西褪成灰色；光：只有黑洞边缘的金光和闪电的青光，阴影深而带颜色，高对比，全局光照，光线追踪，超高细节，宽银幕</pre>
+<pre id="s10e">Unreal Engine 5 render, AAA open-world game screenshot, a colossal slowly rotating black hole filling the center of the frame in the cosmic void, a ring of blazing gold light around its edge like burning fire, a giant electric-cyan lightning bolt splitting the darkness from above and striking into the black hole, fragments of the world — floating islands, towers, great trees, city walls — drifting one by one toward the black hole and fading into grey as they get closer, a tiny warrior riding a giant beast with a mane of lightning, trailing a streak of golden fire, charging straight toward the black hole, color scheme: pure black dominant over large areas, dark night blue-violet as the secondary color, small accents of blazing gold and electric cyan, only two bright lights on a near-black ground, gold against cyan as a warm-cool pair; colors by part: void of pure black and dark night blue-violet, blazing gold rim around the black hole, electric cyan lightning, things being swallowed fading into grey; lighting: only the golden rim and the cyan lightning, deep tinted shadows, high contrast, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, washed out, muddy colors, cartoon</pre>
+<p style="font-size:15px">反向：<span id="s10n">文字、水印、签名、标志、模糊、低细节、雾、霾、脏色、卡通</span></p>
+<div class="btns"><button data-k="s10c">复制中文</button><button data-k="s10e">复制英文</button><button data-k="s10n">复制反向</button></div>
+</div></section>
+
+<section class="band" id="elements"><div class="in">
+<h2>十种属性色</h2>
+<p>超兽的身体用属性色做主色，身上发光的部分用同一色最亮的那一档。两种属性的超兽同框时，挑色相隔得远的，比如焰和潮、雷和岩。</p>
+<div class="el" id="els"></div>
+</div></section>
+
+<section class="band" id="prompt" style="background:var(--card)"><div class="in">
+<h2>提示词怎么接</h2>
+<div class="steps"><span>风格开头</span><span>镜头</span><span>画什么</span><span class="me">色彩搭配</span><span class="me">各部分颜色</span><span class="me">光</span><span>通用结尾</span></div>
+<p>中间三段就是上面各地域的配色句，每一段提示词都必须带色彩搭配。色号是给你对照用的，提示词里写颜色词，生图模型不认色号。开头和结尾固定不变。</p>
+<h3>风格开头</h3>
+<pre id="hd-cn">虚幻引擎5渲染的3A开放世界游戏画面，</pre>
+<pre id="hd-en">Unreal Engine 5 render, AAA open-world game screenshot,</pre>
+<div class="btns"><button data-k="hd-cn">复制中文开头</button><button data-k="hd-en">复制英文开头</button></div>
+<h3 style="margin-top:20px">通用结尾</h3>
+<pre id="tl-cn">每一大块都有饱满的颜色，阴影深而带颜色，前景和中景空气清透，高对比，鲜艳饱和，全局光照，光线追踪，超高细节，宽银幕。不要：文字、水印、签名、标志、模糊、低细节、雾、霾、灰蒙蒙、发灰、脏色、褪色、卡通</pre>
+<pre id="tl-en">every large area rich in color, deep tinted shadows, clear air in foreground and midground, high contrast, vivid saturated colors, Lumen global illumination, ray tracing, hyper-detailed --ar 21:9 --no text, watermark, signature, logo, blurry, low detail, fog, haze, grey, washed out, muddy colors, desaturated, cartoon</pre>
+<div class="btns"><button data-k="tl-cn">复制中文结尾</button><button data-k="tl-en">复制英文结尾</button></div>
+<p style="margin-top:14px">和上一版的区别：去掉了“晴朗正午”和“体积光”，颜色和光改由每个地域的配色句来定；“不要”里加了雾、霾、褪色。归墟那张要把“不要”里的“灰”删掉。</p>
+</div></section>
+
+<section class="band" id="source"><div class="in">
+<h2>参考了大厂的哪些做法</h2>
+<ul class="src">
+<li><b>腾讯《天涯明月刀》：</b>场景原画负责人把设计分成“可信”和“可变”两部分，材质结构、光影色彩这些属于不适合打破的可信部分，造型和组合才去变。<br><small>用在色卡里：光从哪来、影子什么色按真实的光照走，奇幻放在造型上。</small> <a href="https://game.xiaomi.com/viewpoint/1392697565_1637716502230_11">来源</a></li>
+<li><b>网易《逆水寒》：</b>2016 年的报道说，用全局光照技术让同一处场景至少有 36 种实时变化的景色。<br><small>用在色卡里：每个地域定一个默认时段，同一个地方换时段就能出新图。</small> <a href="https://news.17173.com/content/2016-09-19/20160919103433410.shtml">来源</a></li>
+<li><b>米哈游《原神》：</b>技术分享里说主机版渲染以真实的物理光照为基础，保证整个环境光影统一，再按美术需要调整单个材质；七个国家各对应一种元素，场景主色跟着元素走（这一条是游戏里能直接看到的，不是官方原话）。<br><small>用在色卡里：每个地域一个主色、属性色贯穿全世界。</small> <a href="https://www.docswell.com/s/UnityJapan/KWRPQ5-210617-unity-dojo20211mihoyozhenzhongyi">来源</a> · <a href="https://gdcvault.com/play/1027538/-Genshin-Impact-Crafting-an">GDC 演讲</a></li>
+</ul>
+<footer>合格线里的数字是我实测的；地域配色是按设定集推出来的，还没出图验证；沧澜海和你满意的鹦鹉螺海港是同一路配色。</footer>
+</div></section>
+
+<script>
+{
+const cmp=[
+['参考·苔藓村',0.9,76,12.6,16.9],['参考·紫喇叭',4.8,90,22.1,20.3],['参考·紫丘',2.5,85,15.9,16.1],['参考·树洞',0.3,80,10.4,21.4],
+['鹦鹉螺海港（满意）',8.0,84,27.9,21.9],['天岛',22.3,85,0.4,7.4],['林海',3.8,66,7.0,14.9]];
+const ok=[v=>v<=8,v=>v>=75,v=>v>=10,v=>v>=15],mx=[30,100,30,25],fx=[1,0,1,1];
+const g=document.getElementById('cmp');
+g.innerHTML='<div class="h"></div><div class="h">最暗 1%（越低越好）</div><div class="h">最亮 5%</div><div class="h">鲜艳面积 %</div><div class="h">中间调饱和度</div>'+
+cmp.map(r=>'<div class="nm'+(r[0].startsWith('参考')?'':' ours')+'">'+r[0]+'</div>'+[1,2,3,4].map(i=>'<div class="cell'+(ok[i-1](r[i])?'':' no')+'"><div class="bar"><i style="width:'+Math.min(100,r[i]/mx[i-1]*100)+'%"></i></div><b>'+r[i].toFixed(fx[i-1])+'</b></div>').join('')).join('');
+
+const tx=h=>{const n=parseInt(h.slice(1),16),r=n>>16,gg=n>>8&255,b=n&255;return (r*299+gg*587+b*114)/1000>150?'#17142e':'#fff'};
+const ladder=c=>'<div class="sw">'+c.map(h=>'<div style="background:'+h+';color:'+tx(h)+'">'+h.slice(1)+'</div>').join('')+'</div>';
+const wl=[
+['暗夜蓝紫','星海与归墟：遗忘、终结',['#140F2E','#2A1F5C','#4A3A9A','#7C6BD6','#B9AEF5'],'出现在：所有阴影的底色、夜空、远山背光面。不做大面积主色，归墟除外。'],
+['炽金赤红','信焰：意志、不肯熄灭',['#5C1408','#B3261A','#E8572A','#F79A32','#FFD77A'],'出现在：有人的地方。屋顶、旗、灯、火、战士的披风，还有所有受光面的暖色。'],
+['电青','雷霆：跨越终结的路',['#06343F','#0B7E95','#14B8D4','#5FE6F2','#CFFBFF'],'出现在：会发光的东西。雷、星核、悬浮石、机关，一张图里只点几处。']];
+document.getElementById('wl').innerHTML=wl.map(w=>'<div><h3>'+w[0]+'</h3><div class="mood" style="color:var(--mute)">'+w[1]+'</div>'+ladder(w[2])+'<p style="font-size:15px">'+w[3]+'</p></div>').join('');
+const nl=[
+['天空','天顶深钴蓝，越近地平线越浅，贴地平线带一点暖',['#1747B8','#2B6FE0','#5A9BF0','#A9CFFA','#FFE0BE']],
+['草木','影子偏青，受光偏黄；不要发黑的墨绿',['#0F3A2A','#1F7A34','#4DB443','#9ADB4C','#E0F28A']],
+['海水','越深越蓝越暗，越浅越绿越亮',['#071434','#1A3FA0','#0F8FB8','#23C9B0','#A6F2E4']],
+['岩土','石头是赭色、锈红，暗部偏紫；不要灰褐',['#3A1E2A','#7A3D24','#B8693A','#E09A5A','#F8D2A0']],
+['云','背光薰衣草紫，受光奶金和桃色；不要灰白',['#8F93E0','#B9B8F0','#FFD2B0','#FFF1DE','#FFFFFF']],
+['雪','背光钴蓝，受光淡桃；不要灰白',['#2E4FB0','#5A7FE0','#A8C4F5','#FFE4D6','#FFFFFF']]];
+document.getElementById('nl').innerHTML=nl.map(w=>'<div><h3>'+w[0]+'</h3>'+ladder(w[2])+'<p style="font-size:15px;color:var(--mute)">'+w[1]+'</p></div>').join('');
+const lt=[
+['午后斜阳（默认）','#2763D8','#8EC2F5','#FFD08A','#3B4FA8','天枢平原、苍穹林海、金砾荒漠'],
+['晨光','#6F8FE0','#FFC9B0','#FFC2A8','#6A6FC8','寂雪冰原、云阙天岛'],
+['黄昏金时','#3A3FA8','#FF8A5A','#FF9A4A','#5A2E7A','赤脉火山带、金砾荒漠、云阙天岛'],
+['晴空正午（只给海）','#1F5FD8','#7FC0F5','#FFF6E0','#1A5A8A','沧澜海'],
+['夜：星环蓝光和暖色灯火','#0B0F3A','#2A2F7A','#FFB04A','#1E2160','天枢城夜集、珊瑚港、星陨裂谷'],
+['雷暴','#1C1E58','#3A3290','#5FE6F2','#15172B','霆渊高原']];
+document.getElementById('lts').innerHTML=lt.map(l=>'<div class="lt"><div class="sky" style="background:linear-gradient('+l[1]+','+l[2]+')"><span><i style="background:'+l[3]+'"></i><i style="background:'+l[4]+'"></i></span></div><div class="t"><h3>'+l[0]+'</h3><small>用在：'+l[5]+'</small></div></div>').join('');
+
+const R=[
+['天枢平原 · 天枢城','繁荣、安定、人间烟火',[['金麦黄','#E9B949',38],['天空蓝','#2F7BE8',24],['靛蓝影','#34408F',15],['白塔暖白','#FFF1D6',13],['赤穗红','#D2412A',10]],'午后斜阳；夜集用“夜”','灰白城墙、灰色石板广场',
+'色彩搭配：主色是金黄色（大面积），辅色是天蓝色和靛蓝色（中等面积），点缀是赤红色和暖白色（少量）；金黄和天蓝冷暖互补，暖色受光、冷色阴影；各部分颜色：大片金黄的麦田和赤红的稻田相间，河网是明亮的天蓝色，白塔和城墙是暖白色，屋顶是赤陶红，天上横着一道淡金色的星环；光：午后低角度的暖金色侧光，阴影是靛蓝色。',
+'color scheme: golden yellow dominant over large areas, sky blue and indigo as secondary colors, small accents of crimson and warm white, golden yellow against sky blue as a warm-cool complementary pair, warm light with cool shadows; colors by part: patchwork of golden wheat fields and crimson rice paddies, bright sky-blue rivers, warm white tower and city walls, terracotta red roofs, a pale gold planetary ring arching across the sky; lighting: low warm golden afternoon side light, indigo shadows.'],
+['霆渊高原','狂野、压迫、电光',[['靛紫雷云','#24205E',38],['蓝黑石柱','#15172B',22],['雷羽草青绿','#2FB38A',15],['雷脉电青','#3FE6F5',15],['雷核暗金','#C8912E',10]],'雷暴','灰色乌云、灰黑石头',
+'色彩搭配：主色是深靛紫色和蓝黑色（大面积），辅色是青绿色（中等面积），点缀是电青色和暗金色（少量）；大面积暗、小面积亮，电青和暗金冷暖相对；各部分颜色：深靛紫色的雷云压在头顶，带蓝色光泽的黑曜石柱林立，地面纵横着发电青色光的雷脉，雷羽草是青绿色，雷寨的窗口透出暖金色灯光，深坑底部一枚暗金色晶体；光：电青色的闪电照亮云底，阴影是深靛蓝。',
+'color scheme: deep indigo-violet and blue-black dominant over large areas, teal green as the secondary color, small accents of electric cyan and dark gold, large dark masses with small bright highlights, electric cyan against dark gold as a cool-warm pair; colors by part: deep indigo-violet storm clouds overhead, glossy blue-black obsidian pillars, glowing electric-cyan lightning veins across the ground, teal-green thunder grass, warm golden windows in the cliff villages, a dark gold crystal at the bottom of a vast crater; lighting: electric cyan lightning lighting the cloud undersides, deep indigo shadows.'],
+['赤脉火山带','炽热、危险、力量',[['暗红山脉','#6A1A16',35],['紫褐烟','#3E1F3A',20],['熔岩橙','#FF6A1F',20],['反差天青','#2C8FB0',15],['熔岩亮黄','#FFC93A',10]],'黄昏金时，或夜','灰烟、黑灰山体',
+'色彩搭配：主色是暗红色和紫褐色（大面积），辅色是熔岩橙色（中等面积），点缀是青蓝色和亮黄色（少量）；红橙暖色为主，一小块青蓝做补色反差；各部分颜色：暗红色的山脉，橙红到亮黄的熔岩河，峡谷里发暗红光的红色晶体，烟被熔岩从下面照成橙红和紫褐色，烟的缝隙里露出一角青蓝色天空；光：黄昏的橙色逆光加熔岩的底光，阴影是紫褐色。',
+'color scheme: dark crimson and plum brown dominant over large areas, lava orange as the secondary color, small accents of teal blue and bright yellow, warm reds and oranges overall with one small patch of complementary teal blue; colors by part: dark crimson mountain ranges, molten lava rivers from orange-red to bright yellow, glowing red crystals in the canyon, smoke lit from below in orange and plum brown, a patch of teal-blue sky between the smoke; lighting: orange sunset backlight plus lava underglow, plum-violet shadows.'],
+['沧澜海','开阔、清透、深不可测',[['碧绿浅海','#23C9B0',30],['靛蓝深海','#1A3FA0',30],['天空蓝','#3A86F0',20],['珊瑚粉橙','#FF7A66',12],['深海近黑','#071434',8]],'晴空正午（和验证过的鹦鹉螺海港同一路配色）','灰绿海水、灰色礁石',
+'色彩搭配：主色是碧绿色和靛蓝色（大面积），辅色是天空蓝（中等面积），点缀是珊瑚粉橙和珍珠白（少量）；蓝绿冷色为主，珊瑚橙做补色点缀；各部分颜色：浅海是碧绿色，往深处变成靛蓝再到近黑，珊瑚是粉橙色，房屋是珍珠白和珊瑚粉，远处是深蓝的天和雪白的积云；光：晴朗正午的阳光，水下有青色的光束。',
+'color scheme: emerald turquoise and indigo dominant over large areas, sky blue as the secondary color, small accents of coral orange and pearl white, cool blues and greens overall with complementary coral orange accents; colors by part: emerald turquoise shallows deepening to indigo and near-black depths, peach-orange coral, pearl white and coral pink houses, deep blue sky with white cumulus clouds; lighting: bright clear midday sun, cyan light rays underwater.'],
+['苍穹林海','古老、繁茂、神圣',[['翠绿树冠','#2E9E3E',35],['阳光黄绿','#B5E04A',20],['深青影','#0D3A3A',20],['灵光菇青','#5FF2E6',10],['光柱金','#FFD27A',10],['月语花紫','#9A6BFF',5]],'午后斜阳','雾气、青灰色的空气、满屏光柱',
+'色彩搭配：主色是翠绿色和黄绿色（大面积），辅色是深青色（中等面积），点缀是金色、发光的青色和紫色（少量）；绿色从深青到黄绿铺开明暗，金色和紫色做点缀，暖光冷影；各部分颜色：树冠受光面是明亮的黄绿色，背光面是深翠绿和深青色，几道金色的光柱只落在中景，林下暗处长着发青光的灵光菇和紫色的月语花，藤桥上挂着暖橙色灯笼；光：午后低角度的暖金色阳光从侧面照进林子，阴影是深青蓝色，林间空气清透。',
+'color scheme: emerald and yellow-green dominant over large areas, deep teal as the secondary color, small accents of gold, glowing cyan and violet, greens running from deep teal in shadow to yellow-green in light, warm light with cool shadows; colors by part: sunlit canopy in bright yellow-green, shaded leaves in deep emerald and dark teal, a few golden sunbeams only in the midground, glowing cyan mushrooms and violet moon flowers in the dark undergrowth, warm orange lanterns on vine bridges; lighting: low warm golden afternoon sun from the side, deep teal-blue shadows, clear air between the trees.'],
+['寂雪冰原','寂静、肃穆、坚守',[['受光雪淡桃','#FFE4D6',35],['背光雪钴蓝','#5A7FE0',30],['玄冰深蓝','#18286A',17],['极光绿','#4DFFB0',10],['关隘灯火金','#FFB347',8]],'晨光；极夜版换成深蓝夜空加绿色和品红色极光','灰白雪地、灰色天空',
+'色彩搭配：主色是淡桃白和钴蓝色（大面积），辅色是深蓝色（中等面积），点缀是极光绿和暖金色（少量）；受光暖桃、背光钴蓝，冷暖对比鲜明；各部分颜色：受光的雪是淡桃色，背光的雪是钴蓝色，冰峰是透亮的青蓝色，关隘是玄冰和黑铁，城头挂着霜白色战旗，点着暖金色火光；光：清晨低角度的粉金色阳光，阴影是钴蓝色。',
+'color scheme: pale peach-white and cobalt blue dominant over large areas, deep navy as the secondary color, small accents of aurora green and warm gold, warm peach light against cobalt blue shadows, strong warm-cool contrast; colors by part: sunlit snow in pale peach, shaded snow in cobalt blue, translucent teal-blue ice peaks, a fortress of dark ice and black iron, frost-white banners and warm golden torchlight; lighting: low pink-gold morning sun, cobalt blue shadows.'],
+['金砾荒漠','炎热、苍茫、神秘',[['金沙','#EBA84A',40],['沙丘背光玫紫','#9A4E78',20],['深钴天','#1F5FD0',20],['黑砾','#221A24',12],['月泉碧','#2FD8C8',8]],'黄昏金时或午后斜阳','灰褐沙丘、发白的天空',
+'色彩搭配：主色是金橙色（大面积），辅色是玫紫色和深钴蓝（中等面积），点缀是碧青色和黑色（少量）；金橙和钴蓝冷暖互补，沙丘背光用玫紫；各部分颜色：沙丘受光面是金橙色，背光面是玫紫色，黑色砾石带一点紫，月泉是碧青色，白石城是暖白色，天空是很深的钴蓝；光：日落前低角度的金色阳光，阴影是玫紫色。',
+'color scheme: golden orange dominant over large areas, rose-violet and deep cobalt blue as secondary colors, small accents of turquoise and black, golden orange against cobalt blue as a warm-cool complementary pair, rose-violet in the dune shadows; colors by part: sand dunes in golden orange on the lit side and rose-violet on the shaded side, black gravel with a hint of purple, a turquoise oasis spring, warm white stone city, very deep cobalt sky; lighting: low golden sun before sunset, rose-violet shadows.'],
+['云阙天岛','自由、轻盈、悬空',[['奶金云海','#FFE2B8',35],['薰衣草云影','#A9A2F0',20],['深钴天顶','#2A62DA',20],['草地黄绿','#8FD84A',15],['悬浮石电青','#5FE6F2',10]],'晨光或黄昏金时','灰白云海、灰褐岛底、太阳放进画面',
+'色彩搭配：主色是奶金色和桃色（大面积），辅色是薰衣草紫和深钴蓝（中等面积），点缀是亮黄绿和电青色（少量）；暖光冷影，奶金和薰衣草紫冷暖相对；各部分颜色：脚下的云海被低太阳照成奶金色和桃色，云的背光面是淡薰衣草紫，天顶是深钴蓝，浮岛是暖赭色的岩石、底部嵌着发电青光的悬浮石，岛顶是亮黄绿的草地和白色风铃花，羽民挂着彩色长旗；光：清晨低角度的暖金色侧光，太阳在画面外，阴影是薰衣草紫。',
+'color scheme: cream gold and peach dominant over large areas, lavender and deep cobalt blue as secondary colors, small accents of lime green and electric cyan, warm light with cool shadows, cream gold against lavender as a warm-cool pair; colors by part: sea of clouds below lit cream gold and peach by the low sun, cloud shadows in soft lavender, deep cobalt sky overhead, floating islands of warm ochre rock with glowing cyan levitation crystals underneath, bright lime-green grass and white bell flowers on top, colorful long banners; lighting: low warm golden morning side light, sun outside the frame, lavender shadows.'],
+['星陨裂谷','诡异、壮丽、临界',[['紫黑深渊','#1A0F30',40],['锈紫岩壁','#5A2A4A',20],['星核银蓝','#BFD8FF',15],['空系品紫','#C04CFF',15],['锚石金','#FFC24A',10]],'夜：星环蓝光和暖色灯火','纯黑灰的深渊、灰色岩壁',
+'色彩搭配：主色是紫黑色（大面积），辅色是锈紫色（中等面积），点缀是银蓝色、品紫色和金色（少量）；大面积暗、发光点缀亮，金色和蓝紫冷暖相对；各部分颜色：裂谷深处是带紫色的黑，岩壁是锈紫色，上面嵌满发银蓝光的星核碎片，像一条倒挂的银河，要塞城墙上的锚石发金色光，裂缝里透出品紫色的光；光：夜色，星环的蓝光从上方照下，阴影是深紫色。',
+'color scheme: violet-black dominant over large areas, rust purple as the secondary color, small glowing accents of silver blue, magenta-violet and gold, large dark masses with small bright glows, gold against blue-violet as a warm-cool pair; colors by part: violet-black depths of the rift, rust-purple cliff walls studded with glowing silver-blue star-core shards like an upside-down galaxy, golden glowing anchor stones on the fortress walls, magenta-violet light leaking from the cracks; lighting: night, blue glow of the planetary ring from above, deep purple shadows.'],
+['归墟','遗忘、终结；全世界唯一允许大块黑和灰的地方',[['纯黑','#05040A',50],['暗夜蓝紫','#2A1F5C',20],['被吞没的灰','#6E6A78',10],['边缘信焰金','#FFB040',10],['终雷电青','#5FE6F2',10]],'只有黑洞边缘的金光和雷光','把灰用到画面主体之外的地方',
+'色彩搭配：主色是纯黑色（大面积），辅色是暗夜蓝紫（中等面积），点缀是炽金色和电青色（少量）；极暗的底上只有两道亮光，金和青冷暖相对；各部分颜色：大片纯黑和暗夜蓝紫，黑洞边缘一圈炽金色的光，一道电青色的雷劈穿黑暗，正在被吞没的东西褪成灰色；光：只有黑洞边缘的金光和雷光。',
+'color scheme: pure black dominant over large areas, dark night blue-violet as the secondary color, small accents of blazing gold and electric cyan, only two bright lights on a near-black ground, gold against cyan as a warm-cool pair; colors by part: vast pure black and dark night blue-violet, a ring of blazing gold light around the edge of the black hole, one electric cyan lightning bolt splitting the darkness, things being swallowed fading into grey; lighting: only the golden rim and the lightning.']];
+const T={};
+document.getElementById('rgs').innerHTML=R.map((r,i)=>{T['r'+i+'c']=r[5];T['r'+i+'e']=r[6];
+return '<div class="rg"><h3>'+r[0]+'</h3><div class="mood">'+r[1]+'</div><div class="area">'+r[2].map(s=>'<div style="background:'+s[1]+';width:'+s[2]+'%" title="'+s[0]+'"></div>').join('')+'</div><div class="chips">'+r[2].map(s=>'<span><i style="background:'+s[1]+'"></i>'+s[0]+' <code>'+s[1]+' · '+s[2]+'%</code></span>').join('')+'</div><div class="meta"><b>光：</b>'+r[3]+'</div><div class="meta no"><b>别写：</b>'+r[4]+'</div><div class="pr"><p>'+r[5]+'</p><p lang="en">'+r[6]+'</p><div class="btns"><button data-k="r'+i+'c">复制中文配色句</button><button data-k="r'+i+'e">复制英文配色句</button></div></div></div>'}).join('');
+const E=[['雷','#3FE6F5','电青，核心发白'],['焰','#FF5A1F','橙红到亮黄'],['潮','#1FA8E0','碧蓝到碧绿'],['林','#3FBF4A','翠绿，发光处黄绿'],['霜','#A8E4FF','冰蓝，边缘透白'],['岩','#C8873A','赭黄，暗部锈红'],['风','#8FF0C8','薄荷青，半透明'],['光','#FFE27A','金白'],['蚀','#5B2A86','紫黑，周围褪成灰'],['空','#C04CFF','品紫，边缘带彩虹色']];
+document.getElementById('els').innerHTML=E.map(e=>'<div class="e"><i style="background:'+e[1]+'"></i><div><b>'+e[0]+'</b> <small>'+e[1]+'</small><small>'+e[2]+'</small></div></div>').join('');
+document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,el=document.getElementById(k),t=T[k]||(el&&el.textContent)||'';const old=b.textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent=old,1400)},()=>{b.textContent='复制不了，请长按选中';setTimeout(()=>b.textContent=old,2000)})});
+}
+</script>
+</body>
+</html>
