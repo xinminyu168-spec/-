@@ -101,10 +101,12 @@ AI 负责渲染和出变体，审美由人来定、由人来挑。
 **⑥ 暖点缀留给有人、有宝贝的地方。**
 窗里的灯（01、08、村子）、门和教室（09）、葫芦和红幡（村子）、金色矿脉（10）、球心的光（03）。暖色在画面里代表人气和宝贝，所以面积小，又反复出现。人也穿这个世界的颜色：10 里的探险者是紫色外套配绿色背包，村民都是土色和麻色。画面里没有一样东西跳出这套颜色。
 
-**⑦ 环境是题材的老家，压暗、压灰，负责衬托。** 有两种做法：
+**⑦ 环境是题材的老家，保留自己的颜色，只是更暗或更淡，负责衬托。** 有两种做法：
 
 - 和主色同一族，但更暗、更冷。01 的黄绿屋顶在雨林里，实测屋顶明度约 40，雨林只有 10 左右，色相也更偏蓝绿；圆屋村的苔藓屋顶在蓝绿色的雾林里。
 - 褪成灰白。03 是灰色荒原，10 是浅灰的沙地，09 是阴天和灰色的校园。外星题材都用这种，让一对颜色独占画面。
+
+两种做法都不会出现大片的深灰：中等偏暗、几乎没有颜色的灰，11 张的中位数只占画面约 10%，只有近单色的 07 到 33%。深灰的岩崖、黑瓦屋顶、层层的雾一多，整张就灰蒙蒙的。
 
 **⑧ 作者有一对偏爱的颜色，但按题材换位置。**
 黄绿加紫出现在 01、03、10 三张里：
@@ -209,6 +211,9 @@ set on dry grey-olive hillsides with olive trees, low warm morning sun
 | AI 常见倾向 | 这种审美要的 | 提示词怎么写 / 图怎么挑 |
 |---|---|---|
 | 不写颜色就随手配色，或者照搬别的作品的配色 | 每个颜色都说得出来自原型的哪一部分 | 先按第 2 节从题材推出颜色，再写进世界段 |
+| 没写颜色的东西（房子、岩石、地面）被填成深灰、黑瓦 | 画面里每样大东西都有颜色，大片深灰很少 | 房子、岩石、地面也写颜色；不写深灰色的大东西 |
+| 主色只画成白底上的几道花纹，整张变成米白 | 主色铺满整个表面 | 写"整个外壳是某色"；要花纹就用主色更深的一级，不写白底 |
+| 要的东西写太多，画面塞满，变成游戏原画式的热闹场面 | 大形简单，东西少 | 世界段只写一个母题、三样生活痕迹 |
 | 主色平涂一片没有明暗，或者整张发灰、满屏乱跳 | 主色从暗到亮铺开，鲜艳的只在受光处 | 写主色在亮处和暗处分别是什么样；挑图时看主色有没有好几级 |
 | 两个颜色一样亮、一样艳 | 对比色和主色明暗错开 | 写清对比色比主色暗（或亮）一截，放在边线、骨架上 |
 | 把比喻画成真的（写"像白帆"就画出船帆） | 母题按描述的形状出现 | 不写"像……"，直接写形状、大小、材料 |
@@ -233,18 +238,20 @@ documentary photograph of a real place, architectural and landscape photography,
 shot on a medium format camera, crisp natural daylight, deep focus,
 [low warm morning sun | soft overcast light], a little distant mist,
 deep shadows and bright highlights, the [subject] fills most of the frame,
-muted greyed surroundings, tiny people far away for scale, calm and lived-in
+surroundings in deeper, softer shades of their own colors, tiny people far away for scale, calm and lived-in
 --ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon
 ```
 
 三联每格用 `--ar 7:3`，横版单帧用 `--ar 12:5`。每个世界再把它容易冒出来的东西加进排除项（见第 9 节）。
+
+雾只在固定段写这一次，世界段和光线描写里不再加雾；正俯拍、海景这类没有远景的画面，把这一句也删掉。
 
 中文模型：
 
 ```
 真实地点的纪实摄影，建筑和风光摄影的拍法，中画幅相机，清晰的自然日光，前后都清楚，
 【清晨低角度暖阳／阴天柔光】，远处少许薄雾，暗处够深、亮处够亮，[主体]占满画面大部分，
-周围环境颜色低调偏灰，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
+周围环境保留自己的颜色，只是比主体暗一些、淡一些，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
 ```
 
 不想要的东西（文字、水印、签名、标志、霓虹、发光粒子、夜景、卡通）放进工具的"反向提示词"或"不希望出现"一栏。工具没有这一栏就不写：写进正文，反而可能把它画出来。
@@ -267,11 +274,13 @@ small [warm accent] repeated on [two or three small parts],
 [三样生活痕迹]
 ```
 
-写世界段的六条规矩：
+写世界段的规矩：
 
 - 不写"像……"，直接写形状。比喻会被画成真的。
 - 颜色先按第 2 节从题材推出来：外皮是主色，骨架和边是对比色，有人的地方是暖点缀。
 - 主色是一个明确的颜色，不是白、米、木色；写清它在亮处和暗处的样子。
+- 主色铺满整个表面：写"整个外壳是某色"，要花纹就用主色更深的一级，不写白底上的花纹。
+- 画面里每样大东西都写颜色，房子、岩石、地面也不例外；不写深灰色的大东西。
 - 对比色先从原型身上找，找不到取色环正对面；明暗和主色错开，放在线上。
 - 点缀只用一个暖色，重复两三处。
 - 不用会把母题拉回常见东西的词（森林、船、宫殿），并把那样东西写进排除项。
@@ -312,6 +321,7 @@ small [warm accent] repeated on [two or three small parts],
 - [ ] 对比色和主色明暗错开，不是一样亮
 - [ ] 点缀是暖色，只在两三处小地方
 - [ ] 整张的灰是同一个调子，没有突然发青、发紫的一块
+- [ ] 没有大片深灰（岩石、屋顶、雾），环境看得出自己的颜色
 - [ ] 缩到手机封面大小，还能一眼认出大轮廓
 - [ ] 去掉颜色看黑白，前、中、后三层分得开，暗处够深
 - [ ] 光是白天的光，光色跟着主色走，没有彩色灯和特效
@@ -370,7 +380,7 @@ documentary photograph of a real place, architectural and landscape photography,
 shot on a medium format camera, crisp natural daylight, deep focus,
 low warm morning sun, a little distant mist,
 deep shadows and bright highlights, the pea-pod station fills most of the frame,
-muted greyed surroundings, tiny people far away for scale, calm and lived-in
+surroundings in deeper, softer shades of their own colors, tiny people far away for scale, calm and lived-in
 --ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon, pagoda, lanterns
 ```
 
@@ -386,7 +396,7 @@ muted greyed surroundings, tiny people far away for scale, calm and lived-in
 牦牛、正在刮盐的村民、背篓，
 真实地点的纪实摄影，建筑和风光摄影的拍法，中画幅相机，清晰的自然日光，前后都清楚，
 清晨低角度暖阳，远处少许薄雾，暗处够深、亮处够亮，盐田占满画面大部分，
-周围环境颜色低调偏灰，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
+周围环境保留自己的颜色，只是比主体暗一些、淡一些，远处有很小的人体现尺度，宁静、有人生活，宽银幕比例
 ```
 
 反向提示词栏：文字、水印、签名、标志、霓虹、发光粒子、夜景、卡通、宝塔
@@ -405,7 +415,7 @@ documentary photograph of a real place, architectural and landscape photography,
 shot on a medium format camera, crisp natural daylight, deep focus,
 low warm morning sun, a little distant mist,
 deep shadows and bright highlights, the coral field fills most of the frame,
-muted greyed surroundings, tiny people far away for scale, calm and lived-in
+surroundings in deeper, softer shades of their own colors, tiny people far away for scale, calm and lived-in
 --ar 7:3 --style raw --no text, watermark, signature, logo, caption, border, neon, glow particles, night, cartoon, trees, underwater, fish
 ```
 
