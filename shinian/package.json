@@ -1,0 +1,37 @@
+{
+  "name": "shinian",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "十年之约：持续认识学习者、主动备课、陪他把想法做成作品的私人导师",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:page": "vite build --mode page",
+    "start": "node dist-server/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "build:server": "vite build --ssr server/index.ts --outDir dist-server --emptyOutDir",
+    "serve": "npm run build && npm run build:server && npm start"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.21.0",
+    "framer-motion": "15.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
