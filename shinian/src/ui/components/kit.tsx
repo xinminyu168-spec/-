@@ -1,5 +1,6 @@
 // 基础部件：按下有反馈、能被手势拖走的面板、分层收纳的导师消息、能打字也能口述的输入框。
 import { AnimatePresence, motion, useDragControls, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from 'react';
 import { spring } from '../motion';
 import { haptic } from '../../platform/haptics';
@@ -79,6 +80,36 @@ export function Icon({ name, size = 22, stroke = 2 }: { name: keyof typeof P | s
   );
 }
 
+// ---------- 水波：从手指按下的地方散开（安卓原生的按压手感） ----------
+let rippleSeq = 0;
+export function useRipple() {
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number; r: number }[]>([]);
+  const start = (e: ReactPointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const r = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+    const id = ++rippleSeq;
+    setRipples((rs) => [...rs.slice(-3), { id, x, y, r }]);
+  };
+  const node = (
+    <span className="ripples" aria-hidden="true">
+      {ripples.map((rp) => (
+        <motion.span
+          key={rp.id}
+          className="ripple"
+          style={{ left: rp.x - rp.r, top: rp.y - rp.r, width: rp.r * 2, height: rp.r * 2 }}
+          initial={{ scale: 0.08, opacity: 0.2 }}
+          animate={{ scale: 1, opacity: 0 }}
+          transition={{ scale: { type: 'spring', stiffness: 140, damping: 24 }, opacity: { duration: 0.7, delay: 0.15, ease: 'easeOut' } }}
+          onAnimationComplete={() => setRipples((rs) => rs.filter((x) => x.id !== rp.id))}
+        />
+      ))}
+    </span>
+  );
+  return { start, node };
+}
+
 // ---------- 按下有反馈的按钮 ----------
 type BtnKind = 'primary' | 'secondary' | 'ghost' | 'quiet' | 'danger';
 export function Btn(props: {
@@ -94,6 +125,7 @@ export function Btn(props: {
   className?: string;
   haptic?: false;
 }) {
+  const rp = useRipple();
   return (
     <motion.button
       id={props.id}
@@ -103,15 +135,21 @@ export function Btn(props: {
       aria-label={props.label}
       whileTap={props.disabled ? undefined : { scale: 0.96 }}
       transition={spring.press}
-      onPointerDown={() => props.haptic !== false && !props.disabled && haptic('tap')}
+      onPointerDown={(e) => {
+        if (props.disabled) return;
+        rp.start(e);
+        if (props.haptic !== false) haptic('tap');
+      }}
       onClick={props.onClick}
     >
+      {rp.node}
       {props.children}
     </motion.button>
   );
 }
 
 export function IconBtn(props: { icon: string; label: string; onClick?: () => void; id?: string; active?: boolean; disabled?: boolean; size?: number }) {
+  const rp = useRipple();
   return (
     <motion.button
       id={props.id}
@@ -121,18 +159,24 @@ export function IconBtn(props: { icon: string; label: string; onClick?: () => vo
       title={props.label}
       aria-pressed={props.active}
       disabled={props.disabled}
-      whileTap={{ scale: 0.9 }}
+      whileTap={{ scale: 0.88 }}
       transition={spring.press}
-      onPointerDown={() => !props.disabled && haptic('tap')}
+      onPointerDown={(e) => {
+        if (props.disabled) return;
+        rp.start(e);
+        haptic('tap');
+      }}
       onClick={props.onClick}
     >
+      {rp.node}
       <Icon name={props.icon} size={props.size ?? 22} />
     </motion.button>
   );
 }
 
 /** 可选项：长度一致的“药丸”，选中后有墨迹填充 */
-export function Chip(props: { children: ReactNode; onClick?: () => void; selected?: boolean; disabled?: boolean; id?: string; tone?: 'opt' | 'act' }) {
+export function Chip(props: { children: ReactNode; onClick?: () => void; selected?: boolean; disabled?: boolean; id?: string; tone?: 'opt' | 'act'; layoutId?: string }) {
+  const rp = useRipple();
   return (
     <motion.button
       id={props.id}
@@ -142,11 +186,17 @@ export function Chip(props: { children: ReactNode; onClick?: () => void; selecte
       aria-pressed={props.selected}
       whileTap={{ scale: 0.95 }}
       transition={spring.press}
-      onPointerDown={() => !props.disabled && haptic('tap')}
+      onPointerDown={(e) => {
+        if (props.disabled) return;
+        rp.start(e);
+        haptic('tap');
+      }}
       onClick={props.onClick}
       layout="position"
+      layoutId={props.layoutId}
     >
-      {props.children}
+      {rp.node}
+      <span className="chip-text">{props.children}</span>
     </motion.button>
   );
 }
@@ -240,14 +290,17 @@ export function Layers({ layers }: { layers: { title: string; body: string }[] }
   );
 }
 
-export function TurnView({ turn, onTranscribed, transcribed }: { turn: Turn; onTranscribed?: () => void; transcribed?: boolean }) {
+export function TurnView({ turn, onTranscribed, transcribed, layoutId, delay = 0 }: { turn: Turn; onTranscribed?: () => void; transcribed?: boolean; layoutId?: string; delay?: number }) {
   const mine = turn.who === 'me';
   return (
     <motion.div
       layout="position"
-      initial={{ opacity: 0, y: 10, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={spring.soft}
+      layoutId={layoutId}
+      // 我的话从下方输入处浮上来；导师的回话晚半拍从左边浮出，像真的在回应
+      initial={layoutId ? false : mine ? { opacity: 0, y: 22, scale: 0.94 } : { opacity: 0, y: 12, x: -6, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+      transition={{ ...spring.soft, delay }}
+      style={{ originX: mine ? 1 : 0, originY: 1 }}
       className={['turn', mine ? 'me' : 'tutor', turn.tone ? `tone-${turn.tone}` : ''].join(' ')}
     >
       <p>{turn.text}</p>
@@ -425,8 +478,22 @@ export function Empty({ children }: { children: ReactNode }) {
 
 /** 一行可点的条目 */
 export function Row(props: { title: ReactNode; sub?: ReactNode; onClick?: () => void; right?: ReactNode; id?: string }) {
+  const rp = useRipple();
   return (
-    <motion.button type="button" id={props.id} className="row-item" onClick={props.onClick} whileTap={props.onClick ? { scale: 0.985 } : undefined} onPointerDown={() => props.onClick && haptic('tap')}>
+    <motion.button
+      type="button"
+      id={props.id}
+      className="row-item"
+      onClick={props.onClick}
+      whileTap={props.onClick ? { scale: 0.985 } : undefined}
+      transition={spring.press}
+      onPointerDown={(e) => {
+        if (!props.onClick) return;
+        rp.start(e);
+        haptic('tap');
+      }}
+    >
+      {rp.node}
       <span className="row-main">
         <span className="row-title">{props.title}</span>
         {props.sub && <span className="row-sub">{props.sub}</span>}
@@ -437,8 +504,9 @@ export function Row(props: { title: ReactNode; sub?: ReactNode; onClick?: () => 
 }
 
 export function Toggle(props: { on: boolean; onChange: (v: boolean) => void; label: string; id?: string; sub?: string }) {
+  const [pressed, setPressed] = useState(false);
   return (
-    <label className="toggle" htmlFor={props.id}>
+    <label className="toggle" htmlFor={props.id} onPointerDown={() => setPressed(true)} onPointerUp={() => setPressed(false)} onPointerLeave={() => setPressed(false)} onPointerCancel={() => setPressed(false)}>
       <span className="row-main">
         <span className="row-title">{props.label}</span>
         {props.sub && <span className="row-sub">{props.sub}</span>}
@@ -454,7 +522,8 @@ export function Toggle(props: { on: boolean; onChange: (v: boolean) => void; lab
         }}
       />
       <span className="switch" aria-hidden="true">
-        <motion.span className="knob" layout transition={spring.press} />
+        {/* 按住时圆钮被压扁拉长，松手弹回；切换时带一点回弹 */}
+        <motion.span className="knob" layout animate={{ width: pressed ? 31 : 24 }} transition={{ layout: { type: 'spring', stiffness: 520, damping: 26 }, width: spring.press }} />
       </span>
     </label>
   );

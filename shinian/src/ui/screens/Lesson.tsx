@@ -58,6 +58,17 @@ function Lesson({ session }: { session: Session }) {
   const dialog = useRef<HTMLDivElement>(null);
   const attempts = useMemo(() => Object.values(state.attempts).filter((a) => a.sessionId === session.id), [state.attempts, session.id]);
   const freezeAt = revisit ?? session.sim.freezeAt;
+  // 这道题派了哪辆车：零件就装在那辆车上
+  const loaded = useMemo(() => {
+    const item = scene === 'original' ? 'L1.q1' : 'L1.q2';
+    const last = attempts.filter((a) => a.itemId === item && (a.choice === 'A' || a.choice === 'B')).sort((a, b) => a.createdAt - b.createdAt).at(-1);
+    return (last?.choice as 'A' | 'B' | undefined) ?? null;
+  }, [attempts, scene]);
+  // 新出现的话：导师的回话依次晚半拍出现
+  const seenTurns = useRef(new Set(session.turns.map((x) => x.id)));
+  useEffect(() => {
+    for (const x of session.turns) seenTurns.current.add(x.id);
+  }, [session.turns]);
 
   // 共享元素：从首页那张实验台“长大”到这里
   useLayoutEffect(() => {
@@ -168,6 +179,7 @@ function Lesson({ session }: { session: Session }) {
   const lastMine = turns.map((x) => x.who).lastIndexOf('me');
   const head = showAll ? 0 : Math.max(0, lastMine >= 0 ? lastMine : turns.length - 2);
   const visible = turns.slice(head);
+  const meCount = turns.filter((x) => x.who === 'me').length;
   const attemptFor = (text: string, step: string): Attempt | undefined => attempts.find((a) => a.text === text && a.stepId === step);
   const options = useMemo(() => stepOptions(def, session.seed), [stepId, session.seed]);
   const review = Object.values(state.reviews).find((r) => r.cardId && state.cards[r.cardId]?.sessionId === session.id);
@@ -215,23 +227,32 @@ function Lesson({ session }: { session: Session }) {
             freezeAt={freezeAt}
             locked={locked}
             reduced={reduced}
+            loaded={loaded}
             onPreview={() => act('preview')}
             onScrubEnd={(v) => store.setSim(session.id, { t: v })}
             dispatch={(stepId === 'q1' || stepId === 'q2') && isActive ? { onDrop: (c) => send({ kind: 'answer', optionId: c, text: '', via: 'tapped' }) } : undefined}
           />
         </div>
 
-        <div className="lesson-talk" ref={dialog}>
+        <motion.div className="lesson-talk" ref={dialog} layoutScroll>
           <div className="dialog" aria-live="polite">
             {head > 0 && (
               <button type="button" className="mini-link more-turns" onClick={() => setShowAll(true)}>
                 前面还有 {head} 句
               </button>
             )}
-            {visible.map((turn) => {
-              const a = turn.who === 'me' ? attemptFor(turn.text, turn.stepId) : undefined;
-              return <TurnView key={turn.id} turn={turn} transcribed={a?.selfMarkedTranscribed} onTranscribed={a ? () => store.markTranscribed(a.id, !a.selfMarkedTranscribed) : undefined} />;
-            })}
+            {(() => {
+              let k = 0;
+              return visible.map((turn) => {
+                const a = turn.who === 'me' ? attemptFor(turn.text, turn.stepId) : undefined;
+                const fresh = !seenTurns.current.has(turn.id);
+                const delay = fresh && turn.who === 'tutor' ? 0.28 + 0.16 * k++ : 0;
+                // 点选的那个选项本身变成我说的这句话
+                const opt = turn.who === 'me' && fresh ? STEPS[turn.stepId as StepId]?.options.find((o) => o.label === turn.text) : undefined;
+                const layoutId = opt ? `say-${turn.stepId}-${opt.id}-${meCount - 1}` : undefined;
+                return <TurnView key={turn.id} turn={turn} layoutId={layoutId} delay={delay} transcribed={a?.selfMarkedTranscribed} onTranscribed={a ? () => store.markTranscribed(a.id, !a.selfMarkedTranscribed) : undefined} />;
+              });
+            })()}
             {pending && (
               <motion.div className="turn me pending" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
                 <p>{pending.text}</p>
@@ -272,11 +293,13 @@ function Lesson({ session }: { session: Session }) {
             <div className="answer-area">
               {stepId === 'wrap' && <RevealCover onReveal={() => act('recall_reveal')} answer={RECALL_ANSWER} />}
               {options.length > 0 && (
-                <div className="options" role="group" aria-label="选项">
-                  {options.map((o) => (
-                    <Chip key={o.id} id={`opt-${o.id}`} onClick={() => send({ kind: 'answer', optionId: o.id, text: '', via: 'tapped' })} disabled={!!pending}>
-                      {o.label}
-                    </Chip>
+                <div className="options" role="group" aria-label="选项" key={`opts-${stepId}`}>
+                  {options.map((o, i) => (
+                    <motion.div key={o.id} className="opt-cell" initial={{ opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ ...spring.soft, delay: 0.35 + i * 0.06 }}>
+                      <Chip id={`opt-${o.id}`} layoutId={`say-${stepId}-${o.id}-${meCount}`} onClick={() => send({ kind: 'answer', optionId: o.id, text: '', via: 'tapped' })} disabled={!!pending}>
+                        {o.label}
+                      </Chip>
+                    </motion.div>
                   ))}
                 </div>
               )}
@@ -301,7 +324,7 @@ function Lesson({ session }: { session: Session }) {
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
 
       <AnimatePresence>{celebrate && <Celebrate kind={celebrate} />}</AnimatePresence>
@@ -387,14 +410,34 @@ function DonePanel({ session, reviewId, onCard }: { session: Session; reviewId?:
   );
 }
 
+const BURST = Array.from({ length: 16 }, (_, i) => {
+  const ang = (i / 16) * Math.PI * 2 + (i % 2 ? 0.18 : -0.1);
+  const r = 90 + ((i * 37) % 60);
+  return { x: Math.cos(ang) * r, y: Math.sin(ang) * r, c: ['a', 'b', 'mark'][i % 3] };
+});
+
 function Celebrate({ kind }: { kind: 'breakthrough' | 'complete' }) {
   return (
     <motion.div className="celebrate" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} aria-live="polite">
       {kind === 'breakthrough' ? (
-        <motion.div className="stamp" initial={{ scale: 1.8, rotate: -14, opacity: 0 }} animate={{ scale: 1, rotate: -6, opacity: 1 }} transition={spring.stamp}>
-          <span>突破</span>
-          <small>你自己改过来了</small>
-        </motion.div>
+        <>
+          {/* 印章落下的一瞬间，墨点向四周溅开 */}
+          <div className="burst" aria-hidden="true">
+            {BURST.map((b, i) => (
+              <motion.span
+                key={i}
+                className={'speck speck-' + b.c}
+                initial={{ x: 0, y: 0, scale: 0.4, opacity: 0 }}
+                animate={{ x: b.x, y: b.y, scale: [0.4, 1.2, 0.6], opacity: [0, 1, 0] }}
+                transition={{ duration: 0.9, delay: 0.12, ease: [0.15, 0.8, 0.3, 1] }}
+              />
+            ))}
+          </div>
+          <motion.div className="stamp" initial={{ scale: 1.8, rotate: -14, opacity: 0 }} animate={{ scale: 1, rotate: -6, opacity: 1 }} transition={spring.stamp}>
+            <span>突破</span>
+            <small>你自己改过来了</small>
+          </motion.div>
+        </>
       ) : (
         <motion.div className="tick-badge" initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring.stamp}>
           <Icon name="check" size={34} stroke={3} />

@@ -594,7 +594,7 @@ pre {
 
 /* 横屏手机、平板、电脑：标签改成左侧竖排 */
 @media (min-width: 760px), (orientation: landscape) and (min-width: 640px) {
-  .app {
+  .under {
     padding-left: var(--rail);
   }
   .tabs {
@@ -973,10 +973,15 @@ pre {
   stroke-width: 7;
   stroke-linecap: round;
   opacity: 0;
-  transition: opacity 0.25s;
+  /* 定格时，还差的那段路从车头往终点一笔画出来 */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: opacity 0.2s, stroke-dashoffset 0s 0.2s;
 }
 .remain.on {
   opacity: 0.9;
+  stroke-dashoffset: 0;
+  transition: opacity 0.15s, stroke-dashoffset 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s;
 }
 .remain-lbl {
   font-size: 11px;
@@ -1074,16 +1079,50 @@ pre {
 .arr-B {
   background: var(--b);
 }
-.thumb {
+.thumb-wrap {
   position: absolute;
   top: 13px;
+  width: 0;
+  height: 22px;
+  pointer-events: none;
+}
+.thumb {
+  position: absolute;
+  left: -11px;
+  top: 0;
   width: 22px;
   height: 22px;
-  margin-left: -11px;
   border-radius: 50%;
   background: var(--ink);
   border: 3px solid var(--surface);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  transition: transform 0.28s cubic-bezier(0.34, 1.7, 0.5, 1), box-shadow 0.2s;
+}
+/* 抓住时圆钮放大、浮起，头顶出现当前秒数 */
+.track.grab .thumb {
+  transform: scale(1.4);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.28);
+}
+.thumb-tip {
+  position: absolute;
+  left: 0;
+  bottom: 30px;
+  transform: translateX(-50%) translateY(6px) scale(0.7);
+  transform-origin: 50% 100%;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.3s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+.track.grab .thumb-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 .scrub.locked .track {
   cursor: not-allowed;
@@ -2456,6 +2495,182 @@ table.review th {
 }
 
 /* ---------- 低动效 ---------- */
+
+/* ---------- 手感：水波、页面层次、边缘返回 ---------- */
+.btn,
+.chip,
+.iconbtn,
+.row-item,
+.tab {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ripples {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+}
+.btn > :not(.ripples),
+.iconbtn > svg,
+.chip-text,
+.row-item > :not(.ripples) {
+  position: relative;
+  z-index: 1;
+}
+.chip {
+  transition: background 0.22s, color 0.22s, border-color 0.22s;
+}
+.tab-icon {
+  display: grid;
+  place-items: center;
+}
+.tab .ripples {
+  border-radius: 14px;
+}
+.under {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.under-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #000;
+  pointer-events: none;
+}
+.edge-back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  z-index: 30;
+  touch-action: none;
+}
+.toast {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.banner {
+  touch-action: none;
+}
+
+
+/* ---------- 实验台：每秒留点、零件随车、到达停靠 ---------- */
+.crumb {
+  opacity: 0;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.34, 1.9, 0.5, 1), opacity 0.2s;
+}
+.crumb.on {
+  opacity: 0.8;
+  transform: scale(1);
+}
+.crumbs-A .crumb {
+  fill: var(--a);
+}
+.crumbs-B .crumb {
+  fill: var(--b);
+}
+.cargo {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.cart .body {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+}
+.cart.arrived .body {
+  animation: dock 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+@keyframes dock {
+  0% {
+    transform: scale(1.22, 0.82);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.arrive-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+}
+.arrive-A {
+  fill: var(--a);
+}
+.arrive-B {
+  fill: var(--b);
+}
+.tool-in {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tool {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.gline path {
+  stroke-linecap: round;
+}
+
+
+/* ---------- 课堂：选项、突破的墨点 ---------- */
+.opt-cell {
+  display: grid;
+}
+.opt-cell > .chip {
+  width: 100%;
+}
+.celebrate > * {
+  grid-area: 1 / 1;
+}
+.burst {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+.speck {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.speck-a {
+  background: var(--a);
+}
+.speck-b {
+  background: var(--b);
+}
+.speck-mark {
+  background: var(--mark);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .boot-mark,
   .spin {

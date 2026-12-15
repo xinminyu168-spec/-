@@ -1,12 +1,12 @@
 // 课堂实验台：两条路线、两辆小车、时间刻度。小车的位置只由数据决定（路程 = 速度 × 时间）。
 // 可以发车、暂停、拖动时间（松手有惯性，停在整秒）、拉直两条路比长短、看路程—时间图，
 // 还能把零件直接拖到一辆车的路线上，当作“派这辆车”。
-import { animate, AnimatePresence, motion, useMotionValueEvent, type AnimationPlaybackControls, type MotionValue } from 'framer-motion';
+import { animate, AnimatePresence, motion, useMotionValue, useMotionValueEvent, type AnimationPlaybackControls, type MotionValue } from 'framer-motion';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { makeScene, metersAt, arrivalTime, cartPoint, morphPath, END, START, VIEW, type Cart } from '../../core/sim';
 import { haptic } from '../../platform/haptics';
 import { PLAY_SPEED, spring } from '../motion';
-import { Icon, IconBtn } from '../components/kit';
+import { Icon, IconBtn, useRipple } from '../components/kit';
 
 export interface BenchApi {
   /** 匀速播放到某一秒；freeze=true 时到点定格并给出标注 */
@@ -25,9 +25,14 @@ interface Props {
   onPreview?: () => void;
   onScrubEnd?: (t: number) => void;
   dispatch?: { onDrop: (cart: 'A' | 'B') => void; disabled?: boolean };
+  /** 零件派给了哪辆车：装在那辆车上一起跑 */
+  loaded?: 'A' | 'B' | null;
   reduced: boolean;
   id?: string;
 }
+
+/** 橡皮筋：越拖越沉，最多拖出 c 像素 */
+const rubber = (d: number, c: number) => Math.sign(d) * (1 - 1 / ((Math.abs(d) * 0.55) / c + 1)) * c;
 
 const fmt = (n: number) => (Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1));
 
@@ -50,6 +55,7 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
   const cartRefs = [useRef<SVGGElement>(null), useRef<SVGGElement>(null)];
   const nameRefs = [useRef<SVGTextElement>(null), useRef<SVGTextElement>(null)];
   const tickRefs = [useRef<SVGPathElement>(null), useRef<SVGPathElement>(null)];
+  const crumbRefs = [useRef<SVGGElement>(null), useRef<SVGGElement>(null)];
   const remainRef = useRef<SVGPathElement>(null);
   const remainLabel = useRef<SVGTextElement>(null);
   const dotsId = 'dots' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -85,6 +91,20 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
         ticks += `M${(a.x - nx).toFixed(1)},${(a.y - ny).toFixed(1)}L${(a.x + nx).toFixed(1)},${(a.y + ny).toFixed(1)}`;
       }
       tickRefs[i].current?.setAttribute('d', ticks);
+      // 每过一整秒，在车走到的地方留一个点：点距就是每秒走的路，快慢一眼看出
+      const crumbs = crumbRefs[i].current?.children;
+      if (crumbs) {
+        const at = arrivalTime(c);
+        for (let k = 0; k < crumbs.length; k++) {
+          const sec = k + 1;
+          const el = crumbs[k] as SVGCircleElement;
+          const q = cartPoint(c, metersAt(c, sec), p);
+          el.setAttribute('cx', q.x.toFixed(1));
+          el.setAttribute('cy', q.y.toFixed(1));
+          el.classList.toggle('on', tv >= sec - 1e-6 && sec < at - 1e-6);
+        }
+      }
+      cartRefs[i].current?.classList.toggle('arrived', m >= c.meters - 1e-9);
       const r = readRefs[i].current;
       if (r) r.textContent = m >= c.meters - 1e-9 ? `${c.name} 已到` : `${c.name} ${fmt(m)} 米 · 还差 ${fmt(c.meters - m)} 米`;
     });
@@ -180,30 +200,54 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
     animate(straight, next ? 1 : 0, props.reduced ? { duration: 0 } : spring.morph);
   };
 
-  // ---------- 拖动时间：跟手，松手带惯性，停在整秒 ----------
+  // ---------- 拖动时间：跟手，松手带惯性，停在整秒；拖过头有橡皮筋；没作答时拖不动、会被顶回来 ----------
   const trackRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; t: number; samples: { x: number; time: number }[] } | null>(null);
-  const tFromX = (clientX: number) => {
+  const lockRef = useRef<HTMLDivElement>(null);
+  const over = useMotionValue(0);
+  const [grab, setGrab] = useState(false);
+  const drag = useRef<{ mode: 'scrub' | 'resist'; x0: number; samples: { x: number; time: number }[] } | null>(null);
+  const rawFromX = (clientX: number) => {
     const r = trackRef.current!.getBoundingClientRect();
-    return Math.max(0, Math.min(scene.tMax, ((clientX - r.left) / r.width) * scene.tMax));
+    return { t: ((clientX - r.left) / r.width) * scene.tMax, left: r.left, right: r.right };
+  };
+  const follow = (clientX: number) => {
+    const { t: raw, left, right } = rawFromX(clientX);
+    t.set(Math.max(0, Math.min(scene.tMax, raw)));
+    const px = clientX < left ? clientX - left : clientX > right ? clientX - right : 0;
+    over.set(rubber(px, 30));
   };
   const onDown = (e: React.PointerEvent) => {
-    if (props.locked || props.interactive === false) return;
-    stop();
+    if (props.interactive === false) return;
     (e.target as Element).setPointerCapture?.(e.pointerId);
-    drag.current = { x: e.clientX, t: t.get(), samples: [{ x: e.clientX, time: performance.now() }] };
-    t.set(tFromX(e.clientX));
+    if (props.locked) {
+      drag.current = { mode: 'resist', x0: e.clientX, samples: [] };
+      haptic('warn');
+      if (lockRef.current && !props.reduced) animate(lockRef.current, { x: [0, -7, 7, -5, 5, -2, 0] }, { duration: 0.45 });
+      return;
+    }
+    stop();
+    setGrab(true);
+    haptic('tap');
+    drag.current = { mode: 'scrub', x0: e.clientX, samples: [{ x: e.clientX, time: performance.now() }] };
+    follow(e.clientX);
   };
   const onMove = (e: React.PointerEvent) => {
-    if (!drag.current) return;
-    drag.current.samples.push({ x: e.clientX, time: performance.now() });
-    if (drag.current.samples.length > 6) drag.current.samples.shift();
-    t.set(tFromX(e.clientX));
+    const d = drag.current;
+    if (!d) return;
+    if (d.mode === 'resist') {
+      over.set(rubber(e.clientX - d.x0, 12));
+      return;
+    }
+    d.samples.push({ x: e.clientX, time: performance.now() });
+    if (d.samples.length > 6) d.samples.shift();
+    follow(e.clientX);
   };
   const onUp = () => {
     const d = drag.current;
     drag.current = null;
-    if (!d) return;
+    setGrab(false);
+    animate(over, 0, { type: 'spring', stiffness: 600, damping: 30 });
+    if (!d || d.mode === 'resist') return;
     const s = d.samples;
     const a = s[0];
     const b = s[s.length - 1];
@@ -229,7 +273,10 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
       bounceDamping: 30,
     });
     anim.current = c;
-    void c.then(() => settle(Math.round(t.get())));
+    void c.then(() => {
+      haptic('snap');
+      settle(Math.round(t.get()));
+    });
   };
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -319,12 +366,33 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
               <text x="180" y={START.y + 138} textAnchor="middle" className="lbl">同一条路 · 20 米</text>
             </g>
           )}
-          <path ref={remainRef} className={'remain' + (frozen ? ' on' : '')} />
+          {scene.carts.map((c, i) => (
+            <g key={c.id} ref={crumbRefs[i]} className={'crumbs crumbs-' + c.id} aria-hidden="true">
+              {Array.from({ length: Math.ceil(scene.tMax) }, (_, k) => (
+                <circle key={k} r="2.6" className="crumb" />
+              ))}
+            </g>
+          ))}
+          <path ref={remainRef} pathLength={1} className={'remain' + (frozen ? ' on' : '')} />
           <text ref={remainLabel} className={'remain-lbl' + (frozen ? ' on' : '')} />
           {scene.carts.map((c, i) => (
             <g key={c.id} ref={cartRefs[i]} className={'cart cart-' + c.id}>
               <rect x="-20" y="-7" width="20" height="14" rx="3.5" className="body" />
               <rect x="-7" y="-5.5" width="5" height="11" rx="1.5" className="cab" />
+              <AnimatePresence>
+                {props.loaded === c.id && (
+                  <motion.path
+                    key="cargo"
+                    className="cargo"
+                    d="M-16,-3.6 L-10.4,-3.6 L-8.4,0 L-10.4,3.6 L-16,3.6 L-18,0 Z"
+                    initial={{ scale: 2.6, opacity: 0, y: -16 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    exit={{ scale: 0.3, opacity: 0 }}
+                    transition={spring.stamp}
+                    style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+                  />
+                )}
+              </AnimatePresence>
             </g>
           ))}
           {scene.carts.map((c, i) => (
@@ -332,6 +400,28 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
               {c.name}
             </text>
           ))}
+          {/* 到达时在终点旁边标出用时 */}
+          <AnimatePresence>
+            {showArrivals &&
+              scene.carts.map((c, i) =>
+                arrived[c.id] ? (
+                  <motion.text
+                    key={c.id + 'at'}
+                    x={END.x - 10}
+                    y={i === 0 ? END.y - 14 : END.y + 24}
+                    textAnchor="end"
+                    className={'arrive-badge arrive-' + c.id}
+                    initial={{ opacity: 0, scale: 0.6, y: i === 0 ? 6 : -6 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    transition={spring.stamp}
+                    style={{ transformBox: 'fill-box', transformOrigin: 'right center' }}
+                  >
+                    {c.name} {fmt(arrivalTime(c))} 秒到
+                  </motion.text>
+                ) : null,
+              )}
+          </AnimatePresence>
           {/* 到达时终点泛起一圈 */}
           <AnimatePresence>
             {scene.carts.map((c) =>
@@ -370,7 +460,7 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
             />
             <div
               ref={trackRef}
-              className="track"
+              className={'track' + (grab ? ' grab' : '')}
               role="slider"
               tabIndex={props.locked ? -1 : 0}
               aria-label="时间"
@@ -394,35 +484,25 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
                 scene.carts.map((c) => (
                   <span key={c.id} className={'arr arr-' + c.id} style={{ left: `${(arrivalTime(c) / tickCount) * 100}%` }} title={`${c.name}到达`} />
                 ))}
-              <ThumbFollower t={t} tMax={scene.tMax} />
+              <ThumbFollower t={t} tMax={scene.tMax} over={over} />
               {props.locked && (
-                <div className="lock-note">
+                <div className="lock-note" ref={lockRef}>
                   <Icon name="lock" size={16} /> 先作答，再拖动看结果
                 </div>
               )}
             </div>
           </div>
           <div className="bench-tools">
-            <button type="button" className={'tool' + (isStraight ? ' on' : '')} onClick={toggleStraight} aria-pressed={isStraight} id="bench-straight">
+            <Tool on={isStraight} onClick={toggleStraight} id="bench-straight">
               <Icon name="straight" size={18} /> {isStraight ? '恢复路线' : '拉直比一比'}
-            </button>
-            <button
-              type="button"
-              className={'tool' + (graph ? ' on' : '')}
-              onClick={() => {
-                haptic('tap');
-                setGraph(!graph);
-              }}
-              aria-pressed={graph}
-              disabled={props.locked}
-              id="bench-graph"
-            >
+            </Tool>
+            <Tool on={graph} onClick={() => setGraph(!graph)} disabled={props.locked} id="bench-graph">
               <Icon name="graph" size={18} /> 路程—时间图
-            </button>
+            </Tool>
             {props.locked && props.onPreview && (
-              <button type="button" className="tool" onClick={props.onPreview} id="bench-preview">
+              <Tool onClick={props.onPreview} id="bench-preview">
                 <Icon name="play" size={16} /> 先看演示
-              </button>
+              </Tool>
             )}
           </div>
           <AnimatePresence initial={false}>
@@ -438,14 +518,51 @@ export const Bench = forwardRef<BenchApi, Props>(function Bench(props, ref) {
   );
 });
 
-function ThumbFollower({ t, tMax }: { t: MotionValue<number>; tMax: number }) {
+function ThumbFollower({ t, tMax, over }: { t: MotionValue<number>; tMax: number; over: MotionValue<number> }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const place = (v: number) => {
-    if (ref.current) ref.current.style.left = `${(v / tMax) * 100}%`;
+  const tip = useRef<HTMLSpanElement>(null);
+  const place = () => {
+    const v = t.get();
+    if (ref.current) {
+      ref.current.style.left = `${(v / tMax) * 100}%`;
+      ref.current.style.transform = `translateX(${over.get().toFixed(1)}px)`;
+    }
+    if (tip.current) tip.current.textContent = `${fmt(Math.round(v * 10) / 10)} 秒`;
   };
-  useLayoutEffect(() => place(t.get()));
+  useLayoutEffect(place);
   useMotionValueEvent(t, 'change', place);
-  return <span ref={ref} className="thumb" />;
+  useMotionValueEvent(over, 'change', place);
+  return (
+    <span ref={ref} className="thumb-wrap">
+      <span className="thumb-tip" ref={tip} />
+      <span className="thumb" />
+    </span>
+  );
+}
+
+/** 实验台工具按钮：按下有水波和回弹 */
+function Tool(props: { children: React.ReactNode; on?: boolean; onClick: () => void; disabled?: boolean; id?: string }) {
+  const rp = useRipple();
+  return (
+    <motion.button
+      type="button"
+      className={'tool' + (props.on ? ' on' : '')}
+      aria-pressed={props.on}
+      disabled={props.disabled}
+      id={props.id}
+      whileTap={props.disabled ? undefined : { scale: 0.94 }}
+      transition={spring.press}
+      onPointerDown={(e) => {
+        if (props.disabled) return;
+        rp.start(e);
+        haptic('tap');
+      }}
+      onClick={props.onClick}
+    >
+      {rp.node}
+      <span className="tool-in">{props.children}</span>
+    </motion.button>
+  );
 }
 
 // ---------- 路程—时间图：光标和小车同步，也能在图上拖 ----------
@@ -509,14 +626,15 @@ function Graph({ scene, t, onScrub, onScrubEnd }: { scene: ReturnType<typeof mak
       ))}
       <text x={W - 10} y={y0 - 4} textAnchor="end" className="ax-l">秒</text>
       <text x={x0 + 4} y={12} className="ax-l">米</text>
-      {scene.carts.map((c) => {
+      {scene.carts.map((c, i) => {
         const at = arrivalTime(c);
         return (
           <g key={c.id} className={'gline gline-' + c.id}>
-            <path d={`M${xs(0)},${ys(0)}L${xs(at)},${ys(c.meters)}L${xs(scene.tMax)},${ys(c.meters)}`} />
-            <text x={xs(at) + 4} y={ys(c.meters) - 6} className="ax-l">
+            {/* 打开时两条线从原点一笔画出来 */}
+            <motion.path d={`M${xs(0)},${ys(0)}L${xs(at)},${ys(c.meters)}L${xs(scene.tMax)},${ys(c.meters)}`} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ type: 'spring', stiffness: 60, damping: 18, delay: 0.1 + i * 0.18 }} />
+            <motion.text x={xs(at) + 4} y={ys(c.meters) - 6} className="ax-l" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.soft, delay: 0.55 + i * 0.18 }}>
               {c.name} {fmt(at)} 秒到
-            </text>
+            </motion.text>
           </g>
         );
       })}

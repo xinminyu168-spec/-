@@ -2,16 +2,17 @@
 
 export type Haptic = 'tap' | 'tick' | 'snap' | 'arrive' | 'freeze' | 'success' | 'breakthrough' | 'warn' | 'reveal';
 
+// 安卓马达太短的脉冲感觉不到：最短也给到 8 毫秒左右
 const PATTERNS: Record<Haptic, number | number[]> = {
-  tap: 6,
-  tick: 3,
-  snap: 10,
-  arrive: [14, 30, 8],
-  freeze: [18],
-  success: [8, 40, 14],
-  breakthrough: [8, 40, 8, 40, 24],
-  warn: [20, 60, 20],
-  reveal: 12,
+  tap: 10,
+  tick: 8,
+  snap: 14,
+  arrive: [18, 40, 10],
+  freeze: [26],
+  success: [10, 50, 18],
+  breakthrough: [10, 45, 10, 45, 30],
+  warn: [22, 70, 22],
+  reveal: 14,
 };
 
 let enabled = true;
@@ -22,7 +23,7 @@ export function setHaptics(on: boolean) {
 export function haptic(kind: Haptic) {
   if (!enabled) return;
   const now = performance.now();
-  if (kind === 'tick' && now - last < 28) return; // 刻度太密时合并，避免嗡嗡响
+  if (kind === 'tick' && now - last < 45) return; // 刻度太密时合并，避免嗡嗡响
   last = now;
   try {
     navigator.vibrate?.(PATTERNS[kind]);
